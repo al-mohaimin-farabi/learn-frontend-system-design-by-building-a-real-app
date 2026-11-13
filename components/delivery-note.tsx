@@ -13,7 +13,7 @@ export function DeliveryNote() {
     <p className="flex items-start gap-2 rounded-lg bg-muted p-3 text-sm">
       <Truck className="mt-0.5 size-4 shrink-0" aria-hidden />
       <span>
-        Order before {formatTime(DAILY_CUTOFF)} and it ships today. Free
+        Order before {formatTime(DAILY_CUTOFF)} UTC and it ships today. Free
         shipping over {formatPrice(FREE_SHIPPING_FROM)}.
       </span>
     </p>
