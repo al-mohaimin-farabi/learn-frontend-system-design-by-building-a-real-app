@@ -7,9 +7,7 @@ const eslintConfig = defineConfig([
   ...nextTs,
   {
     rules: {
-      // The starter uses plain <img> tags and a Google Fonts <link> on purpose.
-      // Chapter 2 replaces both, and removes these two lines.
-      "@next/next/no-img-element": "off",
+      // The starter uses a Google Fonts <link> on purpose. Step 2.2 replaces it.
       "@next/next/no-page-custom-font": "off",
     },
   },

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 
 import { useCart } from "@/components/cart-provider";
@@ -29,9 +30,11 @@ export default function CartPage() {
           <ul className="divide-y rounded-xl border">
             {items.map((item) => (
               <li key={item.id} className="flex items-center gap-3 p-3">
-                <img
+                <Image
                   src={item.image}
                   alt=""
+                  width={56}
+                  height={56}
                   className="size-14 rounded-lg border"
                 />
                 <div className="min-w-0 flex-1">

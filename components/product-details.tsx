@@ -1,3 +1,5 @@
+import Image from "next/image";
+
 import { AddToCartButton } from "@/components/add-to-cart-button";
 import type { Product } from "@/lib/fake-api";
 import { formatPrice } from "@/lib/format";
@@ -6,9 +8,15 @@ import { formatPrice } from "@/lib/format";
 export function ProductDetails({ product }: { product: Product }) {
   return (
     <div className="grid gap-6 sm:grid-cols-2">
-      <img
+      {/* The product photo is the main thing on this page, so it loads first. */}
+      <Image
         src={product.image}
         alt={product.name}
+        width={1200}
+        height={1200}
+        sizes="(min-width: 640px) 50vw, 100vw"
+        loading="eager"
+        fetchPriority="high"
         className="w-full rounded-xl border"
       />
       <div className="space-y-3">

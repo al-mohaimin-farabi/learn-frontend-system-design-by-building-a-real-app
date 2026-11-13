@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
@@ -5,10 +6,15 @@ import { Button } from "@/components/ui/button";
 export default function HomePage() {
   return (
     <div className="space-y-6">
-      <img
+      {/* The hero is the biggest thing on screen: fetch it first, never lazily. */}
+      <Image
         src="/images/hero.jpg"
         alt="A desk plant, a coffee mug, a lamp and a tote bag on a wooden shelf"
-        loading="lazy"
+        width={3000}
+        height={1500}
+        sizes="(min-width: 1024px) 1024px, 100vw"
+        loading="eager"
+        fetchPriority="high"
         className="w-full rounded-xl"
       />
       <div className="space-y-3">
