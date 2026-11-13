@@ -1,21 +1,9 @@
-"use client";
-
-import { toast } from "sonner";
-
-import { useCart } from "@/components/cart-provider";
-import { Button } from "@/components/ui/button";
+import { AddToCartButton } from "@/components/add-to-cart-button";
 import type { Product } from "@/lib/fake-api";
 import { formatPrice } from "@/lib/format";
 
+// No "use client" here any more: this is drawn on the server and sent as plain HTML.
 export function ProductDetails({ product }: { product: Product }) {
-  const { addItem } = useCart();
-  const inStock = product.stock > 0;
-
-  function addToCart() {
-    addItem(product);
-    toast.success(`${product.name} added to your cart`);
-  }
-
   return (
     <div className="grid gap-6 sm:grid-cols-2">
       <img
@@ -29,11 +17,9 @@ export function ProductDetails({ product }: { product: Product }) {
         <p className="text-xl font-semibold">{formatPrice(product.price)}</p>
         <p>{product.description}</p>
         <p className="text-sm text-muted-foreground">
-          {inStock ? `${product.stock} in stock` : "Sold out"}
+          {product.stock > 0 ? `${product.stock} in stock` : "Sold out"}
         </p>
-        <Button className="h-11 px-6" disabled={!inStock} onClick={addToCart}>
-          Add to cart
-        </Button>
+        <AddToCartButton product={product} />
       </div>
     </div>
   );
