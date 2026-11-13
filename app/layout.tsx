@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter } from "next/font/google";
 
 import { CartProvider } from "@/components/cart-provider";
 import { PromoBanner } from "@/components/promo-banner";
@@ -7,6 +8,10 @@ import { Toaster } from "@/components/ui/sonner";
 
 import "./globals.css";
 
+// next/font downloads Inter when you build, and serves it from your own site.
+// It also sizes a fallback font to match, so the text does not jump when Inter arrives.
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+
 export const metadata: Metadata = {
   title: "Cartwheel",
   description: "A small online shop, built to learn frontend system design.",
@@ -14,14 +19,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="h-full antialiased">
-      <head>
-        {/* The font is fetched from Google: first this stylesheet, then the font file. */}
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        />
-      </head>
+    <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <CartProvider>
           <PromoBanner />
