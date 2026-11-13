@@ -1,10 +1,13 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { connection } from "next/server";
+import { Suspense } from "react";
 
 import { DeliveryNote } from "@/components/delivery-note";
 import { ProductDetails } from "@/components/product-details";
 import { ReviewList } from "@/components/review-list";
+import { Skeleton } from "@/components/ui/skeleton";
 import { getProduct, getProducts, getReviews } from "@/lib/fake-api";
 
 // The reviews service is slow: it takes 2 seconds to answer.
@@ -16,25 +19,30 @@ export async function generateStaticParams() {
   return products.map((product) => ({ id: product.id }));
 }
 
-// Everything the page shows, loaded once and reused for every visitor.
+// The product, loaded once and reused for every visitor.
 // After 60 seconds the next visit still gets the saved page straight away,
 // and the server builds a fresh one in the background for the visit after that.
-async function loadProductPage(id: string) {
+async function loadProduct(id: string) {
   "use cache";
   cacheLife({ stale: 60, revalidate: 60, expire: 3600 });
 
-  const [product, reviews] = await Promise.all([
-    getProduct(id),
-    getReviews(id, SLOW_REVIEWS),
-  ]);
-  return { product, reviews };
+  return getProduct(id);
+}
+
+// Reviews must be fresh: a review someone just wrote should show up at once.
+// So they are loaded on every visit, not saved with the page.
+async function Reviews({ id }: { id: string }) {
+  // Wait for a real visitor before loading, instead of loading at build time.
+  await connection();
+  const reviews = await getReviews(id, SLOW_REVIEWS);
+  return <ReviewList reviews={reviews} />;
 }
 
 export default async function ProductPage({
   params,
 }: PageProps<"/products/[id]">) {
   const { id } = await params;
-  const { product, reviews } = await loadProductPage(id);
+  const product = await loadProduct(id);
   if (!product) notFound();
 
   return (
@@ -45,7 +53,10 @@ export default async function ProductPage({
       <ProductDetails product={product} />
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">Reviews</h2>
-        <ReviewList reviews={reviews} />
+        {/* The rest of the page is sent first. The reviews follow when they are ready. */}
+        <Suspense fallback={<Skeleton className="h-40 w-full" />}>
+          <Reviews id={id} />
+        </Suspense>
       </section>
       <DeliveryNote />
     </div>
