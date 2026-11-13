@@ -1,31 +1,22 @@
-"use client";
-
-import { useEffect, useState } from "react";
+import { cacheLife } from "next/cache";
 
 import { ProductGrid } from "@/components/product-grid";
-import { Skeleton } from "@/components/ui/skeleton";
-import type { Product } from "@/lib/fake-api";
+import { getProducts } from "@/lib/fake-api";
 
-export default function ProductsPage() {
-  const [products, setProducts] = useState<Product[]>();
+// A Server Component: it runs on the server, so the products are already in the HTML
+// when it reaches the browser. No loading skeleton, and search engines can read it.
+export default async function ProductsPage() {
+  // Build this page once and reuse the result for every visitor,
+  // instead of loading the products again on each request.
+  "use cache";
+  cacheLife("hours");
 
-  // The browser asks the API for the products after the page has loaded.
-  useEffect(() => {
-    async function loadProducts() {
-      const response = await fetch("/api/products?delay=600");
-      setProducts(await response.json());
-    }
-    loadProducts();
-  }, []);
+  const products = await getProducts();
 
   return (
     <div className="space-y-4">
       <h1 className="text-2xl font-bold tracking-tight">All products</h1>
-      {products ? (
-        <ProductGrid products={products} />
-      ) : (
-        <Skeleton className="h-96 w-full" />
-      )}
+      <ProductGrid products={products} />
     </div>
   );
 }
