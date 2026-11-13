@@ -1,0 +1,194 @@
+[
+  {
+    "id": "r1",
+    "productId": "tote-bag",
+    "author": "Diego",
+    "rating": 4,
+    "text": "Nice, but a little smaller than I expected.",
+    "date": "2026-02-06T22:30:00Z"
+  },
+  {
+    "id": "r2",
+    "productId": "tote-bag",
+    "author": "Mei",
+    "rating": 5,
+    "text": "Solid and well made.",
+    "date": "2026-03-11T22:30:00Z"
+  },
+  {
+    "id": "r3",
+    "productId": "tote-bag",
+    "author": "Noah",
+    "rating": 3,
+    "text": "Good quality for the price.",
+    "date": "2026-04-16T22:30:00Z"
+  },
+  {
+    "id": "r4",
+    "productId": "coffee-mug",
+    "author": "Priya",
+    "rating": 4,
+    "text": "I use it every day now.",
+    "date": "2026-05-21T22:30:00Z"
+  },
+  {
+    "id": "r5",
+    "productId": "coffee-mug",
+    "author": "Tomas",
+    "rating": 5,
+    "text": "Does the job. Nothing fancy.",
+    "date": "2026-06-26T22:30:00Z"
+  },
+  {
+    "id": "r6",
+    "productId": "coffee-mug",
+    "author": "Farah",
+    "rating": 3,
+    "text": "Arrived quickly and well packed.",
+    "date": "2026-07-04T22:30:00Z"
+  },
+  {
+    "id": "r7",
+    "productId": "wool-beanie",
+    "author": "Liam",
+    "rating": 4,
+    "text": "A gift for my sister. She loves it.",
+    "date": "2026-08-09T22:30:00Z"
+  },
+  {
+    "id": "r8",
+    "productId": "wool-beanie",
+    "author": "Sofia",
+    "rating": 5,
+    "text": "Exactly as described. Would buy again.",
+    "date": "2026-09-14T22:30:00Z"
+  },
+  {
+    "id": "r9",
+    "productId": "wool-beanie",
+    "author": "Kenji",
+    "rating": 3,
+    "text": "Nice, but a little smaller than I expected.",
+    "date": "2026-01-19T22:30:00Z"
+  },
+  {
+    "id": "r10",
+    "productId": "desk-plant",
+    "author": "Amina",
+    "rating": 4,
+    "text": "Solid and well made.",
+    "date": "2026-02-24T22:30:00Z"
+  },
+  {
+    "id": "r11",
+    "productId": "desk-plant",
+    "author": "Diego",
+    "rating": 5,
+    "text": "Good quality for the price.",
+    "date": "2026-03-02T22:30:00Z"
+  },
+  {
+    "id": "r12",
+    "productId": "desk-plant",
+    "author": "Mei",
+    "rating": 3,
+    "text": "I use it every day now.",
+    "date": "2026-04-07T22:30:00Z"
+  },
+  {
+    "id": "r13",
+    "productId": "dotted-notebook",
+    "author": "Noah",
+    "rating": 4,
+    "text": "Does the job. Nothing fancy.",
+    "date": "2026-05-12T22:30:00Z"
+  },
+  {
+    "id": "r14",
+    "productId": "dotted-notebook",
+    "author": "Priya",
+    "rating": 5,
+    "text": "Arrived quickly and well packed.",
+    "date": "2026-06-17T22:30:00Z"
+  },
+  {
+    "id": "r15",
+    "productId": "dotted-notebook",
+    "author": "Tomas",
+    "rating": 3,
+    "text": "A gift for my sister. She loves it.",
+    "date": "2026-07-22T22:30:00Z"
+  },
+  {
+    "id": "r16",
+    "productId": "water-bottle",
+    "author": "Farah",
+    "rating": 4,
+    "text": "Exactly as described. Would buy again.",
+    "date": "2026-08-27T22:30:00Z"
+  },
+  {
+    "id": "r17",
+    "productId": "water-bottle",
+    "author": "Liam",
+    "rating": 5,
+    "text": "Nice, but a little smaller than I expected.",
+    "date": "2026-09-05T22:30:00Z"
+  },
+  {
+    "id": "r18",
+    "productId": "water-bottle",
+    "author": "Sofia",
+    "rating": 3,
+    "text": "Solid and well made.",
+    "date": "2026-01-10T22:30:00Z"
+  },
+  {
+    "id": "r19",
+    "productId": "desk-lamp",
+    "author": "Kenji",
+    "rating": 4,
+    "text": "Good quality for the price.",
+    "date": "2026-02-15T22:30:00Z"
+  },
+  {
+    "id": "r20",
+    "productId": "desk-lamp",
+    "author": "Amina",
+    "rating": 5,
+    "text": "I use it every day now.",
+    "date": "2026-03-20T22:30:00Z"
+  },
+  {
+    "id": "r21",
+    "productId": "desk-lamp",
+    "author": "Diego",
+    "rating": 3,
+    "text": "Does the job. Nothing fancy.",
+    "date": "2026-04-25T22:30:00Z"
+  },
+  {
+    "id": "r22",
+    "productId": "soy-candle",
+    "author": "Mei",
+    "rating": 4,
+    "text": "Arrived quickly and well packed.",
+    "date": "2026-05-03T22:30:00Z"
+  },
+  {
+    "id": "r23",
+    "productId": "soy-candle",
+    "author": "Noah",
+    "rating": 5,
+    "text": "A gift for my sister. She loves it.",
+    "date": "2026-06-08T22:30:00Z"
+  },
+  {
+    "id": "r24",
+    "productId": "soy-candle",
+    "author": "Priya",
+    "rating": 3,
+    "text": "Exactly as described. Would buy again.",
+    "date": "2026-07-13T22:30:00Z"
+  }
+]

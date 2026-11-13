@@ -1,0 +1,107 @@
+// The fake backend. In a real shop this would be a database or another team's API.
+// It runs on the server only: pages on the server call these functions directly,
+// and code in the browser reaches them through the routes in `app/api/`.
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+
+export type Product = {
+  id: string;
+  name: string;
+  price: number;
+  category: string;
+  description: string;
+  image: string;
+  stock: number;
+};
+
+export type Review = {
+  id: string;
+  productId: string;
+  author: string;
+  rating: number;
+  text: string;
+  date: string;
+};
+
+export type Simulation = { delayMs: number; failPercent: number };
+
+const NO_SIMULATION: Simulation = { delayMs: 0, failPercent: 0 };
+const MAX_DELAY_MS = 10_000;
+
+/** Reads `?delay=` (ms) and `?fail=` (0-100 %) so you can fake a slow or broken API. */
+export function readSimulation(params: URLSearchParams): Simulation {
+  const delay = Number(params.get("delay") ?? 0);
+  const fail = Number(params.get("fail") ?? 0);
+  return {
+    delayMs: Number.isFinite(delay)
+      ? Math.min(Math.max(delay, 0), MAX_DELAY_MS)
+      : 0,
+    failPercent: Number.isFinite(fail) ? Math.min(Math.max(fail, 0), 100) : 0,
+  };
+}
+
+export class SimulatedFailure extends Error {
+  constructor() {
+    super("Simulated server failure (?fail=)");
+  }
+}
+
+function wait(ms: number) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function simulate({ delayMs, failPercent }: Simulation) {
+  if (delayMs > 0) await wait(delayMs);
+  if (failPercent > 0 && Math.random() * 100 < failPercent)
+    throw new SimulatedFailure();
+}
+
+// Read from disk on every call (not `import`), so editing a file in `data/`
+// changes what the API returns without a rebuild, like a real database would.
+async function readData<T>(fileName: string): Promise<T> {
+  const file = path.join(process.cwd(), "data", fileName);
+  return JSON.parse(await readFile(file, "utf8"));
+}
+
+export async function getProducts(simulation = NO_SIMULATION) {
+  await simulate(simulation);
+  return readData<Product[]>("products.json");
+}
+
+export async function getProduct(id: string, simulation = NO_SIMULATION) {
+  const products = await getProducts(simulation);
+  return products.find((product) => product.id === id);
+}
+
+export async function getReviews(
+  productId: string,
+  simulation = NO_SIMULATION,
+) {
+  await simulate(simulation);
+  const reviews = await readData<Review[]>("reviews.json");
+  return reviews.filter((review) => review.productId === productId);
+}
+
+export async function getPromo(simulation = NO_SIMULATION) {
+  await simulate(simulation);
+  return {
+    text: "Spring sale: 15% off everything for the home.",
+    code: "SPRING15",
+  };
+}
+
+/** Turns a fake-API call into an HTTP response: 200 with JSON, 404, or a simulated 503. */
+export async function toResponse(load: () => Promise<unknown>) {
+  try {
+    const data = await load();
+    if (data === undefined) {
+      return Response.json({ error: "Not found" }, { status: 404 });
+    }
+    return Response.json(data, { headers: { "Cache-Control": "no-store" } });
+  } catch (error) {
+    if (error instanceof SimulatedFailure) {
+      return Response.json({ error: error.message }, { status: 503 });
+    }
+    throw error;
+  }
+}

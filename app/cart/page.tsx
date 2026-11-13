@@ -1,0 +1,64 @@
+"use client";
+
+import Link from "next/link";
+
+import { useCart } from "@/components/cart-provider";
+import { Button } from "@/components/ui/button";
+import { formatPrice } from "@/lib/format";
+
+export default function CartPage() {
+  const { items, removeItem } = useCart();
+  const total = items.reduce(
+    (sum, item) => sum + item.price * item.quantity,
+    0,
+  );
+
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold tracking-tight">Your cart</h1>
+      {items.length === 0 ? (
+        <p className="text-muted-foreground">
+          Your cart is empty.{" "}
+          <Link href="/products" className="underline underline-offset-4">
+            Browse the products
+          </Link>
+          .
+        </p>
+      ) : (
+        <>
+          <ul className="divide-y rounded-xl border">
+            {items.map((item) => (
+              <li key={item.id} className="flex items-center gap-3 p-3">
+                <img
+                  src={item.image}
+                  alt=""
+                  className="size-14 rounded-lg border"
+                />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-medium">{item.name}</p>
+                  <p className="text-sm text-muted-foreground">
+                    {item.quantity} × {formatPrice(item.price)}
+                  </p>
+                </div>
+                <Button
+                  variant="outline"
+                  className="h-11"
+                  onClick={() => removeItem(item.id)}
+                >
+                  Remove
+                </Button>
+              </li>
+            ))}
+          </ul>
+          <p className="flex items-center justify-between text-lg font-semibold">
+            <span>Total</span>
+            <span>{formatPrice(total)}</span>
+          </p>
+          <Button asChild className="h-11 w-full sm:w-auto sm:px-8">
+            <Link href="/checkout">Checkout</Link>
+          </Button>
+        </>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "tote-bag",
+    "name": "Canvas Tote Bag",
+    "price": 24,
+    "category": "Accessories",
+    "description": "Sturdy cotton bag with a long strap, for daily shopping.",
+    "image": "/images/products/tote-bag.jpg",
+    "stock": 42
+  },
+  {
+    "id": "coffee-mug",
+    "name": "Ceramic Coffee Mug",
+    "price": 14,
+    "category": "Home",
+    "description": "Holds 350 ml and keeps its colour in the dishwasher.",
+    "image": "/images/products/coffee-mug.jpg",
+    "stock": 120
+  },
+  {
+    "id": "wool-beanie",
+    "name": "Wool Beanie",
+    "price": 19,
+    "category": "Accessories",
+    "description": "Soft merino wool for cold mornings.",
+    "image": "/images/products/wool-beanie.jpg",
+    "stock": 0
+  },
+  {
+    "id": "desk-plant",
+    "name": "Desk Plant",
+    "price": 32,
+    "category": "Home",
+    "description": "A small snake plant in a clay pot. Needs water twice a month.",
+    "image": "/images/products/desk-plant.jpg",
+    "stock": 17
+  },
+  {
+    "id": "dotted-notebook",
+    "name": "Dotted Notebook",
+    "price": 11,
+    "category": "Stationery",
+    "description": "120 pages of thick, smooth paper with a ribbon marker.",
+    "image": "/images/products/dotted-notebook.jpg",
+    "stock": 230
+  },
+  {
+    "id": "water-bottle",
+    "name": "Steel Water Bottle",
+    "price": 27,
+    "category": "Accessories",
+    "description": "Keeps drinks cold for 24 hours and hot for 12.",
+    "image": "/images/products/water-bottle.jpg",
+    "stock": 64
+  },
+  {
+    "id": "desk-lamp",
+    "name": "Desk Lamp",
+    "price": 45,
+    "category": "Home",
+    "description": "Warm light with three brightness levels and a steel base.",
+    "image": "/images/products/desk-lamp.jpg",
+    "stock": 8
+  },
+  {
+    "id": "soy-candle",
+    "name": "Soy Candle",
+    "price": 16,
+    "category": "Home",
+    "description": "Burns for 40 hours. Smells of cedar and orange peel.",
+    "image": "/images/products/soy-candle.jpg",
+    "stock": 75
+  }
+]
