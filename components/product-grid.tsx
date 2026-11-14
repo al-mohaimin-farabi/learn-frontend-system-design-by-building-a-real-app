@@ -1,34 +1,52 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 import { ProductCard } from "@/components/product-card";
 import { Button } from "@/components/ui/button";
 import type { Product } from "@/lib/fake-api";
 import { scoreProduct } from "@/lib/relevance";
+import { yieldToMain } from "@/lib/yield-to-main";
 
 const ALL = "All";
 
 export function ProductGrid({ products }: { products: Product[] }) {
   const [category, setCategory] = useState(ALL);
   const [visibleProducts, setVisibleProducts] = useState(products);
+  // Scores already worked out, so pressing a filter twice never repeats the work.
+  const scores = useRef(new Map<string, number>());
+  // Only the newest click may update the list, if filters are pressed quickly.
+  const latestClick = useRef(0);
   const categories = [
     ALL,
     ...new Set(products.map((product) => product.category)),
   ];
 
-  function chooseCategory(nextCategory: string) {
+  async function chooseCategory(nextCategory: string) {
+    const thisClick = ++latestClick.current;
+    // Show the pressed button at once: this is what the visitor is waiting for.
     setCategory(nextCategory);
+    await yieldToMain();
+
     const matching = products.filter(
       (product) => nextCategory === ALL || product.category === nextCategory,
     );
-    // Best matches first. Every product is scored right here, inside the click.
-    const scored = matching.map((product) => ({
-      product,
-      score: scoreProduct(product),
-    }));
-    scored.sort((first, second) => second.score - first.score);
-    setVisibleProducts(scored.map((entry) => entry.product));
+    for (const product of matching) {
+      if (!scores.current.has(product.id)) {
+        scores.current.set(product.id, scoreProduct(product));
+        // One product is about 30 ms of work. Pause after each, so no single
+        // task is long enough to block painting or the next click.
+        await yieldToMain();
+      }
+      if (thisClick !== latestClick.current) return;
+    }
+
+    const sorted = [...matching].sort(
+      (first, second) =>
+        (scores.current.get(second.id) ?? 0) -
+        (scores.current.get(first.id) ?? 0),
+    );
+    setVisibleProducts(sorted);
   }
 
   return (
