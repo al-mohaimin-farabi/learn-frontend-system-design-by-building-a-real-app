@@ -104,6 +104,17 @@ export async function placeOrder(
   return { orderId: `CW-${Date.now().toString(36).toUpperCase()}` };
 }
 
+/** Pretends to save a heart on a product. A real shop would store it in a database. */
+export async function saveWishlistChoice(
+  productId: string,
+  liked: boolean,
+  simulation = NO_SIMULATION,
+) {
+  const product = await getProduct(productId, simulation);
+  if (!product) return undefined;
+  return { id: productId, liked };
+}
+
 export async function getPromo(simulation = NO_SIMULATION) {
   await simulate(simulation);
   return {
