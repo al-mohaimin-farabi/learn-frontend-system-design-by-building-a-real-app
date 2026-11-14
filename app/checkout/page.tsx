@@ -4,9 +4,9 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useState } from "react";
 
-import { useCart } from "@/components/cart-provider";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
+import { getCartTotal, useCartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
 
 // A dynamic import turns the payment form into a separate file,
@@ -16,12 +16,9 @@ const PaymentForm = dynamic(() => import("@/components/payment-form"), {
 });
 
 export default function CheckoutPage() {
-  const { items } = useCart();
+  const items = useCartStore((state) => state.items);
   const [paying, setPaying] = useState(false);
-  const total = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0,
-  );
+  const total = getCartTotal(items);
 
   if (items.length === 0) {
     return (

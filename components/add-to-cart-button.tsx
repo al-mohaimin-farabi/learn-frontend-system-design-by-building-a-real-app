@@ -2,14 +2,14 @@
 
 import { toast } from "sonner";
 
-import { useCart } from "@/components/cart-provider";
 import { Button } from "@/components/ui/button";
+import { useCartStore } from "@/lib/cart-store";
 import type { Product } from "@/lib/fake-api";
 
 // The only part of the product page that needs JavaScript in the browser:
 // it reacts to a click and changes the cart.
 export function AddToCartButton({ product }: { product: Product }) {
-  const { addItem } = useCart();
+  const addItem = useCartStore((state) => state.addItem);
 
   function addToCart() {
     addItem(product);

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
-import { CartProvider } from "@/components/cart-provider";
 import { PromoBanner } from "@/components/promo-banner";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
@@ -21,17 +20,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
-        <CartProvider>
-          <PromoBanner />
-          <SiteHeader />
-          <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
-            {children}
-          </main>
-          <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
-            Cartwheel is a practice shop. Nothing here is really for sale.
-          </footer>
-          <Toaster theme="light" />
-        </CartProvider>
+        <PromoBanner />
+        <SiteHeader />
+        <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">
+          {children}
+        </main>
+        <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
+          Cartwheel is a practice shop. Nothing here is really for sale.
+        </footer>
+        <Toaster theme="light" />
       </body>
     </html>
   );

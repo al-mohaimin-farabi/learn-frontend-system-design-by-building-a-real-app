@@ -3,11 +3,11 @@
 import { ShoppingCart } from "lucide-react";
 import Link from "next/link";
 
-import { useCart } from "@/components/cart-provider";
+import { getCartCount, useCartStore } from "@/lib/cart-store";
 
 export function CartLink() {
-  const { items } = useCart();
-  const count = items.reduce((total, item) => total + item.quantity, 0);
+  // Selecting a number, not the array, so this only re-renders when the count changes.
+  const count = useCartStore((state) => getCartCount(state.items));
 
   return (
     <Link

@@ -3,16 +3,14 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { useCart } from "@/components/cart-provider";
 import { Button } from "@/components/ui/button";
+import { getCartTotal, useCartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
 
 export default function CartPage() {
-  const { items, removeItem } = useCart();
-  const total = items.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0,
-  );
+  const items = useCartStore((state) => state.items);
+  const removeItem = useCartStore((state) => state.removeItem);
+  const total = getCartTotal(items);
 
   return (
     <div className="space-y-4">
