@@ -1,80 +1,83 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
-import { ProductCard } from "@/components/product-card";
-import { Button } from "@/components/ui/button";
+import { ProductList } from "@/components/product-list";
+import { ProductToolbar } from "@/components/product-toolbar";
 import type { Product } from "@/lib/fake-api";
+import {
+  filterByCategory,
+  getCategories,
+  parseFilters,
+  sortProducts,
+} from "@/lib/product-filters";
 import { scoreProduct } from "@/lib/relevance";
 import { yieldToMain } from "@/lib/yield-to-main";
 
-const ALL = "All";
+// Scores already worked out, so going back to a list never repeats the work.
+const scores = new Map<string, number>();
 
+type Ranking = { category: string; ids: string[] };
+
+// The filters come from the URL, not from state: the address is the one source of truth.
 export function ProductGrid({ products }: { products: Product[] }) {
-  const [category, setCategory] = useState(ALL);
-  const [visibleProducts, setVisibleProducts] = useState(products);
-  // Scores already worked out, so pressing a filter twice never repeats the work.
-  const scores = useRef(new Map<string, number>());
-  // Only the newest click may update the list, if filters are pressed quickly.
-  const latestClick = useRef(0);
-  const categories = [
-    ALL,
-    ...new Set(products.map((product) => product.category)),
-  ];
+  const searchParams = useSearchParams();
+  const categories = getCategories(products);
+  const filters = parseFilters(searchParams, categories);
+  const matching = filterByCategory(products, filters.category);
+  const [ranking, setRanking] = useState<Ranking | null>(null);
 
-  async function chooseCategory(nextCategory: string) {
-    const thisClick = ++latestClick.current;
-    // Show the pressed button at once: this is what the visitor is waiting for.
-    setCategory(nextCategory);
-    await yieldToMain();
+  // "Best match" is slow work (about 30 ms per product), so it runs in small steps
+  // that give the browser time to paint and react. It starts again whenever the
+  // address changes, and a newer address cancels an older run.
+  useEffect(() => {
+    if (filters.sort !== "best") return;
+    let cancelled = false;
 
-    const matching = products.filter(
-      (product) => nextCategory === ALL || product.category === nextCategory,
-    );
-    for (const product of matching) {
-      if (!scores.current.has(product.id)) {
-        scores.current.set(product.id, scoreProduct(product));
-        // One product is about 30 ms of work. Pause after each, so no single
-        // task is long enough to block painting or the next click.
-        await yieldToMain();
+    async function rankMatching() {
+      const inCategory = filterByCategory(products, filters.category);
+      await yieldToMain();
+      for (const product of inCategory) {
+        if (!scores.has(product.id)) {
+          scores.set(product.id, scoreProduct(product));
+          await yieldToMain();
+        }
+        if (cancelled) return;
       }
-      if (thisClick !== latestClick.current) return;
+      const ids = [...inCategory]
+        .sort(
+          (first, second) =>
+            (scores.get(second.id) ?? 0) - (scores.get(first.id) ?? 0),
+        )
+        .map((product) => product.id);
+      setRanking({ category: filters.category, ids });
     }
 
-    const sorted = [...matching].sort(
-      (first, second) =>
-        (scores.current.get(second.id) ?? 0) -
-        (scores.current.get(first.id) ?? 0),
+    rankMatching();
+    return () => {
+      cancelled = true;
+    };
+  }, [products, filters.category, filters.sort]);
+
+  const rankingReady =
+    filters.sort === "best" && ranking?.category === filters.category;
+  let visibleProducts = matching;
+  if (filters.sort !== "best") {
+    visibleProducts = sortProducts(matching, filters.sort);
+  } else if (rankingReady) {
+    // The best-match order worked out above, in the same category as the address.
+    visibleProducts = ranking.ids.flatMap((id) =>
+      matching.filter((product) => product.id === id),
     );
-    setVisibleProducts(sorted);
   }
 
   return (
     <div className="space-y-4">
-      <div
-        role="group"
-        aria-label="Filter by category"
-        className="flex flex-wrap gap-2"
-      >
-        {categories.map((name) => (
-          <Button
-            key={name}
-            variant={name === category ? "default" : "outline"}
-            className="h-11 px-4"
-            aria-pressed={name === category}
-            onClick={() => chooseCategory(name)}
-          >
-            {name}
-          </Button>
-        ))}
+      <ProductToolbar categories={categories} filters={filters} />
+      <div aria-busy={filters.sort === "best" && !rankingReady}>
+        <ProductList products={visibleProducts} />
       </div>
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-        {visibleProducts.map((product) => (
-          <li key={product.id}>
-            <ProductCard product={product} />
-          </li>
-        ))}
-      </ul>
     </div>
   );
 }
