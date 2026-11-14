@@ -15,6 +15,7 @@ type CartState = {
   items: CartItem[];
   addItem: (product: Product) => void;
   removeItem: (id: string) => void;
+  clearCart: () => void;
 };
 
 // One store for the whole app, kept in the browser's localStorage.
@@ -46,6 +47,8 @@ export const useCartStore = create<CartState>()(
             items: [...state.items, { id, name, price, image, quantity: 1 }],
           };
         }),
+
+      clearCart: () => set({ items: [] }),
 
       removeItem: (id) =>
         set((state) => ({

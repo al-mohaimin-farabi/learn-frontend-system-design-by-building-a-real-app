@@ -46,6 +46,15 @@ export class SimulatedFailure extends Error {
   }
 }
 
+export class CardDeclined extends Error {
+  constructor() {
+    super("Your card was declined.");
+  }
+}
+
+// Like a payment company's test cards: this number is always declined.
+export const DECLINED_TEST_CARD = "4000000000000002";
+
 function wait(ms: number) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -82,6 +91,19 @@ export async function getReviews(
   return reviews.filter((review) => review.productId === productId);
 }
 
+/** Pretends to take a payment. The decline test card always fails. */
+export async function placeOrder(
+  cardNumber: string,
+  simulation = NO_SIMULATION,
+) {
+  await simulate(simulation);
+  // People type card numbers with spaces, so compare the digits only.
+  if (cardNumber.replace(/\s/g, "") === DECLINED_TEST_CARD) {
+    throw new CardDeclined();
+  }
+  return { orderId: `CW-${Date.now().toString(36).toUpperCase()}` };
+}
+
 export async function getPromo(simulation = NO_SIMULATION) {
   await simulate(simulation);
   return {
@@ -101,6 +123,9 @@ export async function toResponse(load: () => Promise<unknown>) {
   } catch (error) {
     if (error instanceof SimulatedFailure) {
       return Response.json({ error: error.message }, { status: 503 });
+    }
+    if (error instanceof CardDeclined) {
+      return Response.json({ error: error.message }, { status: 402 });
     }
     throw error;
   }
