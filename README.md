@@ -2,35 +2,45 @@
 
 **Build a real online shop from an empty starter to a production-ready app, one concept at a time.**
 
-> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and the first chapter are being built.
+> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and chapters 1 and 2 are built. Chapters 3 to 9 are still being written.
 
 ---
 
 ## What you'll build
 
-**Cartwheel** is an online shop with:
+**Cartwheel** is a small online shop. It works from the first minute, but the starter is built the naive way, on purpose, so every chapter has something real to fix.
 
-- a product list, product pages and search
-- a cart and a checkout
-- a seller dashboard
+| Page | What it is | Ready from |
+|---|---|---|
+| `/` | Home page with a hero image and a promo banner | `00-starter` |
+| `/products` | The product list with category filters | `00-starter` |
+| `/products/[id]` | A product page with a photo, details, "Add to cart" and slow reviews | `00-starter` |
+| `/cart` | The cart (kept in memory for now) | `00-starter` |
+| `/checkout` | A checkout with a payment form | `02-performance` |
+| `/seller` | A seller inventory table with 10,000 rows | `02-performance` |
+| `/search` | Search (a placeholder until chapter 4) | chapter 4 |
 
-You start from a simple starter and improve it chapter by chapter, the same way real apps grow.
+There is no database. The shop has a **built-in fake API** (`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews`, `/api/promo`). Add `?delay=2000` to a request to make it slow, or `?fail=50` to make it fail half the time, so you can practise on a bad network.
+
+You start from the starter and improve it chapter by chapter, the same way real apps grow.
 
 ## How it works
 
 - **9 chapters**, one for each topic in the lessons. Each chapter continues from where the previous one ended.
 - **Every chapter is a Git branch** holding the finished code for that chapter.
-- **Every step is one commit**, so you can see exactly what changed.
+- **Every step is one commit**, so you can see exactly what changed. The commit message starts with the step number, like `2.3 A virtualized 10,000-row seller inventory`.
 - **Every step has a "How to check it works" list** using your browser's DevTools.
 - **The theory for every step** is in the lessons. This repo is where you practice.
 
 ## Chapters
 
+Chapters 1 and 2 are finished. The other branches are created as each chapter is written.
+
 | Branch | Chapter | You'll build |
 |---|---|---|
 | `00-starter` | Starting point | A Next.js app with UI components, fake product data and simple pages |
-| `01-rendering` | Rendering | Fast, search-friendly product pages and streaming reviews |
-| `02-performance` | Performance | Optimized images and fonts, no layout jumps, a 10,000-row seller table |
+| `01-rendering` | Rendering | A static product list, product pages that refresh every minute, streaming reviews, a small client button and a hydration fix (steps 1.1 to 1.5) |
+| `02-performance` | Performance | A prioritized hero and optimized images, no layout jumps, `next/font`, a 10,000-row seller table, checkout code loaded on demand and filters that stay responsive (steps 2.1 to 2.5) |
 | `03-state` | State Management | A cart that survives refresh and syncs across tabs, shareable filters |
 | `04-networking` | Networking | Search-as-you-type, live stock counts, retries and timeouts |
 | `05-caching` | Caching | An installable app that works offline |
@@ -52,7 +62,7 @@ git switch -c my-cartwheel
 
 # 3. Install and run
 pnpm install
-pnpm dev
+pnpm dev        # then open http://localhost:3000
 ```
 
 **Stuck, or want to skip ahead?**
@@ -60,6 +70,8 @@ pnpm dev
 ```bash
 git switch 02-performance               # the finished code at the end of chapter 2
 git diff 01-rendering 02-performance    # everything chapter 2 changed
+git log --oneline 02-performance        # one commit per step
+git show <commit>                       # exactly what one step changed
 ```
 
 > 💡 Save your work before switching branches: `git add -A && git commit -m "my progress"`
