@@ -96,13 +96,56 @@ export async function getProduct(id: string, simulation = NO_SIMULATION) {
   return products.find((product) => product.id === id);
 }
 
-export async function getReviews(
+export const REVIEWS_PAGE_SIZE = 3;
+const MAX_REVIEWS_PAGE_SIZE = 20;
+
+export type ReviewsPage = { reviews: Review[]; nextCursor: string | null };
+
+// Newest first. The date alone is not unique, so the id breaks ties.
+function newestFirst(first: Review, second: Review) {
+  return (
+    second.date.localeCompare(first.date) || second.id.localeCompare(first.id)
+  );
+}
+
+// A cursor remembers the last review the visitor saw: "continue after this one".
+// It is not "page 2", so reviews added at the top later can't shift what comes next.
+// Treat it as an opaque string: only this file knows how it is built.
+function toCursor(review: Review) {
+  return `${review.date}_${review.id}`;
+}
+
+function afterCursor(cursor: string) {
+  const [date, id] = cursor.split("_");
+  return (review: Review) => newestFirst({ date, id } as Review, review) < 0;
+}
+
+/** One page of a product's reviews, newest first, plus where the next page starts. */
+export async function getReviewsPage(
   productId: string,
+  options: { cursor?: string; limit?: number } = {},
   simulation = NO_SIMULATION,
-) {
+): Promise<ReviewsPage> {
   await simulate(simulation);
-  const reviews = await readData<Review[]>("reviews.json");
-  return reviews.filter((review) => review.productId === productId);
+  const limit = Math.min(
+    Math.max(Math.floor(options.limit ?? REVIEWS_PAGE_SIZE), 1),
+    MAX_REVIEWS_PAGE_SIZE,
+  );
+  const all = await readData<Review[]>("reviews.json");
+  const newestFirstReviews = all
+    .filter((review) => review.productId === productId)
+    .sort(newestFirst);
+
+  const remaining = options.cursor
+    ? newestFirstReviews.filter(afterCursor(options.cursor))
+    : newestFirstReviews;
+
+  const reviews = remaining.slice(0, limit);
+  const hasMore = remaining.length > limit;
+  return {
+    reviews,
+    nextCursor: hasMore ? toCursor(reviews[reviews.length - 1]) : null,
+  };
 }
 
 /** Pretends to take a payment. The decline test card always fails. */

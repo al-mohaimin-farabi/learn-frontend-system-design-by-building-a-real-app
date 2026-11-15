@@ -6,9 +6,9 @@ import { Suspense } from "react";
 
 import { DeliveryNote } from "@/components/delivery-note";
 import { ProductDetails } from "@/components/product-details";
-import { ReviewList } from "@/components/review-list";
+import { ReviewsSection } from "@/components/reviews-section";
 import { Skeleton } from "@/components/ui/skeleton";
-import { getProduct, getProducts, getReviews } from "@/lib/fake-api";
+import { getProduct, getProducts, getReviewsPage } from "@/lib/fake-api";
 
 // The reviews service is slow: it takes 2 seconds to answer.
 const SLOW_REVIEWS = { delayMs: 2000, failPercent: 0 };
@@ -34,8 +34,15 @@ async function loadProduct(id: string) {
 async function Reviews({ id }: { id: string }) {
   // Wait for a real visitor before loading, instead of loading at build time.
   await connection();
-  const reviews = await getReviews(id, SLOW_REVIEWS);
-  return <ReviewList reviews={reviews} />;
+  // Only the newest few. The rest load when the visitor asks for them.
+  const firstPage = await getReviewsPage(id, {}, SLOW_REVIEWS);
+  return (
+    <ReviewsSection
+      productId={id}
+      initialReviews={firstPage.reviews}
+      initialCursor={firstPage.nextCursor}
+    />
+  );
 }
 
 export default async function ProductPage({

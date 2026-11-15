@@ -190,5 +190,453 @@
     "rating": 3,
     "text": "Exactly as described. Would buy again.",
     "date": "2026-07-13T22:30:00Z"
+  },
+  {
+    "id": "r25",
+    "productId": "tote-bag",
+    "author": "Amira",
+    "rating": 3,
+    "text": "Exactly as pictured, and it arrived quickly.",
+    "date": "2026-01-01T08:15:00Z"
+  },
+  {
+    "id": "r26",
+    "productId": "tote-bag",
+    "author": "Farah",
+    "rating": 4,
+    "text": "Good quality for the price. I would buy it again.",
+    "date": "2026-03-12T10:15:00Z"
+  },
+  {
+    "id": "r27",
+    "productId": "tote-bag",
+    "author": "Kofi",
+    "rating": 5,
+    "text": "A bit plain, but it does the job well.",
+    "date": "2026-05-23T12:15:00Z"
+  },
+  {
+    "id": "r28",
+    "productId": "tote-bag",
+    "author": "Dara",
+    "rating": 3,
+    "text": "My favourite thing on the desk this year.",
+    "date": "2026-07-07T14:15:00Z"
+  },
+  {
+    "id": "r29",
+    "productId": "tote-bag",
+    "author": "Ivo",
+    "rating": 4,
+    "text": "Bought one as a gift and it was a hit.",
+    "date": "2026-09-18T16:15:00Z"
+  },
+  {
+    "id": "r30",
+    "productId": "tote-bag",
+    "author": "Ben",
+    "rating": 5,
+    "text": "Feels sturdy, and the colour is lovely.",
+    "date": "2026-02-02T18:15:00Z"
+  },
+  {
+    "id": "r31",
+    "productId": "tote-bag",
+    "author": "Gus",
+    "rating": 3,
+    "text": "Smaller than I expected, but still useful.",
+    "date": "2026-04-13T20:15:00Z"
+  },
+  {
+    "id": "r32",
+    "productId": "coffee-mug",
+    "author": "Ben",
+    "rating": 4,
+    "text": "My favourite thing on the desk this year.",
+    "date": "2026-02-08T08:15:00Z"
+  },
+  {
+    "id": "r33",
+    "productId": "coffee-mug",
+    "author": "Gus",
+    "rating": 5,
+    "text": "Bought one as a gift and it was a hit.",
+    "date": "2026-04-19T10:15:00Z"
+  },
+  {
+    "id": "r34",
+    "productId": "coffee-mug",
+    "author": "Lena",
+    "rating": 3,
+    "text": "Feels sturdy, and the colour is lovely.",
+    "date": "2026-06-03T12:15:00Z"
+  },
+  {
+    "id": "r35",
+    "productId": "coffee-mug",
+    "author": "Eli",
+    "rating": 4,
+    "text": "Smaller than I expected, but still useful.",
+    "date": "2026-08-14T14:15:00Z"
+  },
+  {
+    "id": "r36",
+    "productId": "coffee-mug",
+    "author": "Jun",
+    "rating": 5,
+    "text": "Great value. Packaging could be better.",
+    "date": "2026-01-25T16:15:00Z"
+  },
+  {
+    "id": "r37",
+    "productId": "coffee-mug",
+    "author": "Chen",
+    "rating": 3,
+    "text": "Does what it says. No complaints.",
+    "date": "2026-03-09T18:15:00Z"
+  },
+  {
+    "id": "r38",
+    "productId": "coffee-mug",
+    "author": "Hana",
+    "rating": 4,
+    "text": "I use it every day and it still looks new.",
+    "date": "2026-05-20T20:15:00Z"
+  },
+  {
+    "id": "r39",
+    "productId": "wool-beanie",
+    "author": "Chen",
+    "rating": 5,
+    "text": "Smaller than I expected, but still useful.",
+    "date": "2026-03-15T08:15:00Z"
+  },
+  {
+    "id": "r40",
+    "productId": "wool-beanie",
+    "author": "Hana",
+    "rating": 3,
+    "text": "Great value. Packaging could be better.",
+    "date": "2026-05-26T10:15:00Z"
+  },
+  {
+    "id": "r41",
+    "productId": "wool-beanie",
+    "author": "Amira",
+    "rating": 4,
+    "text": "Does what it says. No complaints.",
+    "date": "2026-07-10T12:15:00Z"
+  },
+  {
+    "id": "r42",
+    "productId": "wool-beanie",
+    "author": "Farah",
+    "rating": 5,
+    "text": "I use it every day and it still looks new.",
+    "date": "2026-09-21T14:15:00Z"
+  },
+  {
+    "id": "r43",
+    "productId": "wool-beanie",
+    "author": "Kofi",
+    "rating": 3,
+    "text": "Exactly as pictured, and it arrived quickly.",
+    "date": "2026-02-05T16:15:00Z"
+  },
+  {
+    "id": "r44",
+    "productId": "wool-beanie",
+    "author": "Dara",
+    "rating": 4,
+    "text": "Good quality for the price. I would buy it again.",
+    "date": "2026-04-16T18:15:00Z"
+  },
+  {
+    "id": "r45",
+    "productId": "wool-beanie",
+    "author": "Ivo",
+    "rating": 5,
+    "text": "A bit plain, but it does the job well.",
+    "date": "2026-06-27T20:15:00Z"
+  },
+  {
+    "id": "r46",
+    "productId": "desk-plant",
+    "author": "Dara",
+    "rating": 3,
+    "text": "I use it every day and it still looks new.",
+    "date": "2026-04-22T08:15:00Z"
+  },
+  {
+    "id": "r47",
+    "productId": "desk-plant",
+    "author": "Ivo",
+    "rating": 4,
+    "text": "Exactly as pictured, and it arrived quickly.",
+    "date": "2026-06-06T10:15:00Z"
+  },
+  {
+    "id": "r48",
+    "productId": "desk-plant",
+    "author": "Ben",
+    "rating": 5,
+    "text": "Good quality for the price. I would buy it again.",
+    "date": "2026-08-17T12:15:00Z"
+  },
+  {
+    "id": "r49",
+    "productId": "desk-plant",
+    "author": "Gus",
+    "rating": 3,
+    "text": "A bit plain, but it does the job well.",
+    "date": "2026-01-01T14:15:00Z"
+  },
+  {
+    "id": "r50",
+    "productId": "desk-plant",
+    "author": "Lena",
+    "rating": 4,
+    "text": "My favourite thing on the desk this year.",
+    "date": "2026-03-12T16:15:00Z"
+  },
+  {
+    "id": "r51",
+    "productId": "desk-plant",
+    "author": "Eli",
+    "rating": 5,
+    "text": "Bought one as a gift and it was a hit.",
+    "date": "2026-05-23T18:15:00Z"
+  },
+  {
+    "id": "r52",
+    "productId": "desk-plant",
+    "author": "Jun",
+    "rating": 3,
+    "text": "Feels sturdy, and the colour is lovely.",
+    "date": "2026-07-07T20:15:00Z"
+  },
+  {
+    "id": "r53",
+    "productId": "dotted-notebook",
+    "author": "Eli",
+    "rating": 4,
+    "text": "A bit plain, but it does the job well.",
+    "date": "2026-05-02T08:15:00Z"
+  },
+  {
+    "id": "r54",
+    "productId": "dotted-notebook",
+    "author": "Jun",
+    "rating": 5,
+    "text": "My favourite thing on the desk this year.",
+    "date": "2026-07-13T10:15:00Z"
+  },
+  {
+    "id": "r55",
+    "productId": "dotted-notebook",
+    "author": "Chen",
+    "rating": 3,
+    "text": "Bought one as a gift and it was a hit.",
+    "date": "2026-09-24T12:15:00Z"
+  },
+  {
+    "id": "r56",
+    "productId": "dotted-notebook",
+    "author": "Hana",
+    "rating": 4,
+    "text": "Feels sturdy, and the colour is lovely.",
+    "date": "2026-02-08T14:15:00Z"
+  },
+  {
+    "id": "r57",
+    "productId": "dotted-notebook",
+    "author": "Amira",
+    "rating": 5,
+    "text": "Smaller than I expected, but still useful.",
+    "date": "2026-04-19T16:15:00Z"
+  },
+  {
+    "id": "r58",
+    "productId": "dotted-notebook",
+    "author": "Farah",
+    "rating": 3,
+    "text": "Great value. Packaging could be better.",
+    "date": "2026-06-03T18:15:00Z"
+  },
+  {
+    "id": "r59",
+    "productId": "dotted-notebook",
+    "author": "Kofi",
+    "rating": 4,
+    "text": "Does what it says. No complaints.",
+    "date": "2026-08-14T20:15:00Z"
+  },
+  {
+    "id": "r60",
+    "productId": "water-bottle",
+    "author": "Farah",
+    "rating": 5,
+    "text": "Feels sturdy, and the colour is lovely.",
+    "date": "2026-06-09T08:15:00Z"
+  },
+  {
+    "id": "r61",
+    "productId": "water-bottle",
+    "author": "Kofi",
+    "rating": 3,
+    "text": "Smaller than I expected, but still useful.",
+    "date": "2026-08-20T10:15:00Z"
+  },
+  {
+    "id": "r62",
+    "productId": "water-bottle",
+    "author": "Dara",
+    "rating": 4,
+    "text": "Great value. Packaging could be better.",
+    "date": "2026-01-04T12:15:00Z"
+  },
+  {
+    "id": "r63",
+    "productId": "water-bottle",
+    "author": "Ivo",
+    "rating": 5,
+    "text": "Does what it says. No complaints.",
+    "date": "2026-03-15T14:15:00Z"
+  },
+  {
+    "id": "r64",
+    "productId": "water-bottle",
+    "author": "Ben",
+    "rating": 3,
+    "text": "I use it every day and it still looks new.",
+    "date": "2026-05-26T16:15:00Z"
+  },
+  {
+    "id": "r65",
+    "productId": "water-bottle",
+    "author": "Gus",
+    "rating": 4,
+    "text": "Exactly as pictured, and it arrived quickly.",
+    "date": "2026-07-10T18:15:00Z"
+  },
+  {
+    "id": "r66",
+    "productId": "water-bottle",
+    "author": "Lena",
+    "rating": 5,
+    "text": "Good quality for the price. I would buy it again.",
+    "date": "2026-09-21T20:15:00Z"
+  },
+  {
+    "id": "r67",
+    "productId": "desk-lamp",
+    "author": "Gus",
+    "rating": 3,
+    "text": "Does what it says. No complaints.",
+    "date": "2026-07-16T08:15:00Z"
+  },
+  {
+    "id": "r68",
+    "productId": "desk-lamp",
+    "author": "Lena",
+    "rating": 4,
+    "text": "I use it every day and it still looks new.",
+    "date": "2026-09-27T10:15:00Z"
+  },
+  {
+    "id": "r69",
+    "productId": "desk-lamp",
+    "author": "Eli",
+    "rating": 5,
+    "text": "Exactly as pictured, and it arrived quickly.",
+    "date": "2026-02-11T12:15:00Z"
+  },
+  {
+    "id": "r70",
+    "productId": "desk-lamp",
+    "author": "Jun",
+    "rating": 3,
+    "text": "Good quality for the price. I would buy it again.",
+    "date": "2026-04-22T14:15:00Z"
+  },
+  {
+    "id": "r71",
+    "productId": "desk-lamp",
+    "author": "Chen",
+    "rating": 4,
+    "text": "A bit plain, but it does the job well.",
+    "date": "2026-06-06T16:15:00Z"
+  },
+  {
+    "id": "r72",
+    "productId": "desk-lamp",
+    "author": "Hana",
+    "rating": 5,
+    "text": "My favourite thing on the desk this year.",
+    "date": "2026-08-17T18:15:00Z"
+  },
+  {
+    "id": "r73",
+    "productId": "desk-lamp",
+    "author": "Amira",
+    "rating": 3,
+    "text": "Bought one as a gift and it was a hit.",
+    "date": "2026-01-01T20:15:00Z"
+  },
+  {
+    "id": "r74",
+    "productId": "soy-candle",
+    "author": "Hana",
+    "rating": 4,
+    "text": "Good quality for the price. I would buy it again.",
+    "date": "2026-08-23T08:15:00Z"
+  },
+  {
+    "id": "r75",
+    "productId": "soy-candle",
+    "author": "Amira",
+    "rating": 5,
+    "text": "A bit plain, but it does the job well.",
+    "date": "2026-01-07T10:15:00Z"
+  },
+  {
+    "id": "r76",
+    "productId": "soy-candle",
+    "author": "Farah",
+    "rating": 3,
+    "text": "My favourite thing on the desk this year.",
+    "date": "2026-03-18T12:15:00Z"
+  },
+  {
+    "id": "r77",
+    "productId": "soy-candle",
+    "author": "Kofi",
+    "rating": 4,
+    "text": "Bought one as a gift and it was a hit.",
+    "date": "2026-05-02T14:15:00Z"
+  },
+  {
+    "id": "r78",
+    "productId": "soy-candle",
+    "author": "Dara",
+    "rating": 5,
+    "text": "Feels sturdy, and the colour is lovely.",
+    "date": "2026-07-13T16:15:00Z"
+  },
+  {
+    "id": "r79",
+    "productId": "soy-candle",
+    "author": "Ivo",
+    "rating": 3,
+    "text": "Smaller than I expected, but still useful.",
+    "date": "2026-09-24T18:15:00Z"
+  },
+  {
+    "id": "r80",
+    "productId": "soy-candle",
+    "author": "Ben",
+    "rating": 4,
+    "text": "Great value. Packaging could be better.",
+    "date": "2026-02-08T20:15:00Z"
   }
 ]
