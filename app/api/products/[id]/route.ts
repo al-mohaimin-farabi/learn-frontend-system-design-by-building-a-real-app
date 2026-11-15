@@ -9,5 +9,5 @@ export async function GET(
 ) {
   const { id } = await params;
   const simulation = readSimulation(request.nextUrl.searchParams);
-  return toResponse(() => getProduct(id, simulation));
+  return toResponse(() => getProduct(id, simulation), request, "revalidate");
 }

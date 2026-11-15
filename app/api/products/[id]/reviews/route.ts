@@ -20,14 +20,18 @@ export async function GET(
   }
 
   const simulation = readSimulation(searchParams);
-  return toResponse(() =>
-    getReviewsPage(
-      id,
-      {
-        cursor,
-        limit: Number.isFinite(limit) && limit > 0 ? limit : undefined,
-      },
-      simulation,
-    ),
+  return toResponse(
+    () =>
+      getReviewsPage(
+        id,
+        {
+          cursor,
+          limit: Number.isFinite(limit) && limit > 0 ? limit : undefined,
+        },
+        simulation,
+      ),
+    request,
+    // New reviews must show up, so the browser asks first. Unchanged pages cost a 304.
+    "revalidate",
   );
 }

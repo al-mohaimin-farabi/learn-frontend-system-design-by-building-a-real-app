@@ -15,10 +15,14 @@ export function GET(request: NextRequest) {
   if (!query) return Response.json([]);
 
   const simulation = readSimulation(params);
-  return toResponse(() =>
-    searchProducts(query, {
-      ...simulation,
-      delayMs: simulation.delayMs || searchDelayMs(query),
-    }),
+  return toResponse(
+    () =>
+      searchProducts(query, {
+        ...simulation,
+        delayMs: simulation.delayMs || searchDelayMs(query),
+      }),
+    request,
+    // Typing the same word again within a minute is answered from the browser's copy.
+    "short",
   );
 }

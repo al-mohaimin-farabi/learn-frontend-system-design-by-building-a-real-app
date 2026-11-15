@@ -1,6 +1,7 @@
 // The fake backend. In a real shop this would be a database or another team's API.
 // It runs on the server only: pages on the server call these functions directly,
 // and code in the browser reaches them through the routes in `app/api/`.
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 
@@ -180,14 +181,54 @@ export async function getPromo(simulation = NO_SIMULATION) {
   };
 }
 
-/** Turns a fake-API call into an HTTP response: 200 with JSON, 404, or a simulated 503. */
-export async function toResponse(load: () => Promise<unknown>) {
+// How a browser may reuse an answer. Each route picks the one that fits its data.
+//   no-store   live or personal data: never kept (the stock stream, a payment).
+//   revalidate kept, but the browser asks first. If nothing changed, a tiny 304 comes
+//              back instead of the whole answer (the product list and its reviews).
+//   short      the same answer is reused for a minute without asking (search results).
+export type CachePolicy = "no-store" | "revalidate" | "short";
+
+const CACHE_CONTROL: Record<CachePolicy, string> = {
+  "no-store": "no-store",
+  revalidate: "private, no-cache",
+  short: "private, max-age=60",
+};
+
+// The browser may send one tag, a list of tags, a weak tag (W/"..."), or "*".
+function etagMatches(header: string | null, etag: string) {
+  if (!header) return false;
+  const sent = header.split(",").map((tag) => tag.trim().replace(/^W\//, ""));
+  return sent.includes("*") || sent.includes(etag);
+}
+
+/** Turns a fake-API call into an HTTP response: 200 with JSON, 304, 404, or a simulated 503. */
+export async function toResponse(
+  load: () => Promise<unknown>,
+  request?: Request,
+  cache: CachePolicy = "no-store",
+) {
   try {
     const data = await load();
     if (data === undefined) {
       return Response.json({ error: "Not found" }, { status: 404 });
     }
-    return Response.json(data, { headers: { "Cache-Control": "no-store" } });
+
+    const body = JSON.stringify(data);
+    const headers: Record<string, string> = {
+      "Content-Type": "application/json",
+      "Cache-Control": CACHE_CONTROL[cache],
+    };
+
+    if (cache === "revalidate") {
+      // A fingerprint of the answer: it changes only when the answer does.
+      const etag = `"${createHash("sha1").update(body).digest("hex")}"`;
+      headers.ETag = etag;
+      if (etagMatches(request?.headers.get("If-None-Match") ?? null, etag)) {
+        // The browser's saved copy is still right, so send no body.
+        return new Response(null, { status: 304, headers });
+      }
+    }
+    return new Response(body, { headers });
   } catch (error) {
     if (error instanceof SimulatedFailure) {
       return Response.json({ error: error.message }, { status: 503 });

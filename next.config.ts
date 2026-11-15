@@ -3,6 +3,23 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  async headers() {
+    return [
+      {
+        // These pictures keep the same address if they change, so they can't be kept for
+        // a year. A day is reused without asking. For the following week the old one is
+        // still shown at once while the browser fetches the new one in the background.
+        // (Next.js already marks its own hashed files "immutable", for a year.)
+        source: "/images/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=86400, stale-while-revalidate=604800",
+          },
+        ],
+      },
+    ];
+  },
   turbopack: {
     // This folder is the whole project, even when it sits inside another one.
     root: __dirname,
