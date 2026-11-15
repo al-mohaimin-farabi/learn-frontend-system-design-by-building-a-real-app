@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { AddToCartButton } from "@/components/add-to-cart-button";
+import { LiveStock } from "@/components/live-stock";
 import { WishlistButton } from "@/components/wishlist-button";
 import type { Product } from "@/lib/fake-api";
 import { formatPrice } from "@/lib/format";
@@ -25,9 +26,7 @@ export function ProductDetails({ product }: { product: Product }) {
         <h1 className="text-2xl font-bold tracking-tight">{product.name}</h1>
         <p className="text-xl font-semibold">{formatPrice(product.price)}</p>
         <p>{product.description}</p>
-        <p className="text-sm text-muted-foreground">
-          {product.stock > 0 ? `${product.stock} in stock` : "Sold out"}
-        </p>
+        <LiveStock productId={product.id} initialStock={product.stock} />
         <div className="flex flex-wrap gap-2">
           <AddToCartButton product={product} />
           <WishlistButton productId={product.id} productName={product.name} />

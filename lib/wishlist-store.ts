@@ -1,6 +1,8 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
+import { practiceQuery } from "@/lib/practice-query";
+
 type WishlistState = {
   likedIds: string[];
   // Resolves to true when the server agreed, and false when the change was undone.
@@ -18,18 +20,6 @@ const confirmed = new Map<string, boolean>();
 function withLike(likedIds: string[], productId: string, liked: boolean) {
   const others = likedIds.filter((id) => id !== productId);
   return liked ? [...others, productId] : others;
-}
-
-// Lets you add ?fail=100 or ?delay=3000 to the page address to practise a bad network.
-function practiceQuery() {
-  const page = new URLSearchParams(window.location.search);
-  const forwarded = new URLSearchParams();
-  for (const name of ["delay", "fail"]) {
-    const value = page.get(name);
-    if (value) forwarded.set(name, value);
-  }
-  const query = forwarded.toString();
-  return query ? `?${query}` : "";
 }
 
 export const useWishlistStore = create<WishlistState>()(
