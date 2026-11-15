@@ -1,5 +1,10 @@
-import { ComingSoon } from "@/components/coming-soon";
+import { SearchBox } from "@/components/search-box";
 
 export default function SearchPage() {
-  return <ComingSoon title="Search" chapter="Chapter 4 (Networking)" />;
+  return (
+    <div className="space-y-4">
+      <h1 className="text-2xl font-bold tracking-tight">Search</h1>
+      <SearchBox />
+    </div>
+  );
 }

@@ -77,6 +77,20 @@ export async function getProducts(simulation = NO_SIMULATION) {
   return readData<Product[]>("products.json");
 }
 
+/** Products whose name, description or category contain every word of the query. */
+export async function searchProducts(
+  query: string,
+  simulation = NO_SIMULATION,
+) {
+  const products = await getProducts(simulation);
+  const words = query.toLowerCase().split(/\s+/).filter(Boolean);
+  return products.filter((product) => {
+    const text =
+      `${product.name} ${product.description} ${product.category}`.toLowerCase();
+    return words.every((word) => text.includes(word));
+  });
+}
+
 export async function getProduct(id: string, simulation = NO_SIMULATION) {
   const products = await getProducts(simulation);
   return products.find((product) => product.id === id);
