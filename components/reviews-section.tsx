@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { ErrorNotice } from "@/components/error-notice";
 import { ReviewList } from "@/components/review-list";
 import { Button } from "@/components/ui/button";
 import type { Review, ReviewsPage } from "@/lib/fake-api";
@@ -21,12 +22,12 @@ export function ReviewsSection({
   // Where the next page starts. null means there is nothing more to load.
   const [cursor, setCursor] = useState(initialCursor);
   const [loading, setLoading] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [error, setError] = useState<unknown>();
 
   async function loadMore() {
     if (!cursor || loading) return;
     setLoading(true);
-    setFailed(false);
+    setError(undefined);
     try {
       // Loading a page of reviews only reads, so it is safe to try again.
       const page = await fetchJson<ReviewsPage>(
@@ -35,8 +36,8 @@ export function ReviewsSection({
       );
       setReviews((current) => [...current, ...page.reviews]);
       setCursor(page.nextCursor);
-    } catch {
-      setFailed(true);
+    } catch (caught) {
+      setError(caught);
     } finally {
       setLoading(false);
     }
@@ -45,19 +46,17 @@ export function ReviewsSection({
   return (
     <div className="space-y-3">
       <ReviewList reviews={reviews} />
-      {failed && (
-        <p role="alert" className="text-sm font-medium text-destructive">
-          We could not load more reviews. Please try again.
-        </p>
+      {error !== undefined && !loading && (
+        <ErrorNotice error={error} onRetry={loadMore} />
       )}
-      {cursor && (
+      {cursor && error === undefined && (
         <Button
           variant="outline"
           className="h-11"
           onClick={loadMore}
           disabled={loading}
         >
-          {loading ? "Loading…" : failed ? "Try again" : "Load more reviews"}
+          {loading ? "Loading…" : "Load more reviews"}
         </Button>
       )}
     </div>

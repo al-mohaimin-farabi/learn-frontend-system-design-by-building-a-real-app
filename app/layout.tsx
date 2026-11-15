@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
 import { CartSync } from "@/components/cart-sync";
+import { OfflineBanner } from "@/components/offline-banner";
 import { PromoBanner } from "@/components/promo-banner";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <CartSync />
+        <OfflineBanner />
         <PromoBanner />
         <SiteHeader />
         <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-6">

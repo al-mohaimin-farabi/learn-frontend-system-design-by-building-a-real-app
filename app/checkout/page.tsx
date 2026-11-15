@@ -13,7 +13,8 @@ import {
 } from "@/lib/checkout-machine";
 import { getCartTotal, useCartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
-import { fetchJson, HttpError } from "@/lib/fetch-json";
+import { describeErrorAsSentence } from "@/lib/describe-error";
+import { fetchJson } from "@/lib/fetch-json";
 
 // A dynamic import turns the payment form into a separate file,
 // downloaded the first time it is shown.
@@ -48,13 +49,9 @@ export default function CheckoutPage() {
       clearCart();
       dispatch({ type: "SUCCEED", orderId: result.orderId });
     } catch (error) {
-      dispatch({
-        type: "FAIL",
-        message:
-          error instanceof HttpError && error.serverMessage
-            ? error.serverMessage
-            : "We could not take the payment. Please try again.",
-      });
+      // The same friendly wording as everywhere else, and a declined card keeps the
+      // server's own reason ("Your card was declined.").
+      dispatch({ type: "FAIL", message: describeErrorAsSentence(error) });
     } finally {
       paymentInFlight.current = false;
     }

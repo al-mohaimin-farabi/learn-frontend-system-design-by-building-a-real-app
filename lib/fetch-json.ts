@@ -25,7 +25,10 @@ export class TimeoutError extends Error {
 
 /** The request never reached the server: offline, or the connection broke. */
 export class NetworkError extends Error {
-  constructor() {
+  constructor(
+    // True when the browser itself reports that the device has no connection.
+    public offline = false,
+  ) {
     super("The network is not reachable");
   }
 }
@@ -48,8 +51,9 @@ const MAX_DELAY_MS = 8000;
 
 // Only failures that may pass on their own are worth trying again. A 404 or a 402 won't.
 function canRetry(error: unknown) {
-  if (error instanceof NetworkError || error instanceof TimeoutError)
-    return true;
+  // Offline: waiting a few seconds won't bring the connection back, so fail fast.
+  if (error instanceof NetworkError) return !error.offline;
+  if (error instanceof TimeoutError) return true;
   return (
     error instanceof HttpError && (error.status === 429 || error.status >= 500)
   );
@@ -119,7 +123,7 @@ async function attempt<T>(url: string, options: FetchJsonOptions): Promise<T> {
     if (options.signal?.aborted) throw error;
     if (timeout.aborted) throw new TimeoutError();
     // fetch reports a connection that failed as a TypeError.
-    if (error instanceof TypeError) throw new NetworkError();
+    if (error instanceof TypeError) throw new NetworkError(!navigator.onLine);
     throw error;
   }
 }

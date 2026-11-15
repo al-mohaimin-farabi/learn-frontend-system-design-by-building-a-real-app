@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 
+import { ErrorNotice } from "@/components/error-notice";
 import { ProductList } from "@/components/product-list";
 import { Input } from "@/components/ui/input";
 import type { Product } from "@/lib/fake-api";
@@ -13,7 +14,7 @@ type SearchState =
   | { status: "idle" }
   | { status: "loading" }
   | { status: "done"; term: string; products: Product[] }
-  | { status: "error" };
+  | { status: "error"; term: string; error: unknown };
 
 export function SearchBox() {
   const [query, setQuery] = useState("");
@@ -36,7 +37,7 @@ export function SearchBox() {
     } catch (error) {
       // A cancelled request is not a failure: a newer search replaced it.
       if (error instanceof DOMException && error.name === "AbortError") return;
-      setSearch({ status: "error" });
+      setSearch({ status: "error", term, error });
     }
   }
 
@@ -82,12 +83,21 @@ export function SearchBox() {
 
       <div aria-live="polite" className="min-h-6 text-sm text-muted-foreground">
         {search.status === "loading" && "Searching…"}
-        {search.status === "error" && "Search failed. Please try again."}
         {search.status === "done" &&
           (search.products.length === 0
             ? `No products match "${search.term}".`
             : `${search.products.length} ${search.products.length === 1 ? "product" : "products"} for "${search.term}"`)}
       </div>
+
+      {search.status === "error" && (
+        <ErrorNotice
+          error={search.error}
+          onRetry={() => {
+            setSearch({ status: "loading" });
+            runSearch(search.term);
+          }}
+        />
+      )}
 
       {search.status === "done" && search.products.length > 0 && (
         <ProductList products={search.products} />
