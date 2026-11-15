@@ -2,7 +2,7 @@
 
 **Build a real online shop from an empty starter to a production-ready app, one concept at a time.**
 
-> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and chapters 1 and 2 are built. Chapters 3 to 9 are still being written.
+> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and chapters 1 to 3 are built. Chapters 4 to 9 are still being written.
 
 ---
 
@@ -13,14 +13,14 @@
 | Page | What it is | Ready from |
 |---|---|---|
 | `/` | Home page with a hero image and a promo banner | `00-starter` |
-| `/products` | The product list with category filters | `00-starter` |
-| `/products/[id]` | A product page with a photo, details, "Add to cart" and slow reviews | `00-starter` |
-| `/cart` | The cart (kept in memory for now) | `00-starter` |
-| `/checkout` | A checkout with a payment form | `02-performance` |
+| `/products` | The product list. From chapter 3 the category and sort live in the address, so you can share them | `00-starter` |
+| `/products/[id]` | A product page with a photo, details, "Add to cart" and slow reviews. Chapter 3 adds a wishlist heart | `00-starter` |
+| `/cart` | The cart. In the starter it lives in memory; chapter 3 saves it and syncs it across tabs | `00-starter` |
+| `/checkout` | A checkout with a payment form. Chapter 3 turns it into a state machine | `02-performance` |
 | `/seller` | A seller inventory table with 10,000 rows | `02-performance` |
 | `/search` | Search (a placeholder until chapter 4) | chapter 4 |
 
-There is no database. The shop has a **built-in fake API** (`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews`, `/api/promo`). Add `?delay=2000` to a request to make it slow, or `?fail=50` to make it fail half the time, so you can practise on a bad network.
+There is no database. The shop has a **built-in fake API** (`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews`, `/api/promo`, `/api/checkout` and `/api/wishlist/[id]`). Add `?delay=2000` to a request to make it slow, or `?fail=50` to make it fail half the time, so you can practise on a bad network. The card `4000 0000 0000 0002` is always declined at checkout.
 
 You start from the starter and improve it chapter by chapter, the same way real apps grow.
 
@@ -34,14 +34,14 @@ You start from the starter and improve it chapter by chapter, the same way real 
 
 ## Chapters
 
-Chapters 1 and 2 are finished. The other branches are created as each chapter is written.
+Chapters 1 to 3 are finished. The other branches are created as each chapter is written.
 
 | Branch | Chapter | You'll build |
 |---|---|---|
 | `00-starter` | Starting point | A Next.js app with UI components, fake product data and simple pages |
 | `01-rendering` | Rendering | A static product list, product pages that refresh every minute, streaming reviews, a small client button and a hydration fix (steps 1.1 to 1.5) |
 | `02-performance` | Performance | A prioritized hero and optimized images, no layout jumps, `next/font`, a 10,000-row seller table, checkout code loaded on demand and filters that stay responsive (steps 2.1 to 2.5) |
-| `03-state` | State Management | A cart that survives refresh and syncs across tabs, shareable filters |
+| `03-state` | State Management | A cart that survives refresh (Zustand), syncs across tabs, filters and sorting in the URL, a checkout state machine and an optimistic wishlist (steps 3.1 to 3.5) |
 | `04-networking` | Networking | Search-as-you-type, live stock counts, retries and timeouts |
 | `05-caching` | Caching | An installable app that works offline |
 | `06-security` | Security | Safe user reviews, secure login, security headers |
