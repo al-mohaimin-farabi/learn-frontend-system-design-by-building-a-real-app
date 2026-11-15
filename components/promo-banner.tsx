@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { fetchJson } from "@/lib/fetch-json";
+
 type Promo = { text: string; code: string };
 
 // The sale text comes from the marketing API, so it arrives after the page is on screen.
@@ -10,8 +12,13 @@ export function PromoBanner() {
 
   useEffect(() => {
     async function loadPromo() {
-      const response = await fetch("/api/promo?delay=800");
-      if (response.ok) setPromo(await response.json());
+      try {
+        setPromo(
+          await fetchJson<Promo>("/api/promo?delay=800", { retries: 2 }),
+        );
+      } catch {
+        // The banner is a nice extra. Without it, the page is still fine.
+      }
     }
     loadPromo();
   }, []);

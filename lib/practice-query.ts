@@ -11,3 +11,10 @@ export function practiceQuery() {
   const query = forwarded.toString();
   return query ? `?${query}` : "";
 }
+
+// The same, added to the end of an address that may already have a query string.
+export function withPracticeParams(url: string) {
+  const extra = practiceQuery();
+  if (!extra) return url;
+  return url + (url.includes("?") ? `&${extra.slice(1)}` : extra);
+}

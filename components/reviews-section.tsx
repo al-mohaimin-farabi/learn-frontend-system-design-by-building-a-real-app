@@ -5,6 +5,7 @@ import { useState } from "react";
 import { ReviewList } from "@/components/review-list";
 import { Button } from "@/components/ui/button";
 import type { Review, ReviewsPage } from "@/lib/fake-api";
+import { fetchJson } from "@/lib/fetch-json";
 
 // Shows the first reviews the server sent, and loads more when asked.
 export function ReviewsSection({
@@ -27,11 +28,11 @@ export function ReviewsSection({
     setLoading(true);
     setFailed(false);
     try {
-      const response = await fetch(
+      // Loading a page of reviews only reads, so it is safe to try again.
+      const page = await fetchJson<ReviewsPage>(
         `/api/products/${productId}/reviews?cursor=${encodeURIComponent(cursor)}`,
+        { retries: 2 },
       );
-      if (!response.ok) throw new Error(`Request failed (${response.status})`);
-      const page: ReviewsPage = await response.json();
       setReviews((current) => [...current, ...page.reviews]);
       setCursor(page.nextCursor);
     } catch {

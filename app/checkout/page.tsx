@@ -13,6 +13,7 @@ import {
 } from "@/lib/checkout-machine";
 import { getCartTotal, useCartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
+import { fetchJson, HttpError } from "@/lib/fetch-json";
 
 // A dynamic import turns the payment form into a separate file,
 // downloaded the first time it is shown.
@@ -38,25 +39,21 @@ export default function CheckoutPage() {
     dispatch({ type: "PAY" });
 
     try {
-      const response = await fetch("/api/checkout", {
+      // Never retried: sending a payment twice could charge the card twice.
+      const result = await fetchJson<{ orderId: string }>("/api/checkout", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ cardNumber }),
+        json: { cardNumber },
+        timeoutMs: 15000,
       });
-      const result = await response.json();
-      if (!response.ok) {
-        dispatch({
-          type: "FAIL",
-          message: result.error ?? "Something went wrong. Please try again.",
-        });
-        return;
-      }
       clearCart();
       dispatch({ type: "SUCCEED", orderId: result.orderId });
-    } catch {
+    } catch (error) {
       dispatch({
         type: "FAIL",
-        message: "We could not reach the shop. Check your connection.",
+        message:
+          error instanceof HttpError && error.serverMessage
+            ? error.serverMessage
+            : "We could not take the payment. Please try again.",
       });
     } finally {
       paymentInFlight.current = false;

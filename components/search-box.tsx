@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ProductList } from "@/components/product-list";
 import { Input } from "@/components/ui/input";
 import type { Product } from "@/lib/fake-api";
+import { fetchJson } from "@/lib/fetch-json";
 
 const PAUSE_MS = 300;
 
@@ -26,14 +27,12 @@ export function SearchBox() {
     const controller = new AbortController();
     inFlight.current = controller;
     try {
-      const response = await fetch(
+      // Searching only reads, so it is safe to try again if it fails.
+      const products = await fetchJson<Product[]>(
         `/api/search?q=${encodeURIComponent(term)}`,
-        {
-          signal: controller.signal,
-        },
+        { signal: controller.signal, retries: 2, timeoutMs: 6000 },
       );
-      if (!response.ok) throw new Error(`Search failed (${response.status})`);
-      setSearch({ status: "done", term, products: await response.json() });
+      setSearch({ status: "done", term, products });
     } catch (error) {
       // A cancelled request is not a failure: a newer search replaced it.
       if (error instanceof DOMException && error.name === "AbortError") return;

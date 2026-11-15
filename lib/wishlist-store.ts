@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import { createJSONStorage, persist } from "zustand/middleware";
 
-import { practiceQuery } from "@/lib/practice-query";
+import { fetchJson } from "@/lib/fetch-json";
 
 type WishlistState = {
   likedIds: string[];
@@ -42,15 +42,12 @@ export const useWishlistStore = create<WishlistState>()(
         }));
 
         try {
-          const response = await fetch(
-            `/api/wishlist/${productId}${practiceQuery()}`,
-            {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ liked: nowLiked }),
-            },
-          );
-          if (!response.ok) throw new Error(`Save failed (${response.status})`);
+          // No retries: the heart is already changed, so a fast answer matters more
+          // than trying again. A failure rolls it back.
+          await fetchJson(`/api/wishlist/${productId}`, {
+            method: "PUT",
+            json: { liked: nowLiked },
+          });
           confirmed.set(productId, nowLiked);
           return true;
         } catch {
