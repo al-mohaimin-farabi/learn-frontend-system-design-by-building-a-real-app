@@ -84,7 +84,9 @@ export default function CheckoutPage() {
         </h1>
         <p>
           {beforeOrder}
-          <strong>{checkout.orderId}</strong>
+          <strong>
+            <bdi>{checkout.orderId}</bdi>
+          </strong>
           {afterOrder}
         </p>
         <Button asChild className="h-11">

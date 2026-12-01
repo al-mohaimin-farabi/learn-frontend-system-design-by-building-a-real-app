@@ -119,6 +119,7 @@ export function ReviewForm({
           id="review-website"
           name="website"
           type="text"
+          dir="ltr"
           inputMode="url"
           placeholder={dictionary.form.websitePlaceholder}
           maxLength={REVIEW_LIMITS.website}

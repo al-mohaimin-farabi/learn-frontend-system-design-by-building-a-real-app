@@ -46,6 +46,7 @@ export function LoginForm() {
           id="login-email"
           name="email"
           type="email"
+          dir="ltr"
           autoComplete="username"
           required
           className="h-11"
@@ -57,6 +58,7 @@ export function LoginForm() {
           id="login-password"
           name="password"
           type="password"
+          dir="ltr"
           autoComplete="current-password"
           required
           className="h-11"

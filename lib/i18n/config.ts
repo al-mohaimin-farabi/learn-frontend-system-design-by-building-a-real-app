@@ -26,6 +26,13 @@ export const INTL_LOCALE: Record<Locale, string> = {
   ar: "ar-EG",
 };
 
+// Arabic is written from right to left. The page, its layout and its text all follow this.
+export const DIRECTIONS: Record<Locale, "ltr" | "rtl"> = {
+  en: "ltr",
+  es: "ltr",
+  ar: "rtl",
+};
+
 export function isLocale(value: string | undefined): value is Locale {
   return LOCALES.some((locale) => locale === value);
 }

@@ -77,6 +77,7 @@ export function SearchBox() {
         <span className="mb-1 block font-medium">{messages.label}</span>
         <Input
           type="search"
+          dir="auto"
           className="h-11"
           value={query}
           onChange={(event) => handleChange(event.target.value)}

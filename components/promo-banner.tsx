@@ -36,7 +36,11 @@ export function PromoBanner() {
     >
       {promo && (
         <>
-          <p className="text-sm font-medium">{promo.text}</p>
+          {/* The sale text comes from the API in English. dir="auto" makes it read left to right
+              even on an Arabic page, so its full stop stays at the end. */}
+          <p dir="auto" className="text-sm font-medium">
+            {promo.text}
+          </p>
           <p className="text-sm">
             {common.promo.useCode}{" "}
             <span className="rounded bg-primary-foreground px-1.5 py-0.5 font-mono font-semibold text-primary">

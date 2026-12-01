@@ -11,7 +11,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
 import { WishlistSync } from "@/components/wishlist-sync";
 
-import { LOCALES } from "@/lib/i18n/config";
+import { DIRECTIONS, LOCALES } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionary";
 
 import "../globals.css";
@@ -56,7 +56,11 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     // lang tells browsers and screen readers which language the page is in, so a screen
     // reader pronounces it correctly and the browser offers the right translation and spell-check.
-    <html lang={locale} className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang={locale}
+      dir={DIRECTIONS[locale]}
+      className={`${inter.variable} h-full antialiased`}
+    >
       <body className="flex min-h-full flex-col">
         <I18nProvider locale={locale} dictionary={dictionary}>
           <SkipLink />
@@ -80,7 +84,12 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
           {/* Toasts are announced to screen readers (the area is a polite live region). They
             stay 8 seconds instead of 4, so there is time to read them, and have a close
             button so nobody has to wait for them to go away. */}
-          <Toaster theme="light" closeButton duration={8000} />
+          <Toaster
+            theme="light"
+            closeButton
+            duration={8000}
+            dir={DIRECTIONS[locale]}
+          />
         </I18nProvider>
       </body>
     </html>

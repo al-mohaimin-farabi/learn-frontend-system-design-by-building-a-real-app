@@ -81,6 +81,7 @@ export function EmailForm() {
             id="new-email"
             name="email"
             type="email"
+            dir="ltr"
             autoComplete="email"
             required
             className="h-11"

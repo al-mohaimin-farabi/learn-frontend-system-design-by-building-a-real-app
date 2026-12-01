@@ -18,7 +18,7 @@ export async function SiteHeader() {
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 px-4 py-1">
         <LocalizedLink
           href="/"
-          className="mr-auto flex h-11 items-center text-lg font-bold tracking-tight"
+          className="me-auto flex h-11 items-center text-lg font-bold tracking-tight"
         >
           {common.site.name}
         </LocalizedLink>

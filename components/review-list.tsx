@@ -30,7 +30,9 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
             <p className="flex flex-wrap items-center justify-between gap-2">
               {/* The author and the review text are written by visitors, in whatever
                   language they chose. They are shown as written, never translated. */}
-              <span className="font-medium">{review.author}</span>
+              <span dir="auto" className="font-medium">
+                {review.author}
+              </span>
               <span className="text-muted-foreground">
                 {formatDate(review.date, locale)}
               </span>
@@ -44,7 +46,11 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
             </p>
             {/* Written as plain text between tags, never as HTML: React turns a typed
               "<script>" into harmless words. Do not use dangerouslySetInnerHTML here. */}
-            <p className="mt-1">{review.text}</p>
+            {/* dir="auto": a review is written in its own language. An English review on an
+                Arabic page still reads left to right, and an Arabic one right to left. */}
+            <p dir="auto" className="mt-1">
+              {review.text}
+            </p>
             {website && (
               <a
                 href={website}

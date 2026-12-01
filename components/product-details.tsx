@@ -32,7 +32,7 @@ export async function ProductDetails({ product }: { product: Product }) {
         <p className="text-xl font-semibold">
           {formatPrice(product.price, locale)}
         </p>
-        <p>{product.description}</p>
+        <p dir="auto">{product.description}</p>
         <LiveStock productId={product.id} initialStock={product.stock} />
         <div className="flex flex-wrap gap-2">
           <AddToCartButton product={product} />

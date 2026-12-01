@@ -59,10 +59,10 @@ export function InventoryTable() {
               <span className="w-20 shrink-0 font-mono text-xs text-muted-foreground">
                 {row.sku}
               </span>
-              <span className="w-16 shrink-0 text-right tabular-nums">
+              <span className="w-16 shrink-0 text-end tabular-nums">
                 {row.stock}
               </span>
-              <span className="w-16 shrink-0 text-right tabular-nums">
+              <span className="w-16 shrink-0 text-end tabular-nums">
                 {formatPrice(row.price, locale)}
               </span>
             </div>

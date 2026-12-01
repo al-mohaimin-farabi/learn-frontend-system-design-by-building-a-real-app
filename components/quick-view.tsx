@@ -32,7 +32,9 @@ export function QuickView({ product }: { product: Product }) {
         <Button variant="outline" className="h-11 w-full">
           {quickView.open}
           {/* Every card says the same words, so the product name tells screen readers which. */}
-          <span className="sr-only">: {product.name}</span>
+          <span className="sr-only">
+            : <bdi>{product.name}</bdi>
+          </span>
         </Button>
       </DialogTrigger>
       <DialogContent>
@@ -50,7 +52,11 @@ export function QuickView({ product }: { product: Product }) {
           sizes="(min-width: 640px) 400px, 90vw"
           className="mx-auto max-h-64 w-auto rounded-lg border"
         />
-        <p className="text-sm">{product.description}</p>
+        {/* The description is catalogue data, still in English on an Arabic page: dir="auto" lets
+            it read in its own direction. */}
+        <p dir="auto" className="text-sm">
+          {product.description}
+        </p>
         <DialogFooter className="gap-2 sm:items-center">
           {/* The "added to your cart" toast still works here: Radix hides the page behind
               a modal from screen readers, but it leaves live regions alone, and the toast

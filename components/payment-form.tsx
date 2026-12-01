@@ -45,6 +45,8 @@ function PaymentField({
         id={id}
         name={name}
         className="h-11"
+        // Card numbers, dates and codes are digits, read left to right in every language.
+        dir="ltr"
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy || undefined}
         // Read-only, not disabled: a disabled field would drop the keyboard focus.
