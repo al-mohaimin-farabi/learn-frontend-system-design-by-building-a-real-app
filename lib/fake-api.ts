@@ -1,9 +1,13 @@
 // The fake backend. In a real shop this would be a database or another team's API.
 // It runs on the server only: pages on the server call these functions directly,
 // and code in the browser reaches them through the routes in `app/api/`.
+import "server-only";
+
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+
+import { signReceipt } from "@/lib/payments";
 
 export type Product = {
   id: string;
@@ -188,7 +192,8 @@ export async function placeOrder(
   if (cardNumber.replace(/\s/g, "") === DECLINED_TEST_CARD) {
     throw new CardDeclined();
   }
-  return { orderId: `CW-${Date.now().toString(36).toUpperCase()}` };
+  const orderId = `CW-${Date.now().toString(36).toUpperCase()}`;
+  return { orderId, receipt: signReceipt(orderId) };
 }
 
 // The saved hearts. A real shop would use a database. They sit on `globalThis` so every
