@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { ErrorNotice } from "@/components/error-notice";
+import { ReviewForm } from "@/components/review-form";
 import { ReviewList } from "@/components/review-list";
 import { Button } from "@/components/ui/button";
 import type { Review, ReviewsPage } from "@/lib/fake-api";
@@ -45,6 +46,11 @@ export function ReviewsSection({
 
   return (
     <div className="space-y-3">
+      <ReviewForm
+        productId={productId}
+        // The newest review goes to the top, where the list is sorted newest first.
+        onAdded={(review) => setReviews((current) => [review, ...current])}
+      />
       <ReviewList reviews={reviews} />
       {error !== undefined && !loading && (
         <ErrorNotice error={error} onRetry={loadMore} />

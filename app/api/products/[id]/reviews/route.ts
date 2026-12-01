@@ -1,6 +1,15 @@
 import type { NextRequest } from "next/server";
 
-import { getReviewsPage, readSimulation, toResponse } from "@/lib/fake-api";
+import {
+  addReview,
+  getReviewsPage,
+  readSimulation,
+  toResponse,
+} from "@/lib/fake-api";
+import { parseReviewInput } from "@/lib/review-input";
+
+// More than this is not a review. It also stops a huge body from being read into memory.
+const MAX_BODY_BYTES = 5_000;
 
 // GET /api/products/tote-bag/reviews                     the newest reviews
 // GET /api/products/tote-bag/reviews?cursor=...&limit=3  the ones after that cursor
@@ -34,4 +43,28 @@ export async function GET(
     // New reviews must show up, so the browser asks first. Unchanged pages cost a 304.
     "revalidate",
   );
+}
+
+// POST /api/products/tote-bag/reviews
+//   body: { "author": "Sam", "rating": 5, "text": "Great", "website": "https://example.com" }
+// Answers the saved review. The server decides the id and the date.
+export async function POST(
+  request: NextRequest,
+  { params }: { params: Promise<{ id: string }> },
+) {
+  const { id } = await params;
+
+  const declaredSize = Number(request.headers.get("content-length") ?? 0);
+  if (declaredSize > MAX_BODY_BYTES) {
+    return Response.json({ error: "The review is too long." }, { status: 413 });
+  }
+
+  const body = await request.json().catch(() => null);
+  const parsed = parseReviewInput(body);
+  if (!parsed.ok) {
+    return Response.json({ error: parsed.error }, { status: 400 });
+  }
+
+  const simulation = readSimulation(request.nextUrl.searchParams);
+  return toResponse(() => addReview(id, parsed.value, simulation));
 }

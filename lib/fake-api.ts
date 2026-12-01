@@ -22,6 +22,8 @@ export type Review = {
   rating: number;
   text: string;
   date: string;
+  // The reviewer's own site. Optional, and always a web address (see lib/safe-url.ts).
+  website?: string;
 };
 
 export type Simulation = { delayMs: number; failPercent: number };
@@ -121,6 +123,32 @@ function afterCursor(cursor: string) {
   return (review: Review) => newestFirst({ date, id } as Review, review) < 0;
 }
 
+// Reviews written while the shop runs. A real shop would use a database. They sit on
+// `globalThis` so every API route sees the same list, and they are gone after a restart.
+const globalForReviews = globalThis as unknown as { addedReviews?: Review[] };
+const addedReviews = (globalForReviews.addedReviews ??= []);
+
+/** Saves a review that was already checked (see lib/review-input.ts). */
+export async function addReview(
+  productId: string,
+  input: Pick<Review, "author" | "rating" | "text" | "website">,
+  simulation = NO_SIMULATION,
+) {
+  await simulate(simulation);
+  const product = await getProduct(productId);
+  if (!product) return undefined;
+
+  const review: Review = {
+    ...input,
+    id: `u${Date.now().toString(36)}${addedReviews.length}`,
+    productId,
+    // The server decides the date. A visitor must not be able to back-date a review.
+    date: new Date().toISOString(),
+  };
+  addedReviews.push(review);
+  return review;
+}
+
 /** One page of a product's reviews, newest first, plus where the next page starts. */
 export async function getReviewsPage(
   productId: string,
@@ -132,7 +160,7 @@ export async function getReviewsPage(
     Math.max(Math.floor(options.limit ?? REVIEWS_PAGE_SIZE), 1),
     MAX_REVIEWS_PAGE_SIZE,
   );
-  const all = await readData<Review[]>("reviews.json");
+  const all = [...(await readData<Review[]>("reviews.json")), ...addedReviews];
   const newestFirstReviews = all
     .filter((review) => review.productId === productId)
     .sort(newestFirst);
