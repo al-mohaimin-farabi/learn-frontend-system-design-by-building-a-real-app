@@ -2,7 +2,7 @@
 
 **Build a real online shop from an empty starter to a production-ready app, one concept at a time.**
 
-> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and chapters 1 to 4 are built. Chapters 5 to 9 are still being written.
+> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and chapters 1 to 5 are built. Chapters 6 to 9 are still being written.
 
 ---
 
@@ -19,8 +19,9 @@
 | `/checkout` | A checkout with a payment form. Chapter 3 turns it into a state machine | `02-performance` |
 | `/seller` | A seller inventory table with 10,000 rows | `02-performance` |
 | `/search` | Search as you type. A placeholder on the earlier branches | `04-networking` |
+| `/offline` | The page the service worker shows when you open a page it has not saved | `05-caching` |
 
-There is no database. The shop has a **built-in fake API** (`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews`, `/api/products/[id]/stock`, `/api/search`, `/api/promo`, `/api/checkout` and `/api/wishlist/[id]`). Add `?delay=2000` to a request to make it slow, or `?fail=50` to make it fail half the time, so you can practise on a bad network. The card `4000 0000 0000 0002` is always declined at checkout.
+There is no database. The shop has a **built-in fake API** (`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews`, `/api/products/[id]/stock`, `/api/search`, `/api/promo`, `/api/checkout`, `/api/wishlist` and `/api/wishlist/[id]`). Add `?delay=2000` to a request to make it slow, or `?fail=50` to make it fail half the time, so you can practise on a bad network. The card `4000 0000 0000 0002` is always declined at checkout.
 
 You start from the starter and improve it chapter by chapter, the same way real apps grow.
 
@@ -34,7 +35,7 @@ You start from the starter and improve it chapter by chapter, the same way real 
 
 ## Chapters
 
-Chapters 1 to 4 are finished. The other branches are created as each chapter is written.
+Chapters 1 to 5 are finished. The other branches are created as each chapter is written.
 
 | Branch | Chapter | You'll build |
 |---|---|---|
@@ -43,7 +44,7 @@ Chapters 1 to 4 are finished. The other branches are created as each chapter is 
 | `02-performance` | Performance | A prioritized hero and optimized images, no layout jumps, `next/font`, a 10,000-row seller table, checkout code loaded on demand and filters that stay responsive (steps 2.1 to 2.5) |
 | `03-state` | State Management | A cart that survives refresh (Zustand), syncs across tabs, filters and sorting in the URL, a checkout state machine and an optimistic wishlist (steps 3.1 to 3.5) |
 | `04-networking` | Networking | Search-as-you-type with debounce and cancel, "Load more" reviews with a cursor, a live stock count over Server-Sent Events, a fetch helper with timeouts and retries, and friendly error and offline states (steps 4.1 to 4.5) |
-| `05-caching` | Caching | An installable app that works offline |
+| `05-caching` | Caching | Correct cache headers, an installable app, an offline catalog with a service worker, an offline wishlist that syncs when you are back online and a "new version available" prompt (steps 5.1 to 5.5) |
 | `06-security` | Security | Safe user reviews, secure login, security headers |
 | `07-accessibility-i18n` | Accessibility & i18n | A keyboard-friendly checkout, accessible dialogs, 3 languages incl. right-to-left |
 | `08-architecture` | Architecture | Feature folders, theming, feature flags |
@@ -73,6 +74,8 @@ git diff 01-rendering 02-performance    # everything chapter 2 changed
 git log --oneline 02-performance        # one commit per step
 git show <commit>                       # exactly what one step changed
 ```
+
+> **Chapter 5 and later need a production build.** The service worker is switched off in `pnpm dev`, because saved copies would hide your edits. To try it, run `pnpm build` and then `pnpm start`.
 
 > 💡 Save your work before switching branches: `git add -A && git commit -m "my progress"`
 
