@@ -15,6 +15,7 @@ import { getCartTotal, useCartStore } from "@/lib/cart-store";
 import { formatPrice } from "@/lib/format";
 import { describeErrorAsSentence } from "@/lib/describe-error";
 import { fetchJson } from "@/lib/fetch-json";
+import { focusOnMount } from "@/lib/focus";
 
 // A dynamic import turns the payment form into a separate file,
 // downloaded the first time it is shown.
@@ -61,7 +62,14 @@ export default function CheckoutPage() {
   if (checkout.status === "success") {
     return (
       <div className="max-w-md space-y-3">
-        <h1 className="text-2xl font-bold tracking-tight">Thank you!</h1>
+        {/* Focus moves here, so a screen reader announces that the order went through. */}
+        <h1
+          ref={focusOnMount}
+          tabIndex={-1}
+          className="text-2xl font-bold tracking-tight focus:outline-none"
+        >
+          Thank you!
+        </h1>
         <p>
           Your order <strong>{checkout.orderId}</strong> is placed. This is a
           practice shop, so nothing was charged.
