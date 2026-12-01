@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { AccountMenu } from "@/components/account-menu";
 import { CartLink } from "@/components/cart-link";
+import { NavLink } from "@/components/nav-link";
 
 const LINKS = [
   { href: "/products", label: "Products" },
@@ -21,13 +22,9 @@ export function SiteHeader() {
         </Link>
         <nav aria-label="Main" className="flex items-center">
           {LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="flex h-11 items-center rounded-lg px-2 text-sm font-medium hover:bg-muted"
-            >
+            <NavLink key={link.href} href={link.href}>
               {link.label}
-            </Link>
+            </NavLink>
           ))}
           <CartLink />
           <AccountMenu />

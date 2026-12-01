@@ -1,5 +1,7 @@
 import { InventoryTable } from "@/components/inventory-table";
 
+export const metadata = { title: "Seller inventory" };
+
 export default function SellerPage() {
   return (
     <div className="space-y-4">

@@ -26,7 +26,12 @@ export function PromoBanner() {
   // The box is always there at its final height, so the page below does not
   // move down when the sale text arrives.
   return (
-    <div className="flex h-28 flex-col items-center justify-center gap-1 bg-primary px-4 text-center text-primary-foreground sm:h-14 sm:flex-row sm:gap-3">
+    // An aside is a landmark: screen reader users can jump to it, or past it, and no text
+    // floats outside every landmark.
+    <aside
+      aria-label="Sale"
+      className="flex h-28 flex-col items-center justify-center gap-1 bg-primary px-4 text-center text-primary-foreground sm:h-14 sm:flex-row sm:gap-3"
+    >
       {promo && (
         <>
           <p className="text-sm font-medium">{promo.text}</p>
@@ -38,6 +43,6 @@ export function PromoBanner() {
           </p>
         </>
       )}
-    </div>
+    </aside>
   );
 }

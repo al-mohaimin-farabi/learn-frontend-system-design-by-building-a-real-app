@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 
 // The service worker shows this when you open a page it has never saved while offline.
 // It is static, so it is built once and saved when the worker installs.
+export const metadata = { title: "You are offline" };
+
 export default function OfflinePage() {
   return (
     <div className="space-y-3 rounded-xl border border-dashed p-8 text-center">

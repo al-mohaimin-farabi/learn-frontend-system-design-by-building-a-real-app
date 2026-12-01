@@ -1,6 +1,6 @@
 import { LoginForm } from "@/components/login-form";
 
-export const metadata = { title: "Log in · Cartwheel" };
+export const metadata = { title: "Log in" };
 
 export default function LoginPage() {
   return (

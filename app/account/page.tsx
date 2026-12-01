@@ -1,6 +1,6 @@
 import { EmailForm } from "@/components/email-form";
 
-export const metadata = { title: "Your account · Cartwheel" };
+export const metadata = { title: "Your account" };
 
 export default function AccountPage() {
   return (

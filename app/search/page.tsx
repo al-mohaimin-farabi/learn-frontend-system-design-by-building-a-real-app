@@ -1,5 +1,7 @@
 import { SearchBox } from "@/components/search-box";
 
+export const metadata = { title: "Search" };
+
 export default function SearchPage() {
   return (
     <div className="space-y-4">

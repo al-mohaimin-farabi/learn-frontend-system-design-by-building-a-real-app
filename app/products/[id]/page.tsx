@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -43,6 +44,15 @@ async function Reviews({ id }: { id: string }) {
       initialCursor={firstPage.nextCursor}
     />
   );
+}
+
+// The tab, the history and a screen reader name the page after the product.
+export async function generateMetadata({
+  params,
+}: PageProps<"/products/[id]">): Promise<Metadata> {
+  const { id } = await params;
+  const product = await loadProduct(id);
+  return { title: product?.name ?? "Product not found" };
 }
 
 export default async function ProductPage({
