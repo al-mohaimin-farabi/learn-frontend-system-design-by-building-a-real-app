@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 
+import { useDictionary, useLocale } from "@/components/i18n-provider";
+import { plural } from "@/lib/i18n/message";
 import { practiceQuery } from "@/lib/practice-query";
 
 const RETRY_MS = 3000;
@@ -14,6 +16,8 @@ export function LiveStock({
   productId: string;
   initialStock: number;
 }) {
+  const locale = useLocale();
+  const { details } = useDictionary().products;
   const [stock, setStock] = useState(initialStock);
 
   // The server pushes updates over a connection that stays open. It is an outside
@@ -48,7 +52,8 @@ export function LiveStock({
 
   return (
     <p className="text-sm text-muted-foreground">
-      {stock > 0 ? `${stock} in stock` : "Sold out"}
+      {/* The language decides the wording for the number: "1 disponible", "2 disponibles". */}
+      {stock > 0 ? plural(locale, details.inStock, stock) : details.soldOut}
     </p>
   );
 }

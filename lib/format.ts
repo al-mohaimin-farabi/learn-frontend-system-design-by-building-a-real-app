@@ -1,24 +1,28 @@
-// The one place that turns numbers and dates into text for the screen.
+// The one place that turns numbers and dates into text for the screen, in the visitor's language.
 //
-// The locale and the time zone are fixed. The server and the browser must write
-// the same text, and they only do that if neither uses its own settings.
+// The time zone is fixed, and the language comes from the page's address. The server and the
+// browser must write the same text, and they only do that if neither uses its own settings.
 
-const LOCALE = "en-US";
+import { INTL_LOCALE, type Locale } from "@/lib/i18n/config";
+
 const TIME_ZONE = "UTC";
 
-export function formatPrice(amount: number) {
-  return amount.toLocaleString(LOCALE, { style: "currency", currency: "USD" });
+export function formatPrice(amount: number, locale: Locale) {
+  return amount.toLocaleString(INTL_LOCALE[locale], {
+    style: "currency",
+    currency: "USD",
+  });
 }
 
-export function formatDate(isoDate: string) {
-  return new Date(isoDate).toLocaleDateString(LOCALE, {
+export function formatDate(isoDate: string, locale: Locale) {
+  return new Date(isoDate).toLocaleDateString(INTL_LOCALE[locale], {
     dateStyle: "medium",
     timeZone: TIME_ZONE,
   });
 }
 
-export function formatTime(isoDate: string) {
-  return new Date(isoDate).toLocaleTimeString(LOCALE, {
+export function formatTime(isoDate: string, locale: Locale) {
+  return new Date(isoDate).toLocaleTimeString(INTL_LOCALE[locale], {
     timeStyle: "short",
     timeZone: TIME_ZONE,
   });

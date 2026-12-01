@@ -12,19 +12,37 @@ const VERSION = "v1";
 const PAGES_CACHE = `cartwheel-pages-${VERSION}`;
 const FILES_CACHE = `cartwheel-files-${VERSION}`;
 
-// Saved while the worker installs, so these pages open offline even if never visited.
-const PRECACHED_PAGES = ["/", "/products", "/cart", "/offline"];
+// The languages of the shop. Every page lives under its language (/en/products, /es/products),
+// so the saved pages are per language too. Keep this list the same as LOCALES in
+// lib/i18n/config.ts: a plain file in /public cannot import from the app.
+const LOCALES = ["en", "es", "ar"];
+const DEFAULT_LOCALE = "en";
 
-self.addEventListener("install", (event) => {
-  // The worker is not "installed" until this promise finishes.
-  event.waitUntil(precachePages());
-});
+function pagesFor(locale) {
+  return [
+    `/${locale}`,
+    `/${locale}/products`,
+    `/${locale}/cart`,
+    `/${locale}/offline`,
+  ];
+}
 
-async function precachePages() {
+// Which language a request is for, read from its address.
+function localeOf(url) {
+  const first = new URL(url).pathname.split("/")[1];
+  return LOCALES.includes(first) ? first : DEFAULT_LOCALE;
+}
+
+// Saves the pages of ONE language. The page tells the worker which language the visitor reads
+// (a message, below), so a Spanish visitor downloads the Spanish pages and not three copies of
+// everything. It runs once per language: the offline page is the sign that it already happened.
+async function precachePages(locale) {
   const cache = await caches.open(PAGES_CACHE);
-  // If one of these fails to download, the whole install fails and the browser
-  // tries again later: the shop must never be half-saved.
-  await cache.addAll(PRECACHED_PAGES);
+  if (await cache.match(`/${locale}/offline`)) return;
+
+  // If one of these fails to download, none of the language is saved and the next visit
+  // tries again: the shop must never be half-saved.
+  await cache.addAll(pagesFor(locale));
 
   // A product opened with a click inside the shop is not a page request, so the
   // worker would never see it. Saving every product page now is what lets the
@@ -33,9 +51,10 @@ async function precachePages() {
   try {
     const response = await fetch("/api/products");
     const products = await response.json();
-    await cache.addAll(products.map((product) => `/products/${product.id}`));
+    await cache.addAll(
+      products.map((product) => `/${locale}/products/${product.id}`),
+    );
   } catch (error) {
-    // The next install tries again. It is logged so a broken catalog is not silent.
     console.warn("[service-worker] saving the product pages failed", error);
   }
 }
@@ -45,6 +64,14 @@ async function precachePages() {
 // after the shopper agrees to reload (see service-worker-register.tsx).
 self.addEventListener("message", (event) => {
   if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+  // The page says which language it is in. waitUntil keeps the worker alive until the
+  // pages are saved, which can take a few seconds.
+  if (
+    event.data?.type === "PRECACHE_LOCALE" &&
+    LOCALES.includes(event.data.locale)
+  ) {
+    event.waitUntil(precachePages(event.data.locale));
+  }
 });
 
 self.addEventListener("activate", (event) => {
@@ -93,8 +120,19 @@ async function showPage(request) {
     return response;
   } catch {
     const savedPage = await cache.match(request);
-    return savedPage ?? cache.match("/offline");
+    return savedPage ?? offlinePageFor(cache, request.url);
   }
+}
+
+// The "you are offline" page, in the visitor's language when it was saved. A visitor who only
+// ever used Spanish has no Arabic pages saved, so any saved language is better than the
+// browser's own error. With nothing saved at all, the browser's error is the honest answer.
+async function offlinePageFor(cache, url) {
+  for (const locale of [localeOf(url), ...LOCALES]) {
+    const page = await cache.match(`/${locale}/offline`);
+    if (page) return page;
+  }
+  return Response.error();
 }
 
 // Cache first: these files never change under the same address (Next.js puts a

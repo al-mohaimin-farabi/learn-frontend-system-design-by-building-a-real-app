@@ -2,17 +2,16 @@ import type { Product } from "@/lib/fake-api";
 
 // The one place that knows how the product list's filters look in the URL:
 // /products?category=Home&sort=price-asc
+//
+// The values in the address are always these English words, in every language, so a link
+// shared from the Spanish page works on the Arabic one. The words shown on the buttons are
+// different: they live in the message files (products.toolbar).
 
 export const ALL_CATEGORIES = "All";
 
-export const SORT_OPTIONS = [
-  { value: "best", label: "Best match" },
-  { value: "price-asc", label: "Price: low to high" },
-  { value: "price-desc", label: "Price: high to low" },
-  { value: "name", label: "Name A to Z" },
-] as const;
+export const SORT_VALUES = ["best", "price-asc", "price-desc", "name"] as const;
 
-export type SortValue = (typeof SORT_OPTIONS)[number]["value"];
+export type SortValue = (typeof SORT_VALUES)[number];
 export type QuickSort = Exclude<SortValue, "best">;
 
 export const DEFAULT_SORT: SortValue = "best";
@@ -37,9 +36,7 @@ export function parseFilters(
   return {
     category:
       category && categories.includes(category) ? category : ALL_CATEGORIES,
-    sort:
-      SORT_OPTIONS.find((option) => option.value === sort)?.value ??
-      DEFAULT_SORT,
+    sort: SORT_VALUES.find((value) => value === sort) ?? DEFAULT_SORT,
   };
 }
 

@@ -1,0 +1,24 @@
+{
+  "login": {
+    "title": "تسجيل الدخول",
+    "practiceBefore": "حساب تجريبي: ",
+    "practiceMiddle": " وكلمة المرور ",
+    "practiceAfter": ". لا شيء هنا حساب حقيقي.",
+    "emailLabel": "البريد الإلكتروني",
+    "passwordLabel": "كلمة المرور",
+    "submit": "تسجيل الدخول",
+    "submitting": "جارٍ تسجيل الدخول…",
+    "success": "تم تسجيل دخولك."
+  },
+  "account": {
+    "title": "حسابك",
+    "emailIsBefore": "بريدك الإلكتروني هو ",
+    "emailIsAfter": ".",
+    "loginLink": "سجّل الدخول",
+    "loginAfter": " لعرض حسابك.",
+    "newEmailLabel": "بريد إلكتروني جديد",
+    "submit": "تغيير البريد",
+    "saving": "جارٍ الحفظ…",
+    "changed": "تم تغيير بريدك الإلكتروني."
+  }
+}

@@ -1,27 +1,29 @@
-import Link from "next/link";
-
 import { AccountMenu } from "@/components/account-menu";
 import { CartLink } from "@/components/cart-link";
+import { LanguageSwitcher } from "@/components/language-switcher";
+import { LocalizedLink } from "@/components/localized-link";
 import { NavLink } from "@/components/nav-link";
+import { getDictionary } from "@/lib/i18n/dictionary";
 
-const LINKS = [
-  { href: "/products", label: "Products" },
-  { href: "/search", label: "Search" },
-  { href: "/seller", label: "Seller" },
-];
+export async function SiteHeader() {
+  const { common } = await getDictionary();
+  const links = [
+    { href: "/products", label: common.nav.products },
+    { href: "/search", label: common.nav.search },
+    { href: "/seller", label: common.nav.seller },
+  ];
 
-export function SiteHeader() {
   return (
     <header className="border-b">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center gap-x-2 px-4 py-1">
-        <Link
+        <LocalizedLink
           href="/"
           className="mr-auto flex h-11 items-center text-lg font-bold tracking-tight"
         >
-          Cartwheel
-        </Link>
-        <nav aria-label="Main" className="flex items-center">
-          {LINKS.map((link) => (
+          {common.site.name}
+        </LocalizedLink>
+        <nav aria-label={common.nav.main} className="flex items-center">
+          {links.map((link) => (
             <NavLink key={link.href} href={link.href}>
               {link.label}
             </NavLink>
@@ -29,6 +31,7 @@ export function SiteHeader() {
           <CartLink />
           <AccountMenu />
         </nav>
+        <LanguageSwitcher />
       </div>
     </header>
   );

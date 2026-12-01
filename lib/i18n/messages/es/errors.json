@@ -1,0 +1,39 @@
+{
+  "offline": {
+    "title": "Estás sin conexión",
+    "hint": "Revisa tu conexión. Volverá a funcionar cuando recuperes la conexión."
+  },
+  "network": {
+    "title": "No pudimos conectar con la tienda",
+    "hint": "Puede que tu conexión sea débil. Inténtalo de nuevo."
+  },
+  "timeout": {
+    "title": "Esto está tardando demasiado",
+    "hint": "La tienda responde despacio en este momento. Inténtalo de nuevo."
+  },
+  "rateLimited": {
+    "title": "Demasiadas solicitudes",
+    "hint": "Espera un momento y vuelve a intentarlo."
+  },
+  "server": {
+    "title": "Algo salió mal por nuestra parte",
+    "hint": "No es culpa tuya. Inténtalo de nuevo en un momento."
+  },
+  "notFound": {
+    "title": "No pudimos encontrarlo",
+    "hint": "Puede que se haya eliminado."
+  },
+  "rejected": {
+    "title": "No se pudo completar la acción",
+    "hint": "Revisa lo que escribiste."
+  },
+  "unknown": {
+    "title": "Algo salió mal",
+    "hint": "Inténtalo de nuevo."
+  },
+  "tryAgain": "Intentar de nuevo",
+  "page": {
+    "title": "Algo salió mal",
+    "body": "No se pudo mostrar esta página. No es culpa tuya. Puedes intentarlo de nuevo o ir a otra parte de la tienda."
+  }
+}

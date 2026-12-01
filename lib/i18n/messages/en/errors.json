@@ -1,0 +1,39 @@
+{
+  "offline": {
+    "title": "You are offline",
+    "hint": "Check your connection. This will work again when you are back online."
+  },
+  "network": {
+    "title": "We could not reach the shop",
+    "hint": "Your connection may be weak. Please try again."
+  },
+  "timeout": {
+    "title": "This is taking too long",
+    "hint": "The shop is slow to answer right now. Please try again."
+  },
+  "rateLimited": {
+    "title": "Too many requests",
+    "hint": "Please wait a moment, then try again."
+  },
+  "server": {
+    "title": "Something went wrong on our side",
+    "hint": "It is not your fault. Please try again in a moment."
+  },
+  "notFound": {
+    "title": "We could not find that",
+    "hint": "It may have been removed."
+  },
+  "rejected": {
+    "title": "That could not be done",
+    "hint": "Please check what you entered."
+  },
+  "unknown": {
+    "title": "Something went wrong",
+    "hint": "Please try again."
+  },
+  "tryAgain": "Try again",
+  "page": {
+    "title": "Something went wrong",
+    "body": "This page could not be shown. It is not your fault. You can try again, or go somewhere else in the shop."
+  }
+}

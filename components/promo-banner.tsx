@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 
+import { useDictionary } from "@/components/i18n-provider";
 import { fetchJson } from "@/lib/fetch-json";
 
 type Promo = { text: string; code: string };
 
 // The sale text comes from the marketing API, so it arrives after the page is on screen.
 export function PromoBanner() {
+  const { common } = useDictionary();
   const [promo, setPromo] = useState<Promo>();
 
   useEffect(() => {
@@ -29,14 +31,14 @@ export function PromoBanner() {
     // An aside is a landmark: screen reader users can jump to it, or past it, and no text
     // floats outside every landmark.
     <aside
-      aria-label="Sale"
+      aria-label={common.promo.label}
       className="flex h-28 flex-col items-center justify-center gap-1 bg-primary px-4 text-center text-primary-foreground sm:h-14 sm:flex-row sm:gap-3"
     >
       {promo && (
         <>
           <p className="text-sm font-medium">{promo.text}</p>
           <p className="text-sm">
-            Use code{" "}
+            {common.promo.useCode}{" "}
             <span className="rounded bg-primary-foreground px-1.5 py-0.5 font-mono font-semibold text-primary">
               {promo.code}
             </span>

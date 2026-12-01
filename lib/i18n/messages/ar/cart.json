@@ -1,0 +1,18 @@
+{
+  "title": "سلة التسوق",
+  "itemCount": {
+    "zero": "لا توجد منتجات",
+    "one": "منتج واحد",
+    "two": "منتجان",
+    "few": "{count} منتجات",
+    "many": "{count} منتجًا",
+    "other": "{count} منتج"
+  },
+  "empty": "سلة التسوق فارغة.",
+  "browse": "تصفّح المنتجات",
+  "priceLine": "{quantity} × {price}",
+  "remove": "إزالة",
+  "removeItem": "إزالة {name} من السلة",
+  "total": "الإجمالي",
+  "checkout": "إتمام الشراء"
+}

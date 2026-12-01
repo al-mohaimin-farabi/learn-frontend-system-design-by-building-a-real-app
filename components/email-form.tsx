@@ -1,10 +1,11 @@
 "use client";
 
-import Link from "next/link";
 import { useState } from "react";
 import { toast } from "sonner";
 
 import { ErrorNotice } from "@/components/error-notice";
+import { useDictionary } from "@/components/i18n-provider";
+import { LocalizedLink } from "@/components/localized-link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -17,6 +18,7 @@ import {
 
 // Shows the account email and lets the person change it.
 export function EmailForm() {
+  const { account } = useDictionary().account;
   const user = useSessionStore((state) => state.user);
   const csrfToken = useSessionStore((state) => state.csrfToken);
   const refresh = useSessionStore((state) => state.refresh);
@@ -29,10 +31,10 @@ export function EmailForm() {
   if (user === null) {
     return (
       <p className="text-sm">
-        <Link href="/login" className="underline underline-offset-4">
-          Log in
-        </Link>{" "}
-        to see your account.
+        <LocalizedLink href="/login" className="underline underline-offset-4">
+          {account.loginLink}
+        </LocalizedLink>
+        {account.loginAfter}
       </p>
     );
   }
@@ -54,7 +56,7 @@ export function EmailForm() {
       });
       await refresh();
       form.reset();
-      toast.success("Your email was changed.");
+      toast.success(account.changed);
     } catch (caught) {
       setError(caught);
     } finally {
@@ -65,11 +67,16 @@ export function EmailForm() {
   return (
     <div className="space-y-4">
       <p className="text-sm">
-        Your email is <strong>{user.email}</strong>.
+        {account.emailIsBefore}
+        {/* bdi keeps the address in one piece inside a sentence that reads the other way. */}
+        <bdi>
+          <strong>{user.email}</strong>
+        </bdi>
+        {account.emailIsAfter}
       </p>
       <form onSubmit={handleSubmit} className="space-y-3">
         <div className="space-y-1">
-          <Label htmlFor="new-email">New email</Label>
+          <Label htmlFor="new-email">{account.newEmailLabel}</Label>
           <Input
             id="new-email"
             name="email"
@@ -81,7 +88,7 @@ export function EmailForm() {
         </div>
         {error !== undefined && !sending && <ErrorNotice error={error} />}
         <Button type="submit" className="h-11" disabled={sending}>
-          {sending ? "Saving…" : "Change email"}
+          {sending ? account.saving : account.submit}
         </Button>
       </form>
     </div>

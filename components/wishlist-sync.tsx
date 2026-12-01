@@ -3,10 +3,14 @@
 import { useEffect } from "react";
 import { toast } from "sonner";
 
+import { useDictionary, useLocale } from "@/components/i18n-provider";
+import { plural } from "@/lib/i18n/message";
 import { useWishlistStore } from "@/lib/wishlist-store";
 
 // Sends the wishlist changes that were made offline, as soon as the connection returns.
 export function WishlistSync() {
+  const locale = useLocale();
+  const syncedMessage = useDictionary().common.wishlist.synced;
   const sendPendingChanges = useWishlistStore(
     (state) => state.sendPendingChanges,
   );
@@ -17,11 +21,8 @@ export function WishlistSync() {
     async function sync() {
       const accepted = await sendPendingChanges();
       if (accepted > 0) {
-        toast.success(
-          accepted === 1
-            ? "Your wishlist change was saved."
-            : `Your ${accepted} wishlist changes were saved.`,
-        );
+        // The language decides the wording for one, two, a few or many changes.
+        toast.success(plural(locale, syncedMessage, accepted));
       }
     }
 
@@ -29,7 +30,7 @@ export function WishlistSync() {
     void sync();
     window.addEventListener("online", sync);
     return () => window.removeEventListener("online", sync);
-  }, [sendPendingChanges]);
+  }, [sendPendingChanges, locale, syncedMessage]);
 
   return null;
 }

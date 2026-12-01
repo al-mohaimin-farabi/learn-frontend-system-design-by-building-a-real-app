@@ -1,0 +1,24 @@
+{
+  "login": {
+    "title": "Iniciar sesión",
+    "practiceBefore": "Cuenta de práctica: ",
+    "practiceMiddle": " con la contraseña ",
+    "practiceAfter": ". Nada de esto es una cuenta real.",
+    "emailLabel": "Correo electrónico",
+    "passwordLabel": "Contraseña",
+    "submit": "Iniciar sesión",
+    "submitting": "Iniciando sesión…",
+    "success": "Has iniciado sesión."
+  },
+  "account": {
+    "title": "Tu cuenta",
+    "emailIsBefore": "Tu correo electrónico es ",
+    "emailIsAfter": ".",
+    "loginLink": "Inicia sesión",
+    "loginAfter": " para ver tu cuenta.",
+    "newEmailLabel": "Nuevo correo electrónico",
+    "submit": "Cambiar correo",
+    "saving": "Guardando…",
+    "changed": "Se cambió tu correo electrónico."
+  }
+}

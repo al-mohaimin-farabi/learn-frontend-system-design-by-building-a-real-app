@@ -1,0 +1,18 @@
+{
+  "loginToReview": "Inicia sesión para escribir una reseña",
+  "form": {
+    "heading": "Escribe una reseña como {name}",
+    "rating": "Valoración ({min} a {max})",
+    "text": "Tu reseña",
+    "website": "Tu sitio web (opcional)",
+    "websitePlaceholder": "https://",
+    "send": "Publicar reseña",
+    "sending": "Enviando…"
+  },
+  "list": {
+    "empty": "Aún no hay reseñas.",
+    "rating": "{rating} de {max}"
+  },
+  "loadMore": "Cargar más reseñas",
+  "loading": "Cargando…"
+}

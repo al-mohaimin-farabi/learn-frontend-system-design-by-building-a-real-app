@@ -1,0 +1,14 @@
+{
+  "title": "Your cart",
+  "itemCount": {
+    "one": "{count} item",
+    "other": "{count} items"
+  },
+  "empty": "Your cart is empty.",
+  "browse": "Browse the products",
+  "priceLine": "{quantity} × {price}",
+  "remove": "Remove",
+  "removeItem": "Remove {name} from your cart",
+  "total": "Total",
+  "checkout": "Checkout"
+}

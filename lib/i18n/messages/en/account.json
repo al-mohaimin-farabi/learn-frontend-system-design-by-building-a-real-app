@@ -1,0 +1,24 @@
+{
+  "login": {
+    "title": "Log in",
+    "practiceBefore": "Practice account: ",
+    "practiceMiddle": " with the password ",
+    "practiceAfter": ". Nothing here is a real account.",
+    "emailLabel": "Email",
+    "passwordLabel": "Password",
+    "submit": "Log in",
+    "submitting": "Logging in…",
+    "success": "You are logged in."
+  },
+  "account": {
+    "title": "Your account",
+    "emailIsBefore": "Your email is ",
+    "emailIsAfter": ".",
+    "loginLink": "Log in",
+    "loginAfter": " to see your account.",
+    "newEmailLabel": "New email",
+    "submit": "Change email",
+    "saving": "Saving…",
+    "changed": "Your email was changed."
+  }
+}

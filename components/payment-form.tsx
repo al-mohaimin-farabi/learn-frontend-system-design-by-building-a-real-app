@@ -3,33 +3,33 @@
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { focusOnMount } from "@/lib/focus";
+import { plural } from "@/lib/i18n/message";
 import {
   type PaymentErrors,
   type PaymentFields,
   validatePayment,
 } from "@/lib/payment-validation";
 
-const FIELD_LABELS: Record<keyof PaymentFields, string> = {
-  cardNumber: "Card number",
-  expiry: "Expiry",
-  cvc: "CVC",
-};
-
 // One labelled input. The label is tied to the input, and so are the hint and the error,
 // so a screen reader says "Card number, edit text, invalid entry, Enter the card number...".
 function PaymentField({
   name,
+  label,
   error,
+  errorPrefix,
   hint,
   processing,
   ...inputProps
 }: {
   name: keyof PaymentFields;
+  label: string;
   error?: string;
+  errorPrefix: string;
   hint?: string;
   processing: boolean;
 } & React.ComponentProps<typeof Input>) {
@@ -40,7 +40,7 @@ function PaymentField({
 
   return (
     <div className="space-y-1">
-      <Label htmlFor={id}>{FIELD_LABELS[name]}</Label>
+      <Label htmlFor={id}>{label}</Label>
       <Input
         id={id}
         name={name}
@@ -58,7 +58,7 @@ function PaymentField({
       )}
       {error && (
         <p id={`${id}-error`} className="text-sm font-medium text-destructive">
-          <span className="sr-only">Error: </span>
+          <span className="sr-only">{errorPrefix} </span>
           {error}
         </p>
       )}
@@ -78,11 +78,13 @@ export default function PaymentForm({
   errorMessage?: string;
   onPay: (cardNumber: string) => void;
 }) {
+  const text = useDictionary().checkout.payment;
+  const locale = useLocale();
   const [errors, setErrors] = useState<PaymentErrors>({});
   const summaryRef = useRef<HTMLDivElement>(null);
   const errorEntries = Object.entries(errors) as [
     keyof PaymentFields,
-    string,
+    NonNullable<PaymentErrors[keyof PaymentFields]>,
   ][];
 
   function submit(event: React.FormEvent<HTMLFormElement>) {
@@ -106,6 +108,9 @@ export default function PaymentForm({
     onPay(fields.cardNumber);
   }
 
+  // The validation answers a code, and the words for it come from the visitor's language.
+  const messageFor = (code: keyof typeof text.errors) => text.errors[code];
+
   return (
     // noValidate: the browser's own pop-up bubbles are inconsistent and are not announced
     // the same way everywhere. The messages below are the same for everybody.
@@ -115,7 +120,7 @@ export default function PaymentForm({
         tabIndex={-1}
         className="text-lg font-semibold focus:outline-none"
       >
-        Payment
+        {text.heading}
       </h2>
 
       {errorEntries.length > 0 && (
@@ -130,12 +135,11 @@ export default function PaymentForm({
             id="payment-errors-title"
             className="font-semibold text-destructive"
           >
-            {errorEntries.length === 1
-              ? "There is 1 problem with your payment details"
-              : `There are ${errorEntries.length} problems with your payment details`}
+            {/* One problem or three: the language decides the form of the sentence. */}
+            {plural(locale, text.summary, errorEntries.length)}
           </p>
           <ul className="list-disc space-y-1 ps-5">
-            {errorEntries.map(([name, message]) => (
+            {errorEntries.map(([name, code]) => (
               <li key={name}>
                 {/* A link to the field, so the person can jump straight to it. */}
                 <a
@@ -146,7 +150,7 @@ export default function PaymentForm({
                     document.getElementById(`payment-${name}`)?.focus();
                   }}
                 >
-                  {message}
+                  {messageFor(code)}
                 </a>
               </li>
             ))}
@@ -156,35 +160,41 @@ export default function PaymentForm({
 
       <PaymentField
         name="cardNumber"
-        error={errors.cardNumber}
-        hint="Practice shop: any number works. 4000 0000 0000 0002 is always declined."
+        label={text.cardNumber}
+        error={errors.cardNumber && messageFor(errors.cardNumber)}
+        errorPrefix={text.errorPrefix}
+        hint={text.cardNumberHint}
         processing={processing}
         inputMode="numeric"
         autoComplete="cc-number"
-        placeholder="4242 4242 4242 4242"
+        placeholder={text.cardNumberPlaceholder}
       />
       <div className="grid grid-cols-2 gap-3">
         <PaymentField
           name="expiry"
-          error={errors.expiry}
+          label={text.expiry}
+          error={errors.expiry && messageFor(errors.expiry)}
+          errorPrefix={text.errorPrefix}
           processing={processing}
           autoComplete="cc-exp"
-          placeholder="MM / YY"
+          placeholder={text.expiryPlaceholder}
         />
         <PaymentField
           name="cvc"
-          error={errors.cvc}
+          label={text.cvc}
+          error={errors.cvc && messageFor(errors.cvc)}
+          errorPrefix={text.errorPrefix}
           processing={processing}
           inputMode="numeric"
           autoComplete="cc-csc"
-          placeholder="123"
+          placeholder={text.cvcPlaceholder}
         />
       </div>
 
       {/* Says "Processing" aloud to a screen reader. The region is always on the page,
           because a region added together with its text is often not announced. */}
       <p role="status" className="sr-only">
-        {processing ? "Processing your payment" : ""}
+        {processing ? text.processingAnnouncement : ""}
       </p>
       {errorMessage && (
         <p role="alert" className="text-sm font-medium text-destructive">
@@ -198,7 +208,11 @@ export default function PaymentForm({
         className="h-11 w-full aria-disabled:pointer-events-none aria-disabled:opacity-50"
         aria-disabled={processing}
       >
-        {processing ? "Processing…" : errorMessage ? "Try again" : "Pay now"}
+        {processing
+          ? text.processing
+          : errorMessage
+            ? text.tryAgain
+            : text.payNow}
       </Button>
     </form>
   );

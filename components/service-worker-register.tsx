@@ -3,11 +3,16 @@
 import { useEffect } from "react";
 import { toast } from "sonner";
 
+import { useDictionary, useLocale } from "@/components/i18n-provider";
+
 const UPDATE_TOAST_ID = "new-version";
 
 // Installs the service worker in /public/sw.js, and tells the shopper when a newer
 // version of the shop is ready.
 export function ServiceWorkerRegister() {
+  const locale = useLocale();
+  const update = useDictionary().common.update;
+
   // The service worker belongs to the browser, not to React, so it is set up once
   // after the first render, and every listener is released when this goes away.
   useEffect(() => {
@@ -25,12 +30,12 @@ export function ServiceWorkerRegister() {
     }
 
     function offerUpdate(waitingWorker: ServiceWorker) {
-      toast("A new version of the shop is ready.", {
+      toast(update.message, {
         id: UPDATE_TOAST_ID,
         // Stays until the shopper chooses: a disappearing prompt would be missed.
         duration: Infinity,
         action: {
-          label: "Reload",
+          label: update.reload,
           onClick: () => {
             shopperAcceptedUpdate = true;
             waitingWorker.postMessage({ type: "SKIP_WAITING" });
@@ -82,6 +87,12 @@ export function ServiceWorkerRegister() {
         console.error("[service-worker] register failed", error);
       });
 
+    // Tells the worker which language this visitor reads, so it saves the pages of that
+    // language for offline use (see precachePages in sw.js).
+    navigator.serviceWorker.ready.then((ready) => {
+      ready.active?.postMessage({ type: "PRECACHE_LOCALE", locale });
+    });
+
     navigator.serviceWorker.addEventListener(
       "controllerchange",
       reloadWhenUpdated,
@@ -95,7 +106,7 @@ export function ServiceWorkerRegister() {
       );
       document.removeEventListener("visibilitychange", checkForUpdate);
     };
-  }, []);
+  }, [locale, update]);
 
   return null;
 }

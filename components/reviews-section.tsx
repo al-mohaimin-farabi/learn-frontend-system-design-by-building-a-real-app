@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { ErrorNotice } from "@/components/error-notice";
+import { useDictionary } from "@/components/i18n-provider";
 import { ReviewForm } from "@/components/review-form";
 import { ReviewList } from "@/components/review-list";
 import { Button } from "@/components/ui/button";
@@ -19,6 +20,7 @@ export function ReviewsSection({
   initialReviews: Review[];
   initialCursor: string | null;
 }) {
+  const dictionary = useDictionary().reviews;
   const [reviews, setReviews] = useState(initialReviews);
   // Where the next page starts. null means there is nothing more to load.
   const [cursor, setCursor] = useState(initialCursor);
@@ -62,7 +64,7 @@ export function ReviewsSection({
           onClick={loadMore}
           disabled={loading}
         >
-          {loading ? "Loading…" : "Load more reviews"}
+          {loading ? dictionary.loading : dictionary.loadMore}
         </Button>
       )}
     </div>

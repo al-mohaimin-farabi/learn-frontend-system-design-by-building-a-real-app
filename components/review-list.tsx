@@ -1,12 +1,22 @@
+"use client";
+
 import { Star } from "lucide-react";
 
+import { useDictionary, useLocale } from "@/components/i18n-provider";
+import { RATING_SCALE } from "@/components/review-form";
 import type { Review } from "@/lib/fake-api";
 import { formatDate } from "@/lib/format";
+import { fill, formatCount } from "@/lib/i18n/message";
 import { toSafeUrl } from "@/lib/safe-url";
 
 export function ReviewList({ reviews }: { reviews: Review[] }) {
+  const dictionary = useDictionary().reviews;
+  const locale = useLocale();
+
   if (reviews.length === 0) {
-    return <p className="text-sm text-muted-foreground">No reviews yet.</p>;
+    return (
+      <p className="text-sm text-muted-foreground">{dictionary.list.empty}</p>
+    );
   }
 
   return (
@@ -18,14 +28,19 @@ export function ReviewList({ reviews }: { reviews: Review[] }) {
         return (
           <li key={review.id} className="rounded-lg border p-3 text-sm">
             <p className="flex flex-wrap items-center justify-between gap-2">
+              {/* The author and the review text are written by visitors, in whatever
+                  language they chose. They are shown as written, never translated. */}
               <span className="font-medium">{review.author}</span>
               <span className="text-muted-foreground">
-                {formatDate(review.date)}
+                {formatDate(review.date, locale)}
               </span>
             </p>
             <p className="flex items-center gap-1 text-muted-foreground">
               <Star className="size-4" aria-hidden />
-              {review.rating} out of 5
+              {fill(dictionary.list.rating, {
+                rating: formatCount(locale, review.rating),
+                max: formatCount(locale, RATING_SCALE.max),
+              })}
             </p>
             {/* Written as plain text between tags, never as HTML: React turns a typed
               "<script>" into harmless words. Do not use dangerouslySetInnerHTML here. */}

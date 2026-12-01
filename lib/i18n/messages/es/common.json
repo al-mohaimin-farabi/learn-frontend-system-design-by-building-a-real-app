@@ -1,0 +1,47 @@
+{
+  "language": "Idioma",
+  "site": {
+    "name": "Cartwheel",
+    "description": "Una pequeña tienda online, creada para aprender diseño de sistemas frontend.",
+    "footer": "Cartwheel es una tienda de práctica. Aquí no se vende nada de verdad."
+  },
+  "skipToContent": "Saltar al contenido principal",
+  "nav": {
+    "main": "Principal",
+    "products": "Productos",
+    "search": "Buscar",
+    "seller": "Vendedor"
+  },
+  "cart": {
+    "label": "Carrito",
+    "summary": {
+      "one": "Carrito, {count} artículo",
+      "other": "Carrito, {count} artículos"
+    }
+  },
+  "account": {
+    "login": "Iniciar sesión",
+    "logout": "Cerrar sesión",
+    "loggedOut": "Has cerrado sesión."
+  },
+  "offline": {
+    "banner": "Estás sin conexión. Algunas cosas no funcionarán hasta que vuelvas a estar en línea.",
+    "title": "Estás sin conexión",
+    "body": "Esta página todavía no se ha guardado en tu dispositivo. Las páginas que ya has abierto siguen funcionando. Conéctate a internet para ver esta.",
+    "back": "Volver a los productos"
+  },
+  "promo": {
+    "label": "Oferta",
+    "useCode": "Usa el código"
+  },
+  "wishlist": {
+    "synced": {
+      "one": "Se guardó tu cambio en la lista de deseos.",
+      "other": "Se guardaron tus {count} cambios en la lista de deseos."
+    }
+  },
+  "update": {
+    "message": "Hay una nueva versión de la tienda disponible.",
+    "reload": "Recargar"
+  }
+}

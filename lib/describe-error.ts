@@ -1,7 +1,11 @@
 import { HttpError, NetworkError, TimeoutError } from "@/lib/fetch-json";
+import type { Dictionary } from "@/lib/i18n/messages/en";
 
 // The one place that turns a failure into words a shopper can use.
 // Each kind of failure gets its own message, because each one needs a different next step.
+// The words themselves live in the `errors` messages of each language, so this file only
+// decides WHICH message fits. A caller passes its language's messages in, because this is a
+// plain function and cannot read the language by itself.
 
 export type ErrorKind =
   | "offline"
@@ -23,74 +27,46 @@ export type DescribedError = {
   canRetry: boolean;
 };
 
-export function describeError(error: unknown): DescribedError {
+type ErrorMessages = Dictionary["errors"];
+
+export function describeError(
+  error: unknown,
+  errors: ErrorMessages,
+): DescribedError {
   if (error instanceof NetworkError) {
     return error.offline
-      ? {
-          kind: "offline",
-          title: "You are offline",
-          hint: "Check your connection. This will work again when you are back online.",
-          canRetry: true,
-        }
-      : {
-          kind: "network",
-          title: "We could not reach the shop",
-          hint: "Your connection may be weak. Please try again.",
-          canRetry: true,
-        };
+      ? { kind: "offline", ...errors.offline, canRetry: true }
+      : { kind: "network", ...errors.network, canRetry: true };
   }
   if (error instanceof TimeoutError) {
-    return {
-      kind: "timeout",
-      title: "This is taking too long",
-      hint: "The shop is slow to answer right now. Please try again.",
-      canRetry: true,
-    };
+    return { kind: "timeout", ...errors.timeout, canRetry: true };
   }
   if (error instanceof HttpError) {
     if (error.status === 429) {
-      return {
-        kind: "rate-limited",
-        title: "Too many requests",
-        hint: "Please wait a moment, then try again.",
-        canRetry: true,
-      };
+      return { kind: "rate-limited", ...errors.rateLimited, canRetry: true };
     }
     if (error.status >= 500) {
-      return {
-        kind: "server",
-        title: "Something went wrong on our side",
-        hint: "It is not your fault. Please try again in a moment.",
-        canRetry: true,
-      };
+      return { kind: "server", ...errors.server, canRetry: true };
     }
     if (error.status === 404) {
-      return {
-        kind: "not-found",
-        title: "We could not find that",
-        hint: "It may have been removed.",
-        canRetry: false,
-      };
+      return { kind: "not-found", ...errors.notFound, canRetry: false };
     }
     // Other 4xx: the server understood and said no, and often says why.
+    // That reason arrives already written in English. A real API would send an error code
+    // ("card_declined") instead, and each language would hold the words for it here.
     return {
       kind: "rejected",
-      title: error.serverMessage ?? "That could not be done",
-      hint: "Please check what you entered.",
+      title: error.serverMessage ?? errors.rejected.title,
+      hint: errors.rejected.hint,
       canRetry: false,
     };
   }
-  return {
-    kind: "unknown",
-    title: "Something went wrong",
-    hint: "Please try again.",
-    canRetry: true,
-  };
+  return { kind: "unknown", ...errors.unknown, canRetry: true };
 }
 
 // The title and the hint as one line, for places with room for a single message.
 // A server's own message may already end with a full stop, so it is not doubled.
-export function describeErrorAsSentence(error: unknown) {
-  const { title, hint } = describeError(error);
+export function describeErrorAsSentence(error: unknown, errors: ErrorMessages) {
+  const { title, hint } = describeError(error, errors);
   return `${title.replace(/\.$/, "")}. ${hint}`;
 }

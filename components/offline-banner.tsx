@@ -2,6 +2,8 @@
 
 import { useSyncExternalStore } from "react";
 
+import { useDictionary } from "@/components/i18n-provider";
+
 function subscribe(onChange: () => void) {
   window.addEventListener("online", onChange);
   window.addEventListener("offline", onChange);
@@ -26,6 +28,7 @@ function useIsOnline() {
 // It sits at the bottom of the screen, so showing it moves nothing.
 export function OfflineBanner() {
   const online = useIsOnline();
+  const { common } = useDictionary();
   if (online) return null;
 
   return (
@@ -33,7 +36,7 @@ export function OfflineBanner() {
       role="status"
       className="fixed inset-x-0 bottom-0 z-50 bg-foreground p-3 text-center text-sm text-background"
     >
-      You are offline. Some things will not work until you are back online.
+      {common.offline.banner}
     </p>
   );
 }

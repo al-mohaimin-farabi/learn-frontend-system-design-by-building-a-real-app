@@ -1,15 +1,19 @@
-import Link from "next/link";
+"use client";
 
+import { useDictionary } from "@/components/i18n-provider";
+import { LocalizedLink } from "@/components/localized-link";
 import { Button } from "@/components/ui/button";
 import {
+  ALL_CATEGORIES,
   filtersToHref,
-  SORT_OPTIONS,
+  SORT_VALUES,
   type ProductFilters,
 } from "@/lib/product-filters";
 
 // The filter and sort buttons are plain links to a URL. They work before any
 // JavaScript has loaded, the Back button undoes them, and the address can be shared.
-// It has no state, so the server draws it too.
+// It reads the language from the page, which is why it is a Client Component: the server still
+// draws it into the HTML, and the code is already in the browser because the product grid uses it.
 export function ProductToolbar({
   categories,
   filters,
@@ -17,11 +21,13 @@ export function ProductToolbar({
   categories: string[];
   filters: ProductFilters;
 }) {
+  const { toolbar } = useDictionary().products;
+
   return (
     <div className="space-y-3">
       <div
         role="group"
-        aria-label="Filter by category"
+        aria-label={toolbar.categoryGroup}
         className="flex flex-wrap gap-2"
       >
         {categories.map((category) => (
@@ -31,36 +37,38 @@ export function ProductToolbar({
             variant={category === filters.category ? "default" : "outline"}
             className="h-11 px-4"
           >
-            <Link
+            <LocalizedLink
               href={filtersToHref({ ...filters, category })}
               scroll={false}
               aria-current={category === filters.category ? "true" : undefined}
             >
-              {category}
-            </Link>
+              {/* "All" is ours and is translated. The other names come from the product
+                  data, which stays as it is: translating a catalogue is a content job. */}
+              {category === ALL_CATEGORIES ? toolbar.allCategories : category}
+            </LocalizedLink>
           </Button>
         ))}
       </div>
       <div
         role="group"
-        aria-label="Sort products"
+        aria-label={toolbar.sortGroup}
         className="flex flex-wrap items-center gap-2"
       >
-        <span className="text-sm text-muted-foreground">Sort by</span>
-        {SORT_OPTIONS.map((option) => (
+        <span className="text-sm text-muted-foreground">{toolbar.sortBy}</span>
+        {SORT_VALUES.map((value) => (
           <Button
-            key={option.value}
+            key={value}
             asChild
-            variant={option.value === filters.sort ? "default" : "outline"}
+            variant={value === filters.sort ? "default" : "outline"}
             className="h-11 px-4"
           >
-            <Link
-              href={filtersToHref({ ...filters, sort: option.value })}
+            <LocalizedLink
+              href={filtersToHref({ ...filters, sort: value })}
               scroll={false}
-              aria-current={option.value === filters.sort ? "true" : undefined}
+              aria-current={value === filters.sort ? "true" : undefined}
             >
-              {option.label}
-            </Link>
+              {toolbar.sort[value]}
+            </LocalizedLink>
           </Button>
         ))}
       </div>

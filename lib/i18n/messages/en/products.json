@@ -1,0 +1,64 @@
+{
+  "titles": {
+    "all": "All products",
+    "search": "Search",
+    "seller": "Seller inventory",
+    "notFound": "Product not found"
+  },
+  "toolbar": {
+    "categoryGroup": "Filter by category",
+    "allCategories": "All",
+    "sortGroup": "Sort products",
+    "sortBy": "Sort by",
+    "sort": {
+      "best": "Best match",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "name": "Name A to Z"
+    }
+  },
+  "card": {
+    "soldOut": "Sold out"
+  },
+  "quickView": {
+    "open": "Quick view",
+    "seeDetails": "See full details"
+  },
+  "details": {
+    "back": "Back to all products",
+    "reviewsHeading": "Reviews",
+    "inStock": {
+      "one": "{count} in stock",
+      "other": "{count} in stock"
+    },
+    "soldOut": "Sold out",
+    "deliveryNote": "Order before {time} UTC and it ships today. Free shipping over {price}."
+  },
+  "cart": {
+    "add": "Add to cart",
+    "added": "{name} added to your cart"
+  },
+  "wishlist": {
+    "saved": "Saved",
+    "save": "Save for later",
+    "queued": "You are offline. {name} will be saved when you are back online.",
+    "undone": "We couldn't save {name} to your wishlist, so the heart was undone."
+  },
+  "search": {
+    "label": "Search products",
+    "placeholder": "Try candle, lamp or bag",
+    "searching": "Searching…",
+    "noMatch": "No products match \"{term}\".",
+    "results": {
+      "one": "{count} product for \"{term}\"",
+      "other": "{count} products for \"{term}\""
+    }
+  },
+  "seller": {
+    "region": "Inventory",
+    "count": {
+      "one": "{count} product",
+      "other": "{count} products"
+    }
+  }
+}

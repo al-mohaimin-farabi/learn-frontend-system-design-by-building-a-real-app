@@ -1,0 +1,47 @@
+{
+  "language": "Language",
+  "site": {
+    "name": "Cartwheel",
+    "description": "A small online shop, built to learn frontend system design.",
+    "footer": "Cartwheel is a practice shop. Nothing here is really for sale."
+  },
+  "skipToContent": "Skip to main content",
+  "nav": {
+    "main": "Main",
+    "products": "Products",
+    "search": "Search",
+    "seller": "Seller"
+  },
+  "cart": {
+    "label": "Cart",
+    "summary": {
+      "one": "Cart, {count} item",
+      "other": "Cart, {count} items"
+    }
+  },
+  "account": {
+    "login": "Log in",
+    "logout": "Log out",
+    "loggedOut": "You are logged out."
+  },
+  "offline": {
+    "banner": "You are offline. Some things will not work until you are back online.",
+    "title": "You are offline",
+    "body": "This page has not been saved on your device yet. Pages you have already opened still work. Connect to the internet to see this one.",
+    "back": "Back to the products"
+  },
+  "promo": {
+    "label": "Sale",
+    "useCode": "Use code"
+  },
+  "wishlist": {
+    "synced": {
+      "one": "Your wishlist change was saved.",
+      "other": "Your {count} wishlist changes were saved."
+    }
+  },
+  "update": {
+    "message": "A new version of the shop is ready.",
+    "reload": "Reload"
+  }
+}

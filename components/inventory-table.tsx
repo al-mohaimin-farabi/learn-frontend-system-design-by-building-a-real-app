@@ -2,8 +2,10 @@
 
 import { useState } from "react";
 
+import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { buildInventory, INVENTORY_SIZE } from "@/lib/inventory";
 import { formatPrice } from "@/lib/format";
+import { plural } from "@/lib/i18n/message";
 
 const ROW_HEIGHT = 48;
 const WINDOW_HEIGHT = 480;
@@ -14,6 +16,8 @@ const ROWS = buildInventory();
 // Draws only the rows that are inside the scrolling window (plus a few spare),
 // so 10,000 rows cost the same as about 20.
 export function InventoryTable() {
+  const locale = useLocale();
+  const { seller } = useDictionary().products;
   const [scrollTop, setScrollTop] = useState(0);
 
   const firstRow = Math.max(0, Math.floor(scrollTop / ROW_HEIGHT) - EXTRA_ROWS);
@@ -26,7 +30,7 @@ export function InventoryTable() {
   return (
     <div className="space-y-2">
       <p className="text-sm text-muted-foreground">
-        {INVENTORY_SIZE.toLocaleString("en-US")} products
+        {plural(locale, seller.count, INVENTORY_SIZE)}
       </p>
       <div
         data-inventory
@@ -35,7 +39,7 @@ export function InventoryTable() {
         onScroll={(event) => setScrollTop(event.currentTarget.scrollTop)}
         tabIndex={0}
         role="region"
-        aria-label="Inventory"
+        aria-label={seller.region}
       >
         {/* A tall empty box, so the scrollbar is the size of the full list. */}
         <div
@@ -59,7 +63,7 @@ export function InventoryTable() {
                 {row.stock}
               </span>
               <span className="w-16 shrink-0 text-right tabular-nums">
-                {formatPrice(row.price)}
+                {formatPrice(row.price, locale)}
               </span>
             </div>
           ))}

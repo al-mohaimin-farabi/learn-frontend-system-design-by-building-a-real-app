@@ -1,0 +1,18 @@
+{
+  "loginToReview": "سجّل الدخول لكتابة مراجعة",
+  "form": {
+    "heading": "اكتب مراجعة باسم {name}",
+    "rating": "التقييم (من {min} إلى {max})",
+    "text": "مراجعتك",
+    "website": "موقعك الإلكتروني (اختياري)",
+    "websitePlaceholder": "https://",
+    "send": "نشر المراجعة",
+    "sending": "جارٍ الإرسال…"
+  },
+  "list": {
+    "empty": "لا توجد مراجعات بعد.",
+    "rating": "{rating} من {max}"
+  },
+  "loadMore": "تحميل المزيد من المراجعات",
+  "loading": "جارٍ التحميل…"
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Checkout",
+  "empty": "Your cart is empty.",
+  "browse": "Browse the products",
+  "lineItem": "{quantity} × {name}",
+  "total": "Total",
+  "continueToPayment": "Continue to payment",
+  "thankYou": "Thank you!",
+  "orderPlaced": "Your order {orderId} is placed. This is a practice shop, so nothing was charged.",
+  "keepShopping": "Keep shopping",
+  "payment": {
+    "heading": "Payment",
+    "cardNumber": "Card number",
+    "expiry": "Expiry",
+    "cvc": "CVC",
+    "cardNumberHint": "Practice shop: any number works. 4000 0000 0000 0002 is always declined.",
+    "cardNumberPlaceholder": "4242 4242 4242 4242",
+    "expiryPlaceholder": "MM / YY",
+    "cvcPlaceholder": "123",
+    "errorPrefix": "Error:",
+    "summary": {
+      "one": "There is {count} problem with your payment details",
+      "other": "There are {count} problems with your payment details"
+    },
+    "errors": {
+      "cardNumber": "Enter the card number using 12 to 19 digits.",
+      "expiryFormat": "Enter the expiry date as month and year, like 08 / 29.",
+      "expiryMonth": "The month must be from 01 to 12.",
+      "expiryExpired": "This card has expired. Check the date.",
+      "cvc": "Enter the 3 or 4 digit security code (CVC)."
+    },
+    "processingAnnouncement": "Processing your payment",
+    "processing": "Processing…",
+    "payNow": "Pay now",
+    "tryAgain": "Try again"
+  }
+}

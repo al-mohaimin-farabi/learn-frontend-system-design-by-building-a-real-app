@@ -3,7 +3,9 @@
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
 
+import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
+import { fill } from "@/lib/i18n/message";
 import { useWishlistStore } from "@/lib/wishlist-store";
 
 // A heart that fills at once. If the server refuses, it empties again and says why.
@@ -17,17 +19,14 @@ export function WishlistButton({
 }) {
   const liked = useWishlistStore((state) => state.likedIds.includes(productId));
   const toggle = useWishlistStore((state) => state.toggle);
+  const { wishlist } = useDictionary().products;
 
   async function handleClick() {
     const result = await toggle(productId);
     if (result === "queued") {
-      toast.info(
-        `You are offline. ${productName} will be saved when you are back online.`,
-      );
+      toast.info(fill(wishlist.queued, { name: productName }));
     } else if (result === "undone") {
-      toast.error(
-        `We couldn't save ${productName} to your wishlist, so the heart was undone.`,
-      );
+      toast.error(fill(wishlist.undone, { name: productName }));
     }
   }
 
@@ -42,7 +41,7 @@ export function WishlistButton({
         aria-hidden
         className={liked ? "fill-destructive text-destructive" : undefined}
       />
-      {liked ? "Saved" : "Save for later"}
+      {liked ? wishlist.saved : wishlist.save}
     </Button>
   );
 }

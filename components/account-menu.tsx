@@ -1,16 +1,18 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect } from "react";
 import { toast } from "sonner";
 
+import { useDictionary } from "@/components/i18n-provider";
+import { LocalizedLink } from "@/components/localized-link";
 import { Button } from "@/components/ui/button";
 import { describeErrorAsSentence } from "@/lib/describe-error";
 import { useSessionStore } from "@/lib/session-store";
 
-// "Log in" or "Sam · Log out", in the header. The server decides who is logged in:
-// this only shows the answer.
+// "Log in" or "Sam · Log out", in the header, in the visitor's language. The server decides
+// who is logged in: this only shows the answer.
 export function AccountMenu() {
+  const dictionary = useDictionary();
   const user = useSessionStore((state) => state.user);
   const refresh = useSessionStore((state) => state.refresh);
   const logOut = useSessionStore((state) => state.logOut);
@@ -24,9 +26,9 @@ export function AccountMenu() {
   async function handleLogOut() {
     try {
       await logOut();
-      toast.success("You are logged out.");
+      toast.success(dictionary.common.account.loggedOut);
     } catch (error) {
-      toast.error(describeErrorAsSentence(error));
+      toast.error(describeErrorAsSentence(error, dictionary.errors));
     }
   }
 
@@ -35,25 +37,25 @@ export function AccountMenu() {
 
   if (user === null) {
     return (
-      <Link
+      <LocalizedLink
         href="/login"
         className="flex h-11 items-center rounded-lg px-2 text-sm font-medium hover:bg-muted"
       >
-        Log in
-      </Link>
+        {dictionary.common.account.login}
+      </LocalizedLink>
     );
   }
 
   return (
     <span className="flex items-center gap-1 text-sm">
-      <Link
+      <LocalizedLink
         href="/account"
         className="flex h-11 items-center rounded-lg px-2 font-medium hover:bg-muted"
       >
         {user.name}
-      </Link>
+      </LocalizedLink>
       <Button variant="ghost" className="h-11 px-2" onClick={handleLogOut}>
-        Log out
+        {dictionary.common.account.logout}
       </Button>
     </span>
   );

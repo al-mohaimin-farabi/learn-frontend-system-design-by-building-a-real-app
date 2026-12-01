@@ -1,0 +1,14 @@
+{
+  "title": "Tu carrito",
+  "itemCount": {
+    "one": "{count} artículo",
+    "other": "{count} artículos"
+  },
+  "empty": "Tu carrito está vacío.",
+  "browse": "Ver los productos",
+  "priceLine": "{quantity} × {price}",
+  "remove": "Quitar",
+  "removeItem": "Quitar {name} de tu carrito",
+  "total": "Total",
+  "checkout": "Finalizar compra"
+}

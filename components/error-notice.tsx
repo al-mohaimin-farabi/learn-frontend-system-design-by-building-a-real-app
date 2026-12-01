@@ -1,5 +1,6 @@
 "use client";
 
+import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { describeError } from "@/lib/describe-error";
 
@@ -11,7 +12,8 @@ export function ErrorNotice({
   error: unknown;
   onRetry?: () => void;
 }) {
-  const { title, hint, canRetry } = describeError(error);
+  const dictionary = useDictionary();
+  const { title, hint, canRetry } = describeError(error, dictionary.errors);
 
   return (
     <div
@@ -22,7 +24,7 @@ export function ErrorNotice({
       <p className="text-muted-foreground">{hint}</p>
       {canRetry && onRetry && (
         <Button variant="outline" className="h-11" onClick={onRetry}>
-          Try again
+          {dictionary.errors.tryAgain}
         </Button>
       )}
     </div>

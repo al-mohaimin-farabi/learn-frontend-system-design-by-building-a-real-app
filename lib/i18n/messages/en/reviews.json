@@ -1,0 +1,18 @@
+{
+  "loginToReview": "Log in to write a review",
+  "form": {
+    "heading": "Write a review as {name}",
+    "rating": "Rating ({min} to {max})",
+    "text": "Your review",
+    "website": "Your website (optional)",
+    "websitePlaceholder": "https://",
+    "send": "Post review",
+    "sending": "Sending…"
+  },
+  "list": {
+    "empty": "No reviews yet.",
+    "rating": "{rating} out of {max}"
+  },
+  "loadMore": "Load more reviews",
+  "loading": "Loading…"
+}

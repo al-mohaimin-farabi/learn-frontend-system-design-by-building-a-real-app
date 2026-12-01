@@ -1,0 +1,64 @@
+{
+  "titles": {
+    "all": "Todos los productos",
+    "search": "Buscar",
+    "seller": "Inventario del vendedor",
+    "notFound": "Producto no encontrado"
+  },
+  "toolbar": {
+    "categoryGroup": "Filtrar por categoría",
+    "allCategories": "Todas",
+    "sortGroup": "Ordenar productos",
+    "sortBy": "Ordenar por",
+    "sort": {
+      "best": "Mejor coincidencia",
+      "price-asc": "Precio: de menor a mayor",
+      "price-desc": "Precio: de mayor a menor",
+      "name": "Nombre de la A a la Z"
+    }
+  },
+  "card": {
+    "soldOut": "Agotado"
+  },
+  "quickView": {
+    "open": "Vista rápida",
+    "seeDetails": "Ver todos los detalles"
+  },
+  "details": {
+    "back": "Volver a todos los productos",
+    "reviewsHeading": "Reseñas",
+    "inStock": {
+      "one": "{count} disponible",
+      "other": "{count} disponibles"
+    },
+    "soldOut": "Agotado",
+    "deliveryNote": "Pide antes de las {time} UTC y se envía hoy. Envío gratis a partir de {price}."
+  },
+  "cart": {
+    "add": "Añadir al carrito",
+    "added": "{name} se añadió a tu carrito"
+  },
+  "wishlist": {
+    "saved": "Guardado",
+    "save": "Guardar para después",
+    "queued": "Estás sin conexión. {name} se guardará cuando vuelvas a conectarte.",
+    "undone": "No pudimos guardar {name} en tu lista de deseos, así que se quitó el corazón."
+  },
+  "search": {
+    "label": "Buscar productos",
+    "placeholder": "Prueba con candle, lamp o bag",
+    "searching": "Buscando…",
+    "noMatch": "Ningún producto coincide con «{term}».",
+    "results": {
+      "one": "{count} producto para «{term}»",
+      "other": "{count} productos para «{term}»"
+    }
+  },
+  "seller": {
+    "region": "Inventario",
+    "count": {
+      "one": "{count} producto",
+      "other": "{count} productos"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "title": "Finalizar compra",
+  "empty": "Tu carrito está vacío.",
+  "browse": "Ver los productos",
+  "lineItem": "{quantity} × {name}",
+  "total": "Total",
+  "continueToPayment": "Continuar al pago",
+  "thankYou": "¡Gracias!",
+  "orderPlaced": "Tu pedido {orderId} se ha realizado. Esta es una tienda de práctica, así que no se cobró nada.",
+  "keepShopping": "Seguir comprando",
+  "payment": {
+    "heading": "Pago",
+    "cardNumber": "Número de tarjeta",
+    "expiry": "Caducidad",
+    "cvc": "CVC",
+    "cardNumberHint": "Tienda de práctica: sirve cualquier número. 4000 0000 0000 0002 siempre es rechazada.",
+    "cardNumberPlaceholder": "4242 4242 4242 4242",
+    "expiryPlaceholder": "MM / AA",
+    "cvcPlaceholder": "123",
+    "errorPrefix": "Error:",
+    "summary": {
+      "one": "Hay {count} problema con los datos de pago",
+      "other": "Hay {count} problemas con los datos de pago"
+    },
+    "errors": {
+      "cardNumber": "Introduce el número de tarjeta con entre 12 y 19 dígitos.",
+      "expiryFormat": "Introduce la fecha de caducidad como mes y año, por ejemplo 08 / 29.",
+      "expiryMonth": "El mes debe estar entre 01 y 12.",
+      "expiryExpired": "Esta tarjeta ha caducado. Revisa la fecha.",
+      "cvc": "Introduce el código de seguridad (CVC) de 3 o 4 dígitos."
+    },
+    "processingAnnouncement": "Procesando tu pago",
+    "processing": "Procesando…",
+    "payNow": "Pagar ahora",
+    "tryAgain": "Intentar de nuevo"
+  }
+}
