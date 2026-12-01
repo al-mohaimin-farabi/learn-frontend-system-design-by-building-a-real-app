@@ -2,57 +2,55 @@
 
 **Build a real online shop from an empty starter to a production-ready app, one concept at a time.**
 
-> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and chapters 1 to 6 are built. Chapters 7 to 9 are still being written.
+Cartwheel is the hands-on companion to the **[Frontend System Design Lab](https://frontend-system-design-lab.vercel.app/)**, a free website with a short lesson for every concept (rendering, performance, state, networking, caching, security, accessibility and more). The lessons explain the idea with a live demo. This repository is where you **practice it on a real app**.
+
+- Read the lessons: **https://frontend-system-design-lab.vercel.app/**
+- Every Cartwheel step is linked from the lesson that teaches it, and every lesson names the step where you build it.
+
+> **Status.** The starter and chapters 1 to 7 are built. Chapters 8 and 9 are still being written.
 
 ---
 
-## What you'll build
+## What you will build
 
-**Cartwheel** is a small online shop. It works from the first minute, but the starter is built the naive way, on purpose, so every chapter has something real to fix.
+**Cartwheel** is a small online shop. It works from the first minute, but the starter is built the naive way, on purpose, so every chapter has something real to fix. There is no database: the shop has a **built-in fake API** that runs with the app.
 
 | Page | What it is | Ready from |
 |---|---|---|
-| `/` | Home page with a hero image and a promo banner | `00-starter` |
-| `/products` | The product list. From chapter 3 the category and sort live in the address, so you can share them | `00-starter` |
-| `/products/[id]` | A product page with a photo, details, "Add to cart" and slow reviews. Chapter 3 adds a wishlist heart | `00-starter` |
-| `/cart` | The cart. In the starter it lives in memory; chapter 3 saves it and syncs it across tabs | `00-starter` |
-| `/checkout` | A checkout with a payment form. Chapter 3 turns it into a state machine | `02-performance` |
+| `/` | Home page with a hero image and a sale banner | `00-starter` |
+| `/products` | The product list. From chapter 3 the category and sort live in the address; from chapter 7 each card has a quick view | `00-starter` |
+| `/products/[id]` | A product page with photo, details, "Add to cart", a wishlist heart, a live stock count and reviews | `00-starter` |
+| `/cart` | The cart. It is saved, and synced across tabs, from chapter 3 | `00-starter` |
+| `/checkout` | A checkout with a payment form. A state machine from chapter 3, keyboard friendly from chapter 7 | `02-performance` |
 | `/seller` | A seller inventory table with 10,000 rows | `02-performance` |
-| `/search` | Search as you type. A placeholder on the earlier branches | `04-networking` |
+| `/search` | Search as you type | `04-networking` |
 | `/offline` | The page the service worker shows when you open a page it has not saved | `05-caching` |
-| `/login` | Log in with the practice account | `06-security` |
-| `/account` | Your account, where you can change your email | `06-security` |
+| `/login` and `/account` | Log in with the practice account and change your email | `06-security` |
 
-There is no database. The shop has a **built-in fake API** (`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews`, `/api/products/[id]/stock`, `/api/search`, `/api/promo`, `/api/checkout`, `/api/wishlist`, `/api/wishlist/[id]`, `/api/login`, `/api/logout`, `/api/me` and `/api/account/email`). Add `?delay=2000` to a request to make it slow, or `?fail=50` to make it fail half the time, so you can practise on a bad network. The card `4000 0000 0000 0002` is always declined at checkout.
+From chapter 7 every page lives under its language: `/en/...`, `/es/...` and `/ar/...` (English, Spanish and right-to-left Arabic). A bare address such as `/products` redirects to your language.
 
-You start from the starter and improve it chapter by chapter, the same way real apps grow.
+## The chapters
 
-## How it works
+Each chapter is a **Git branch** holding the finished code. Each step is **one commit**, and its message starts with the step number (for example `3.4 Checkout steps as a simple state machine`). Every step has a "How to check it works" list that uses your browser's DevTools.
 
-- **9 chapters**, one for each topic in the lessons. Each chapter continues from where the previous one ended.
-- **Every chapter is a Git branch** holding the finished code for that chapter.
-- **Every step is one commit**, so you can see exactly what changed. The commit message starts with the step number, like `2.3 A virtualized 10,000-row seller inventory`.
-- **Every step has a "How to check it works" list** using your browser's DevTools.
-- **The theory for every step** is in the lessons. This repo is where you practice.
+| Branch | Chapter | You build | Steps |
+|---|---|---|---|
+| `00-starter` | Starting point | A Next.js app with UI components, fake product data and simple pages | |
+| `01-rendering` | Rendering | A static product list, product pages that refresh every minute, streaming reviews, a small client button and a hydration fix | 1.1 to 1.5 |
+| `02-performance` | Performance | A prioritized hero and optimized images, no layout jumps, `next/font`, a 10,000-row seller table, checkout code loaded on demand and filters that stay responsive | 2.1 to 2.5 |
+| `03-state` | State management | A cart that survives refresh (Zustand) and syncs across tabs, filters and sorting in the URL, a checkout state machine and an optimistic wishlist | 3.1 to 3.5 |
+| `04-networking` | Networking | Search-as-you-type with debounce and cancel, "Load more" reviews with a cursor, live stock over Server-Sent Events, a fetch helper with timeouts and retries, and friendly error and offline states | 4.1 to 4.5 |
+| `05-caching` | Caching | Correct cache headers, an installable app, an offline catalog with a service worker, an offline wishlist that syncs when you are back online and a "new version available" prompt | 5.1 to 5.5 |
+| `06-security` | Security | Safe user reviews, a login with an HttpOnly session cookie, CSRF protection, security headers with a Content Security Policy and secrets kept out of the browser | 6.1 to 6.5 |
+| `07-accessibility-i18n` | Accessibility and i18n | A skip link and landmarks, a keyboard-friendly checkout with accessible errors, an accessible quick-view dialog, English, Spanish and Arabic with correct formats and plurals, and a right-to-left layout | 7.1 to 7.5 |
+| `08-architecture` | Architecture | Feature folders, theming, feature flags | _coming_ |
+| `09-observability` | Observability, testing and delivery | Error reporting, performance tracking, tests and CI | _coming_ |
 
-## Chapters
+Each chapter continues from where the previous one ended.
 
-Chapters 1 to 6 are finished. The other branches are created as each chapter is written.
+## Get started
 
-| Branch | Chapter | You'll build |
-|---|---|---|
-| `00-starter` | Starting point | A Next.js app with UI components, fake product data and simple pages |
-| `01-rendering` | Rendering | A static product list, product pages that refresh every minute, streaming reviews, a small client button and a hydration fix (steps 1.1 to 1.5) |
-| `02-performance` | Performance | A prioritized hero and optimized images, no layout jumps, `next/font`, a 10,000-row seller table, checkout code loaded on demand and filters that stay responsive (steps 2.1 to 2.5) |
-| `03-state` | State Management | A cart that survives refresh (Zustand), syncs across tabs, filters and sorting in the URL, a checkout state machine and an optimistic wishlist (steps 3.1 to 3.5) |
-| `04-networking` | Networking | Search-as-you-type with debounce and cancel, "Load more" reviews with a cursor, a live stock count over Server-Sent Events, a fetch helper with timeouts and retries, and friendly error and offline states (steps 4.1 to 4.5) |
-| `05-caching` | Caching | Correct cache headers, an installable app, an offline catalog with a service worker, an offline wishlist that syncs when you are back online and a "new version available" prompt (steps 5.1 to 5.5) |
-| `06-security` | Security | Safe user reviews, a login with an HttpOnly session cookie, CSRF protection, security headers with a Content Security Policy and secrets kept out of the browser (steps 6.1 to 6.5) |
-| `07-accessibility-i18n` | Accessibility & i18n | A keyboard-friendly checkout, accessible dialogs, 3 languages incl. right-to-left |
-| `08-architecture` | Architecture | Feature folders, theming, feature flags |
-| `09-observability` | Observability, Testing & Delivery | Error reporting, performance tracking, tests and CI |
-
-## How to use it
+You need **Node.js** (an LTS version), **pnpm**, **Git** and a code editor such as VS Code. You should know basic HTML, CSS, JavaScript and React (components, props, `useState`). You do **not** need any backend knowledge.
 
 ```bash
 # 1. Get the code
@@ -66,7 +64,7 @@ git switch -c my-cartwheel
 # 3. Install and run
 pnpm install
 cp .env.example .env.local   # chapter 6 and later: a fake payment key, kept out of Git
-pnpm dev        # then open http://localhost:3000
+pnpm dev                     # then open http://localhost:3000
 ```
 
 **Stuck, or want to skip ahead?**
@@ -78,18 +76,47 @@ git log --oneline 02-performance        # one commit per step
 git show <commit>                       # exactly what one step changed
 ```
 
-> **Chapter 5 and later need a production build.** The service worker is switched off in `pnpm dev`, because saved copies would hide your edits. To try it, run `pnpm build` and then `pnpm start`.
+> Save your work before switching branches: `git add -A && git commit -m "my progress"`.
 
-> **Chapter 6 practice.** Log in at `/login` with `sam@cartwheel.test` and the password `cartwheel123`. To try a forged request, open `attacks/csrf-form.html` in the same browser while you are logged in: Cartwheel must refuse it. After `pnpm build`, run `pnpm check:secrets` to search the built JavaScript for secrets.
+> **Chapters 5 and later need a production build to try the service worker.** It is switched off in `pnpm dev`, because saved copies would hide your edits. Run `pnpm build` and then `pnpm start`.
 
-> 💡 Save your work before switching branches: `git add -A && git commit -m "my progress"`
+## Practice tools
 
-## What you need
+- **Slow or broken network.** Add `?delay=2000` to a request, or `?fail=50` to make half the requests fail. The shop's own requests pass these along from the page address.
+- **Practice account.** Log in at `/login` with `sam@cartwheel.test` and the password `cartwheel123`. It is fake. Nothing here is a real account.
+- **Practice card.** At checkout any number works. `4000 0000 0000 0002` is always declined.
+- **A forged request (chapter 6).** Open `attacks/csrf-form.html` in the same browser while you are logged in. Cartwheel must refuse it.
+- **Secrets check (chapter 6).** After `pnpm build`, run `pnpm check:secrets`. It searches the built JavaScript for server-side secrets.
+- **Accessibility (chapter 7).** Press Tab once on any page: a "Skip to main content" link appears. Switch language with the links in the header.
 
-- **Node.js** (LTS version), **pnpm**, **Git** and a code editor such as **VS Code**
-- Basic **HTML, CSS, JavaScript** and **React** (components, props, `useState`)
-- **No backend knowledge.** Cartwheel has a built-in fake API that runs with the app
+## The fake API
+
+There is no database. These routes live in `app/api/`:
+
+`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews` (GET and POST), `/api/products/[id]/stock` (live stream), `/api/search`, `/api/promo`, `/api/checkout`, `/api/wishlist`, `/api/wishlist/[id]`, `/api/login`, `/api/logout`, `/api/me` and `/api/account/email`.
+
+Products and reviews are read from the JSON files in `data/`. Things people create while the app runs (reviews, wishlist hearts, sessions) are kept in memory and disappear when the server restarts.
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `pnpm dev` | Starts the app for development |
+| `pnpm build` | Builds the app for production |
+| `pnpm start` | Runs the production build |
+| `pnpm lint` | Checks the code with ESLint |
+| `pnpm typecheck` | Regenerates the route types and checks TypeScript |
+| `pnpm format` | Formats everything with Prettier |
+| `pnpm check:secrets` | Searches the built JavaScript for secrets (chapter 6) |
+
+## Built with
+
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Zustand, pnpm.
+
+## Feedback
+
+Found a mistake, or a step that is unclear? Please [open an issue](https://github.com/al-mohaimin-farabi/learn-frontend-system-design-by-building-a-real-app/issues). The matching lesson is on the [Frontend System Design Lab](https://frontend-system-design-lab.vercel.app/).
 
 ## License
 
-To be decided before the first public release.
+To be decided before the first stable release. Until a license is added, all rights are reserved.
