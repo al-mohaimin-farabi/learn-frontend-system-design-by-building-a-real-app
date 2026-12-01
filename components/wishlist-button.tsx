@@ -6,7 +6,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { useWishlistStore } from "@/lib/wishlist-store";
 
-// A heart that fills at once. If the save fails, it empties again and says why.
+// A heart that fills at once. If the server refuses, it empties again and says why.
+// If there is no connection, it stays filled and the change is sent later.
 export function WishlistButton({
   productId,
   productName,
@@ -18,8 +19,12 @@ export function WishlistButton({
   const toggle = useWishlistStore((state) => state.toggle);
 
   async function handleClick() {
-    const saved = await toggle(productId);
-    if (!saved) {
+    const result = await toggle(productId);
+    if (result === "queued") {
+      toast.info(
+        `You are offline. ${productName} will be saved when you are back online.`,
+      );
+    } else if (result === "undone") {
       toast.error(
         `We couldn't save ${productName} to your wishlist, so the heart was undone.`,
       );

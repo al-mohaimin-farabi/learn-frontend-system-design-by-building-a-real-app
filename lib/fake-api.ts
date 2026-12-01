@@ -162,7 +162,14 @@ export async function placeOrder(
   return { orderId: `CW-${Date.now().toString(36).toUpperCase()}` };
 }
 
-/** Pretends to save a heart on a product. A real shop would store it in a database. */
+// The saved hearts. A real shop would use a database. They sit on `globalThis` so every
+// API route sees the same list, even when Next.js builds each route as its own bundle.
+const globalForWishlist = globalThis as unknown as {
+  savedWishlist?: Set<string>;
+};
+const savedWishlist = (globalForWishlist.savedWishlist ??= new Set<string>());
+
+/** Saves or removes a heart on a product. */
 export async function saveWishlistChoice(
   productId: string,
   liked: boolean,
@@ -170,7 +177,15 @@ export async function saveWishlistChoice(
 ) {
   const product = await getProduct(productId, simulation);
   if (!product) return undefined;
+  if (liked) savedWishlist.add(productId);
+  else savedWishlist.delete(productId);
   return { id: productId, liked };
+}
+
+/** The products the server has a heart for. Lets you check that offline changes arrived. */
+export async function getWishlist(simulation = NO_SIMULATION) {
+  await simulate(simulation);
+  return { likedIds: [...savedWishlist] };
 }
 
 export async function getPromo(simulation = NO_SIMULATION) {

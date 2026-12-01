@@ -7,6 +7,7 @@ import { PromoBanner } from "@/components/promo-banner";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { SiteHeader } from "@/components/site-header";
 import { Toaster } from "@/components/ui/sonner";
+import { WishlistSync } from "@/components/wishlist-sync";
 
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${inter.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <CartSync />
+        <WishlistSync />
         <ServiceWorkerRegister />
         <OfflineBanner />
         <PromoBanner />
