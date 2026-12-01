@@ -1,5 +1,6 @@
 import type { NextRequest } from "next/server";
 
+import { getCurrentUser } from "@/lib/auth";
 import {
   addReview,
   getReviewsPage,
@@ -45,14 +46,24 @@ export async function GET(
   );
 }
 
-// POST /api/products/tote-bag/reviews
-//   body: { "author": "Sam", "rating": 5, "text": "Great", "website": "https://example.com" }
-// Answers the saved review. The server decides the id and the date.
+// POST /api/products/tote-bag/reviews          (you must be logged in)
+//   body: { "rating": 5, "text": "Great", "website": "https://example.com" }
+// Answers the saved review. The server decides the author, the id and the date.
 export async function POST(
   request: NextRequest,
   { params }: { params: Promise<{ id: string }> },
 ) {
   const { id } = await params;
+
+  // The page hides the form from visitors who are logged out, but that is only
+  // politeness: the real check is here, where nobody can skip it.
+  const user = await getCurrentUser();
+  if (!user) {
+    return Response.json(
+      { error: "Log in to write a review." },
+      { status: 401 },
+    );
+  }
 
   const declaredSize = Number(request.headers.get("content-length") ?? 0);
   if (declaredSize > MAX_BODY_BYTES) {
@@ -66,5 +77,7 @@ export async function POST(
   }
 
   const simulation = readSimulation(request.nextUrl.searchParams);
-  return toResponse(() => addReview(id, parsed.value, simulation));
+  return toResponse(() =>
+    addReview(id, { ...parsed.value, author: user.name }, simulation),
+  );
 }

@@ -1,9 +1,10 @@
 import { toSafeUrl } from "@/lib/safe-url";
 
-export const REVIEW_LIMITS = { author: 40, text: 1000, website: 200 };
+export const REVIEW_LIMITS = { text: 1000, website: 200 };
 
+// There is no author here: the server takes the name from the logged-in session. A name
+// sent in the body could belong to somebody else.
 export type ReviewInput = {
-  author: string;
   rating: number;
   text: string;
   website?: string;
@@ -19,15 +20,7 @@ export function parseReviewInput(body: unknown): ParseResult {
   if (typeof body !== "object" || body === null) {
     return { ok: false, error: "Send the review as JSON." };
   }
-  const { author, rating, text, website } = body as Record<string, unknown>;
-
-  const cleanAuthor = typeof author === "string" ? author.trim() : "";
-  if (!cleanAuthor || cleanAuthor.length > REVIEW_LIMITS.author) {
-    return {
-      ok: false,
-      error: `The name must be 1 to ${REVIEW_LIMITS.author} characters.`,
-    };
-  }
+  const { rating, text, website } = body as Record<string, unknown>;
 
   const cleanText = typeof text === "string" ? text.trim() : "";
   if (!cleanText || cleanText.length > REVIEW_LIMITS.text) {
@@ -64,7 +57,6 @@ export function parseReviewInput(body: unknown): ParseResult {
   return {
     ok: true,
     value: {
-      author: cleanAuthor,
       rating: rating as number,
       text: cleanText,
       website: cleanWebsite,

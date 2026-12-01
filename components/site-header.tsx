@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { AccountMenu } from "@/components/account-menu";
 import { CartLink } from "@/components/cart-link";
 
 const LINKS = [
@@ -29,6 +30,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <CartLink />
+          <AccountMenu />
         </nav>
       </div>
     </header>

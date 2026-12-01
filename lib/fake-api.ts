@@ -131,6 +131,7 @@ const addedReviews = (globalForReviews.addedReviews ??= []);
 /** Saves a review that was already checked (see lib/review-input.ts). */
 export async function addReview(
   productId: string,
+  // The author is the logged-in user, chosen by the server, never by the request body.
   input: Pick<Review, "author" | "rating" | "text" | "website">,
   simulation = NO_SIMULATION,
 ) {

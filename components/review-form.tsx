@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 
 import { ErrorNotice } from "@/components/error-notice";
@@ -10,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import type { Review } from "@/lib/fake-api";
 import { fetchJson } from "@/lib/fetch-json";
 import { REVIEW_LIMITS } from "@/lib/review-input";
+import { useSessionStore } from "@/lib/session-store";
 
 // A form to write a review. What is typed here is never trusted: the server checks it
 // again, and the page draws it as plain text, so a "script" in a review is only words.
@@ -20,6 +22,7 @@ export function ReviewForm({
   productId: string;
   onAdded: (review: Review) => void;
 }) {
+  const user = useSessionStore((state) => state.user);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<unknown>();
 
@@ -38,7 +41,6 @@ export function ReviewForm({
         {
           method: "POST",
           json: {
-            author: data.get("author"),
             rating: Number(data.get("rating")),
             text: data.get("text"),
             website: data.get("website"),
@@ -54,19 +56,23 @@ export function ReviewForm({
     }
   }
 
+  // Not asked yet: show nothing, instead of a form that may disappear.
+  if (user === undefined) return null;
+
+  if (user === null) {
+    return (
+      <p className="text-sm">
+        <Link href="/login" className="underline underline-offset-4">
+          Log in
+        </Link>{" "}
+        to write a review.
+      </p>
+    );
+  }
+
   return (
     <form onSubmit={handleSubmit} className="space-y-3 rounded-lg border p-3">
-      <h3 className="font-medium">Write a review</h3>
-      <div className="space-y-1">
-        <Label htmlFor="review-author">Your name</Label>
-        <Input
-          id="review-author"
-          name="author"
-          required
-          maxLength={REVIEW_LIMITS.author}
-          className="h-11"
-        />
-      </div>
+      <h3 className="font-medium">Write a review as {user.name}</h3>
       <div className="space-y-1">
         <Label htmlFor="review-rating">Rating (1 to 5)</Label>
         <Input
