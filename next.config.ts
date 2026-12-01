@@ -10,7 +10,8 @@ const nextConfig: NextConfig = {
         // a year. A day is reused without asking. For the following week the old one is
         // still shown at once while the browser fetches the new one in the background.
         // (Next.js already marks its own hashed files "immutable", for a year.)
-        source: "/images/:path*",
+        // The app icons (step 5.2) are files of the same kind, so they follow the same rule.
+        source: "/:folder(images|icons)/:path*",
         headers: [
           {
             key: "Cache-Control",

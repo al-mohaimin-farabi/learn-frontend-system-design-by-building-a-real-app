@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 
 import { CartSync } from "@/components/cart-sync";
@@ -16,6 +16,16 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 export const metadata: Metadata = {
   title: "Cartwheel",
   description: "A small online shop, built to learn frontend system design.",
+  // The tab icon and the iPhone home-screen icon reuse the same pictures as the manifest.
+  icons: {
+    icon: { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+    apple: { url: "/icons/icon-192.png", sizes: "192x192" },
+  },
+};
+
+// Colours the browser's own toolbar on phones to match the installed app.
+export const viewport: Viewport = {
+  themeColor: "#171717",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
