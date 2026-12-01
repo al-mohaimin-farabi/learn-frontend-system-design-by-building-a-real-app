@@ -1,7 +1,7 @@
 import { checkLogin, startSession } from "@/lib/auth";
 
 // POST /api/login   body: { "email": "sam@cartwheel.test", "password": "cartwheel123" }
-// On success it answers the user and sets the session cookie (HttpOnly).
+// On success it answers the user and a CSRF token, and sets the session cookie (HttpOnly).
 export async function POST(request: Request) {
   // Never trust the body: it may be missing, not JSON, or the wrong type.
   const body = await request.json().catch(() => null);
@@ -24,6 +24,9 @@ export async function POST(request: Request) {
     );
   }
 
-  await startSession(user);
-  return Response.json({ user: { name: user.name, email: user.email } });
+  const csrfToken = await startSession(user);
+  return Response.json({
+    user: { name: user.name, email: user.email },
+    csrfToken,
+  });
 }

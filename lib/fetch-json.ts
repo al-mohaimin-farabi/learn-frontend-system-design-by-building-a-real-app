@@ -37,6 +37,8 @@ type FetchJsonOptions = {
   method?: string;
   /** Sent as the body, as JSON. */
   json?: unknown;
+  /** Extra headers, such as the CSRF token. */
+  headers?: Record<string, string>;
   /** Lets the caller cancel the request, and its waits between retries. */
   signal?: AbortSignal;
   /** Give up on one attempt after this long. */
@@ -102,9 +104,10 @@ async function attempt<T>(url: string, options: FetchJsonOptions): Promise<T> {
   try {
     const response = await fetch(url, {
       method: options.method,
-      headers: options.json
-        ? { "Content-Type": "application/json" }
-        : undefined,
+      headers: {
+        ...(options.json ? { "Content-Type": "application/json" } : {}),
+        ...options.headers,
+      },
       body: options.json ? JSON.stringify(options.json) : undefined,
       signal,
     });

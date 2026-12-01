@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Free gift! (a practice attack page)</title>
+  </head>
+  <body>
+    <!--
+      A practice attack. Open this file in the SAME browser where you are logged in to
+      Cartwheel (double-click it, so it opens as file://). It is another "site" to the
+      browser. Pressing the button sends a form to Cartwheel that tries to change your
+      email. Cartwheel must answer with an error and leave your email alone.
+      Change the port if you run Cartwheel somewhere other than 3000.
+    -->
+    <h1>Win a free tote bag</h1>
+    <form method="POST" action="http://localhost:3000/api/account/email">
+      <input type="hidden" name="email" value="attacker@evil.test" />
+      <button type="submit">Claim my gift</button>
+    </form>
+  </body>
+</html>

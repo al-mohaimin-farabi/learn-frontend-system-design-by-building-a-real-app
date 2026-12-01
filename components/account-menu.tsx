@@ -46,7 +46,12 @@ export function AccountMenu() {
 
   return (
     <span className="flex items-center gap-1 text-sm">
-      <span className="font-medium">{user.name}</span>
+      <Link
+        href="/account"
+        className="flex h-11 items-center rounded-lg px-2 font-medium hover:bg-muted"
+      >
+        {user.name}
+      </Link>
       <Button variant="ghost" className="h-11 px-2" onClick={handleLogOut}>
         Log out
       </Button>

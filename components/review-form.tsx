@@ -11,7 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import type { Review } from "@/lib/fake-api";
 import { fetchJson } from "@/lib/fetch-json";
 import { REVIEW_LIMITS } from "@/lib/review-input";
-import { useSessionStore } from "@/lib/session-store";
+import { csrfHeaders, useSessionStore } from "@/lib/session-store";
 
 // A form to write a review. What is typed here is never trusted: the server checks it
 // again, and the page draws it as plain text, so a "script" in a review is only words.
@@ -23,6 +23,7 @@ export function ReviewForm({
   onAdded: (review: Review) => void;
 }) {
   const user = useSessionStore((state) => state.user);
+  const csrfToken = useSessionStore((state) => state.csrfToken);
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<unknown>();
 
@@ -40,6 +41,7 @@ export function ReviewForm({
         `/api/products/${productId}/reviews`,
         {
           method: "POST",
+          headers: csrfHeaders(csrfToken),
           json: {
             rating: Number(data.get("rating")),
             text: data.get("text"),

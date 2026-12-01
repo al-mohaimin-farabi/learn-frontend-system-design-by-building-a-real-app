@@ -7,7 +7,9 @@ import { cookies } from "next/headers";
 
 export type User = { id: string; name: string; email: string };
 
-type Session = { token: string; userId: string };
+// The csrfToken is a second secret, kept next to the session. The page learns it from
+// /api/me and sends it back with every change (see lib/csrf.ts).
+type Session = { token: string; userId: string; csrfToken: string };
 
 export const SESSION_COOKIE = "cartwheel_session";
 const SESSION_SECONDS = 60 * 60 * 8;
@@ -46,11 +48,12 @@ export function checkLogin(email: string, password: string) {
   return user && passwordMatches ? user : undefined;
 }
 
-/** Starts a session and puts its random token in a cookie the browser keeps. */
+/** Starts a session, puts its random token in a cookie, and answers the CSRF token. */
 export async function startSession(user: User) {
   // 32 random bytes: nobody can guess it, unlike an id such as "u1" or a counter.
   const token = randomBytes(32).toString("hex");
-  sessions.set(token, { token, userId: user.id });
+  const csrfToken = randomBytes(32).toString("hex");
+  sessions.set(token, { token, userId: user.id, csrfToken });
 
   (await cookies()).set(SESSION_COOKIE, token, {
     // JavaScript on the page cannot read this cookie, so an injected script can't steal it.
@@ -63,13 +66,28 @@ export async function startSession(user: User) {
     path: "/",
     maxAge: SESSION_SECONDS,
   });
+  return csrfToken;
 }
 
-/** The logged-in user for this request, read from the cookie. Undefined when logged out. */
-export async function getCurrentUser() {
+/** Who is logged in for this request, read from the cookie. Undefined when logged out. */
+export async function getSession() {
   const token = (await cookies()).get(SESSION_COOKIE)?.value;
   const session = token ? sessions.get(token) : undefined;
-  return session ? users.get(session.userId) : undefined;
+  const user = session ? users.get(session.userId) : undefined;
+  return session && user ? { user, csrfToken: session.csrfToken } : undefined;
+}
+
+export async function getCurrentUser() {
+  return (await getSession())?.user;
+}
+
+/** Saves a new email address for a user. */
+export function changeEmail(userId: string, email: string) {
+  const user = users.get(userId);
+  if (!user) return undefined;
+  const updated = { ...user, email };
+  users.set(userId, updated);
+  return updated;
 }
 
 export async function endSession() {

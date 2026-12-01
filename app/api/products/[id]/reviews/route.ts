@@ -1,6 +1,7 @@
 import type { NextRequest } from "next/server";
 
 import { getCurrentUser } from "@/lib/auth";
+import { rejectForgedRequest } from "@/lib/csrf";
 import {
   addReview,
   getReviewsPage,
@@ -46,7 +47,7 @@ export async function GET(
   );
 }
 
-// POST /api/products/tote-bag/reviews          (you must be logged in)
+// POST /api/products/tote-bag/reviews          (logged in, with the CSRF token)
 //   body: { "rating": 5, "text": "Great", "website": "https://example.com" }
 // Answers the saved review. The server decides the author, the id and the date.
 export async function POST(
@@ -56,7 +57,9 @@ export async function POST(
   const { id } = await params;
 
   // The page hides the form from visitors who are logged out, but that is only
-  // politeness: the real check is here, where nobody can skip it.
+  // politeness: the real checks are here, where nobody can skip them.
+  const rejection = await rejectForgedRequest(request);
+  if (rejection) return rejection;
   const user = await getCurrentUser();
   if (!user) {
     return Response.json(
