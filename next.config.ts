@@ -6,6 +6,17 @@ const nextConfig: NextConfig = {
   async headers() {
     return [
       {
+        // The service worker file itself must never be served from an old copy,
+        // or visitors would never receive a new version of it.
+        source: "/sw.js",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "no-cache, no-store, must-revalidate",
+          },
+        ],
+      },
+      {
         // These pictures keep the same address if they change, so they can't be kept for
         // a year. A day is reused without asking. For the following week the old one is
         // still shown at once while the browser fetches the new one in the background.
