@@ -1,21 +1,100 @@
 "use client";
 
 import { useEffect } from "react";
+import { toast } from "sonner";
 
-// Asks the browser to install the service worker in /public/sw.js.
+const UPDATE_TOAST_ID = "new-version";
+
+// Installs the service worker in /public/sw.js, and tells the shopper when a newer
+// version of the shop is ready.
 export function ServiceWorkerRegister() {
-  // The service worker belongs to the browser, not to React, so it is registered
-  // once after the first render. There is nothing to clean up: it stays installed.
+  // The service worker belongs to the browser, not to React, so it is set up once
+  // after the first render, and every listener is released when this goes away.
   useEffect(() => {
     // Only in the built shop. While you edit with `pnpm dev`, saved copies would
     // keep showing your old code and make every change look broken.
     if (process.env.NODE_ENV !== "production") return;
     if (!("serviceWorker" in navigator)) return;
 
-    navigator.serviceWorker.register("/sw.js").catch((error: unknown) => {
-      // The shop works without it, so a failure is reported but never blocks the page.
-      console.error("[service-worker] register failed", error);
-    });
+    // The new worker takes over the moment the shopper says yes. The first install
+    // also takes over (clients.claim), and that must not reload the page by surprise.
+    let shopperAcceptedUpdate = false;
+
+    function reloadWhenUpdated() {
+      if (shopperAcceptedUpdate) window.location.reload();
+    }
+
+    function offerUpdate(waitingWorker: ServiceWorker) {
+      toast("A new version of the shop is ready.", {
+        id: UPDATE_TOAST_ID,
+        // Stays until the shopper chooses: a disappearing prompt would be missed.
+        duration: Infinity,
+        action: {
+          label: "Reload",
+          onClick: () => {
+            shopperAcceptedUpdate = true;
+            waitingWorker.postMessage({ type: "SKIP_WAITING" });
+          },
+        },
+      });
+    }
+
+    // A worker that finished installing while an older one still runs is an update.
+    // With no older one, it is just the first install, and there is nothing to offer.
+    function watchForUpdate(registration: ServiceWorkerRegistration) {
+      if (registration.waiting && navigator.serviceWorker.controller) {
+        offerUpdate(registration.waiting);
+      }
+
+      registration.addEventListener("updatefound", () => {
+        const installing = registration.installing;
+        installing?.addEventListener("statechange", () => {
+          if (
+            installing.state === "installed" &&
+            navigator.serviceWorker.controller
+          ) {
+            offerUpdate(installing);
+          }
+        });
+      });
+    }
+
+    let registration: ServiceWorkerRegistration | undefined;
+
+    // Browsers look for a new worker when a page opens. A tab that stays open for days
+    // would never look, so it also looks whenever the shopper comes back to the tab.
+    function checkForUpdate() {
+      if (document.visibilityState === "visible") {
+        registration?.update().catch(() => {
+          // Offline: the next visit checks again.
+        });
+      }
+    }
+
+    navigator.serviceWorker
+      .register("/sw.js")
+      .then((created) => {
+        registration = created;
+        watchForUpdate(created);
+      })
+      .catch((error: unknown) => {
+        // The shop works without it, so a failure is reported but never blocks the page.
+        console.error("[service-worker] register failed", error);
+      });
+
+    navigator.serviceWorker.addEventListener(
+      "controllerchange",
+      reloadWhenUpdated,
+    );
+    document.addEventListener("visibilitychange", checkForUpdate);
+
+    return () => {
+      navigator.serviceWorker.removeEventListener(
+        "controllerchange",
+        reloadWhenUpdated,
+      );
+      document.removeEventListener("visibilitychange", checkForUpdate);
+    };
   }, []);
 
   return null;

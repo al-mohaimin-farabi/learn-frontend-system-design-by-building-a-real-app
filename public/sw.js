@@ -4,7 +4,10 @@
 // It must be a plain file in /public: it has to live at the root of the site to
 // control every page, and the browser needs it as its own file to check for updates.
 
-// Bump this when the saved files must be thrown away (step 5.5 builds on it).
+// Change this on every deploy. The browser only looks for a new worker by comparing
+// this file byte by byte, so a changed number is what announces the new version, and
+// new cache names are what throw the old saved files away. (A real build would write
+// the number in for you, for example from the commit hash.)
 const VERSION = "v1";
 const PAGES_CACHE = `cartwheel-pages-${VERSION}`;
 const FILES_CACHE = `cartwheel-files-${VERSION}`;
@@ -36,6 +39,13 @@ async function precachePages() {
     console.warn("[service-worker] saving the product pages failed", error);
   }
 }
+
+// A new worker waits until every open tab of the old one is closed, so a page is never
+// suddenly served by code it was not built for. The page asks it to go ahead only
+// after the shopper agrees to reload (see service-worker-register.tsx).
+self.addEventListener("message", (event) => {
+  if (event.data?.type === "SKIP_WAITING") self.skipWaiting();
+});
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(deleteOldCaches().then(() => self.clients.claim()));
