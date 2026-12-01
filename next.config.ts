@@ -1,10 +1,17 @@
 import type { NextConfig } from "next";
 
+import { securityHeaders } from "./lib/security-headers";
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   async headers() {
     return [
+      {
+        // Every page, file and API answer.
+        source: "/:path*",
+        headers: securityHeaders,
+      },
       {
         // The service worker file itself must never be served from an old copy,
         // or visitors would never receive a new version of it.
