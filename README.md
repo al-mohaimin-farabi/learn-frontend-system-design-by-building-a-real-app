@@ -2,7 +2,7 @@
 
 **Build a real online shop from an empty starter to a production-ready app, one concept at a time.**
 
-> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and chapters 1 to 5 are built. Chapters 6 to 9 are still being written.
+> 🚧 **Coming soon.** This is the hands-on companion to [Frontend System Design Lab](https://github.com/al-mohaimin-farabi/frontend-system-design-lab). The starter and chapters 1 to 6 are built. Chapters 7 to 9 are still being written.
 
 ---
 
@@ -20,8 +20,10 @@
 | `/seller` | A seller inventory table with 10,000 rows | `02-performance` |
 | `/search` | Search as you type. A placeholder on the earlier branches | `04-networking` |
 | `/offline` | The page the service worker shows when you open a page it has not saved | `05-caching` |
+| `/login` | Log in with the practice account | `06-security` |
+| `/account` | Your account, where you can change your email | `06-security` |
 
-There is no database. The shop has a **built-in fake API** (`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews`, `/api/products/[id]/stock`, `/api/search`, `/api/promo`, `/api/checkout`, `/api/wishlist` and `/api/wishlist/[id]`). Add `?delay=2000` to a request to make it slow, or `?fail=50` to make it fail half the time, so you can practise on a bad network. The card `4000 0000 0000 0002` is always declined at checkout.
+There is no database. The shop has a **built-in fake API** (`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews`, `/api/products/[id]/stock`, `/api/search`, `/api/promo`, `/api/checkout`, `/api/wishlist`, `/api/wishlist/[id]`, `/api/login`, `/api/logout`, `/api/me` and `/api/account/email`). Add `?delay=2000` to a request to make it slow, or `?fail=50` to make it fail half the time, so you can practise on a bad network. The card `4000 0000 0000 0002` is always declined at checkout.
 
 You start from the starter and improve it chapter by chapter, the same way real apps grow.
 
@@ -35,7 +37,7 @@ You start from the starter and improve it chapter by chapter, the same way real 
 
 ## Chapters
 
-Chapters 1 to 5 are finished. The other branches are created as each chapter is written.
+Chapters 1 to 6 are finished. The other branches are created as each chapter is written.
 
 | Branch | Chapter | You'll build |
 |---|---|---|
@@ -45,7 +47,7 @@ Chapters 1 to 5 are finished. The other branches are created as each chapter is 
 | `03-state` | State Management | A cart that survives refresh (Zustand), syncs across tabs, filters and sorting in the URL, a checkout state machine and an optimistic wishlist (steps 3.1 to 3.5) |
 | `04-networking` | Networking | Search-as-you-type with debounce and cancel, "Load more" reviews with a cursor, a live stock count over Server-Sent Events, a fetch helper with timeouts and retries, and friendly error and offline states (steps 4.1 to 4.5) |
 | `05-caching` | Caching | Correct cache headers, an installable app, an offline catalog with a service worker, an offline wishlist that syncs when you are back online and a "new version available" prompt (steps 5.1 to 5.5) |
-| `06-security` | Security | Safe user reviews, secure login, security headers |
+| `06-security` | Security | Safe user reviews, a login with an HttpOnly session cookie, CSRF protection, security headers with a Content Security Policy and secrets kept out of the browser (steps 6.1 to 6.5) |
 | `07-accessibility-i18n` | Accessibility & i18n | A keyboard-friendly checkout, accessible dialogs, 3 languages incl. right-to-left |
 | `08-architecture` | Architecture | Feature folders, theming, feature flags |
 | `09-observability` | Observability, Testing & Delivery | Error reporting, performance tracking, tests and CI |
@@ -63,6 +65,7 @@ git switch -c my-cartwheel
 
 # 3. Install and run
 pnpm install
+cp .env.example .env.local   # chapter 6 and later: a fake payment key, kept out of Git
 pnpm dev        # then open http://localhost:3000
 ```
 
@@ -76,6 +79,8 @@ git show <commit>                       # exactly what one step changed
 ```
 
 > **Chapter 5 and later need a production build.** The service worker is switched off in `pnpm dev`, because saved copies would hide your edits. To try it, run `pnpm build` and then `pnpm start`.
+
+> **Chapter 6 practice.** Log in at `/login` with `sam@cartwheel.test` and the password `cartwheel123`. To try a forged request, open `attacks/csrf-form.html` in the same browser while you are logged in: Cartwheel must refuse it. After `pnpm build`, run `pnpm check:secrets` to search the built JavaScript for secrets.
 
 > 💡 Save your work before switching branches: `git add -A && git commit -m "my progress"`
 
