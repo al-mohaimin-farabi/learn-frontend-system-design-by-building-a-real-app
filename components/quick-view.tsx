@@ -1,0 +1,62 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+
+import { AddToCartButton } from "@/components/add-to-cart-button";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import type { Product } from "@/lib/fake-api";
+import { formatPrice } from "@/lib/format";
+
+// A look at a product without leaving the list. The dialog from shadcn/ui is built on Radix,
+// which does the hard parts of an accessible modal for us: focus moves inside when it opens,
+// Tab cannot leave it, Escape closes it, focus goes back to the button that opened it, and a
+// screen reader hears it named after its title.
+export function QuickView({ product }: { product: Product }) {
+  return (
+    <Dialog>
+      <DialogTrigger asChild>
+        <Button variant="outline" className="h-11 w-full">
+          Quick view
+          {/* Every card says "Quick view", so the product name tells screen readers which. */}
+          <span className="sr-only">: {product.name}</span>
+        </Button>
+      </DialogTrigger>
+      <DialogContent>
+        <DialogHeader>
+          <DialogTitle>{product.name}</DialogTitle>
+          <DialogDescription>
+            {product.category} · {formatPrice(product.price)}
+          </DialogDescription>
+        </DialogHeader>
+        <Image
+          src={product.image}
+          alt={product.name}
+          width={1200}
+          height={1200}
+          sizes="(min-width: 640px) 400px, 90vw"
+          className="mx-auto max-h-64 w-auto rounded-lg border"
+        />
+        <p className="text-sm">{product.description}</p>
+        <DialogFooter className="gap-2 sm:items-center">
+          {/* The "added to your cart" toast still works here: Radix hides the page behind
+              a modal from screen readers, but it leaves live regions alone, and the toast
+              area is one (checked in the browser: aria-live is polite, not hidden). */}
+          <AddToCartButton product={product} />
+          <Button asChild variant="outline" className="h-11 px-6">
+            <Link href={`/products/${product.id}`}>See full details</Link>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

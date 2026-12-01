@@ -55,7 +55,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
           Cartwheel is a practice shop. Nothing here is really for sale.
         </footer>
-        <Toaster theme="light" />
+        {/* Toasts are announced to screen readers (the area is a polite live region). They
+            stay 8 seconds instead of 4, so there is time to read them, and have a close
+            button so nobody has to wait for them to go away. */}
+        <Toaster theme="light" closeButton duration={8000} />
       </body>
     </html>
   );
