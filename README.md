@@ -7,7 +7,7 @@ Cartwheel is the hands-on companion to the **[Frontend System Design Lab](https:
 - Read the lessons: **https://frontend-system-design-lab.vercel.app/**
 - Every Cartwheel step is linked from the lesson that teaches it, and every lesson names the step where you build it.
 
-> **Status.** The starter and chapters 1 to 7 are built. Chapters 8 and 9 are still being written.
+> **Status.** The starter and chapters 1 to 8 are built. Chapter 9 is still being written.
 
 ---
 
@@ -17,11 +17,11 @@ Cartwheel is the hands-on companion to the **[Frontend System Design Lab](https:
 
 | Page | What it is | Ready from |
 |---|---|---|
-| `/` | Home page with a hero image and a sale banner | `00-starter` |
+| `/` | Home page with a hero image and a sale banner. From chapter 8 its sections (hero, featured products, categories) are listed in `config/home.json` | `00-starter` |
 | `/products` | The product list. From chapter 3 the category and sort live in the address; from chapter 7 each card has a quick view | `00-starter` |
 | `/products/[id]` | A product page with photo, details, "Add to cart", a wishlist heart, a live stock count and reviews | `00-starter` |
 | `/cart` | The cart. It is saved, and synced across tabs, from chapter 3 | `00-starter` |
-| `/checkout` | A checkout with a payment form. A state machine from chapter 3, keyboard friendly from chapter 7 | `02-performance` |
+| `/checkout` | A checkout with a payment form. A state machine from chapter 3, keyboard friendly from chapter 7. From chapter 8 a feature flag can switch visitors to a single-page version | `02-performance` |
 | `/seller` | A seller inventory table with 10,000 rows | `02-performance` |
 | `/search` | Search as you type | `04-networking` |
 | `/offline` | The page the service worker shows when you open a page it has not saved | `05-caching` |
@@ -43,7 +43,7 @@ Each chapter is a **Git branch** holding the finished code. Each step is **one c
 | `05-caching` | Caching | Correct cache headers, an installable app, an offline catalog with a service worker, an offline wishlist that syncs when you are back online and a "new version available" prompt | 5.1 to 5.5 |
 | `06-security` | Security | Safe user reviews, a login with an HttpOnly session cookie, CSRF protection, security headers with a Content Security Policy and secrets kept out of the browser | 6.1 to 6.5 |
 | `07-accessibility-i18n` | Accessibility and i18n | A skip link and landmarks, a keyboard-friendly checkout with accessible errors, an accessible quick-view dialog, English, Spanish and Arabic with correct formats and plurals, and a right-to-left layout | 7.1 to 7.5 |
-| `08-architecture` | Architecture | Feature folders, theming, feature flags | _coming_ |
+| `08-architecture` | Architecture | Feature folders guarded by a lint rule, theme tokens with light, dark and system themes, a feature flag for a new checkout, a home page built from a config file, and decision records with a README for every feature | 8.1 to 8.5 |
 | `09-observability` | Observability, testing and delivery | Error reporting, performance tracking, tests and CI | _coming_ |
 
 Each chapter continues from where the previous one ended.
@@ -63,7 +63,7 @@ git switch -c my-cartwheel
 
 # 3. Install and run
 pnpm install
-cp .env.example .env.local   # chapter 6 and later: a fake payment key, kept out of Git
+cp .env.example .env.local   # chapter 6 and later: a fake payment key; chapter 8: feature flag settings. Kept out of Git
 pnpm dev                     # then open http://localhost:3000
 ```
 
@@ -88,6 +88,26 @@ git show <commit>                       # exactly what one step changed
 - **A forged request (chapter 6).** Open `attacks/csrf-form.html` in the same browser while you are logged in. Cartwheel must refuse it.
 - **Secrets check (chapter 6).** After `pnpm build`, run `pnpm check:secrets`. It searches the built JavaScript for server-side secrets.
 - **Accessibility (chapter 7).** Press Tab once on any page: a "Skip to main content" link appears. Switch language with the links in the header.
+- **Theme (chapter 8).** Use the sun and moon button in the header to pick System, Light or Dark. The choice is remembered, and the page never flashes the wrong theme. After editing colours, run `pnpm check:colors`: it fails if a colour is written by hand instead of using a token from `app/globals.css`.
+- **Feature flag (chapter 8).** The rules are in `config/flags.json`. Open `/en/checkout?flag.newCheckout=on` or `?flag.newCheckout=off` to see each checkout (the address only works in development, or when `ALLOW_FLAG_OVERRIDES=true` is set, which the `.env.local` you copied from `.env.example` does). To try a rollout, set `FLAG_NEW_CHECKOUT=25` (a number from 0 to 100, or `on` or `off`) and restart: about a quarter of visitors, chosen by a visitor cookie, get the new checkout. In the page source, `data-checkout="classic"` or `"single-page"` says which one was sent.
+- **Config-driven home page (chapter 8).** Reorder, remove or add sections by editing `config/home.json`, then reload (after `pnpm build` if you run the production build). A section type that does not exist is skipped and logged in the terminal; the page still works.
+
+## How the code is organised
+
+From chapter 8 the code is grouped by feature:
+
+```
+app/          Pages and API routes: thin, they only put features together
+features/     One folder per feature: cart, checkout, products, reviews, wishlist,
+              search, seller, account, home. Each has a README and a public entry
+              (index.ts, and server.ts for code that only runs on the server)
+components/   Shared pieces: shadcn/ui in components/ui, the header, language and theme menus
+lib/          Shared helpers: the fake API, formatting, translations, feature flags
+config/       Settings you edit by hand: flags.json and home.json
+docs/         Decision records: why the code is built this way
+```
+
+Other code may only import from a feature's public entry, such as `@/features/cart`. `pnpm lint` fails on anything that reaches inside a feature folder. Read `docs/decisions/` for the reasons.
 
 ## The fake API
 
@@ -108,10 +128,11 @@ Products and reviews are read from the JSON files in `data/`. Things people crea
 | `pnpm typecheck` | Regenerates the route types and checks TypeScript |
 | `pnpm format` | Formats everything with Prettier |
 | `pnpm check:secrets` | Searches the built JavaScript for secrets (chapter 6) |
+| `pnpm check:colors` | Searches the code for colours written by hand instead of theme tokens (chapter 8) |
 
 ## Built with
 
-Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Zustand, pnpm.
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Zustand, next-themes, pnpm.
 
 ## Feedback
 
