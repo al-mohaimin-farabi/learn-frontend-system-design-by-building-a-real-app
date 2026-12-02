@@ -7,7 +7,7 @@ Cartwheel is the hands-on companion to the **[Frontend System Design Lab](https:
 - Read the lessons: **https://frontend-system-design-lab.vercel.app/**
 - Every Cartwheel step is linked from the lesson that teaches it, and every lesson names the step where you build it.
 
-> **Status.** The starter and chapters 1 to 8 are built. Chapter 9 is still being written.
+> **Status.** The starter and all nine chapters are built.
 
 ---
 
@@ -44,7 +44,7 @@ Each chapter is a **Git branch** holding the finished code. Each step is **one c
 | `06-security` | Security | Safe user reviews, a login with an HttpOnly session cookie, CSRF protection, security headers with a Content Security Policy and secrets kept out of the browser | 6.1 to 6.5 |
 | `07-accessibility-i18n` | Accessibility and i18n | A skip link and landmarks, a keyboard-friendly checkout with accessible errors, an accessible quick-view dialog, English, Spanish and Arabic with correct formats and plurals, and a right-to-left layout | 7.1 to 7.5 |
 | `08-architecture` | Architecture | Feature folders guarded by a lint rule, theme tokens with light, dark and system themes, a feature flag for a new checkout, a home page built from a config file, and decision records with a README for every feature | 8.1 to 8.5 |
-| `09-observability` | Observability, testing and delivery | Error reporting, performance tracking, tests and CI | _coming_ |
+| `09-observability` | Observability, testing and delivery | Error boundaries that report to an API route, Web Vitals and a stats page, unit tests for cart pricing, an end-to-end checkout test with Playwright and GitHub Actions CI | 9.1 to 9.5 |
 
 Each chapter continues from where the previous one ended.
 
@@ -63,7 +63,7 @@ git switch -c my-cartwheel
 
 # 3. Install and run
 pnpm install
-cp .env.example .env.local   # chapter 6 and later: a fake payment key; chapter 8: feature flag settings. Kept out of Git
+cp .env.example .env.local   # chapter 6 and later: a fake payment key; chapter 8: feature flag settings; chapter 9: the error list. Kept out of Git
 pnpm dev                     # then open http://localhost:3000
 ```
 
@@ -90,6 +90,8 @@ git show <commit>                       # exactly what one step changed
 - **Accessibility (chapter 7).** Press Tab once on any page: a "Skip to main content" link appears. Switch language with the links in the header.
 - **Theme (chapter 8).** Use the sun and moon button in the header to pick System, Light or Dark. The choice is remembered, and the page never flashes the wrong theme. After editing colours, run `pnpm check:colors`: it fails if a colour is written by hand instead of using a token from `app/globals.css`.
 - **Feature flag (chapter 8).** The rules are in `config/flags.json`. Open `/en/checkout?flag.newCheckout=on` or `?flag.newCheckout=off` to see each checkout (the address only works in development, or when `ALLOW_FLAG_OVERRIDES=true` is set, which the `.env.local` you copied from `.env.example` does). To try a rollout, set `FLAG_NEW_CHECKOUT=25` (a number from 0 to 100, or `on` or `off`) and restart: about a quarter of visitors, chosen by a visitor cookie, get the new checkout. In the page source, `data-checkout="classic"` or `"single-page"` says which one was sent.
+- **Test error button (chapter 9).** Open `/en/debug` (footer link "Debug") and press one of the three buttons: it crashes the page while drawing, throws in a click, or rejects a promise. The server's terminal logs a `client-error` line with the page and the error. While developing, `/api/errors` lists the last 50 (on a production server set `ALLOW_DEBUG_ENDPOINTS=true`).
+- **Stats page (chapter 9).** Visit a few pages, then open `/en/stats` (footer link "Stats"): the 75th percentile of LCP, INP and CLS overall, by page and by device. INP and CLS are final only when you leave a page, so switch tabs first. The numbers live in the server's memory and are gone after a restart. `/api/vitals` has the same numbers as JSON.
 - **Config-driven home page (chapter 8).** Reorder, remove or add sections by editing `config/home.json`, then reload (after `pnpm build` if you run the production build). A section type that does not exist is skipped and logged in the terminal; the page still works.
 
 ## How the code is organised
@@ -99,10 +101,10 @@ From chapter 8 the code is grouped by feature:
 ```
 app/          Pages and API routes: thin, they only put features together
 features/     One folder per feature: cart, checkout, products, reviews, wishlist,
-              search, seller, account, home. Each has a README and a public entry
+              search, seller, account, home, monitoring. Each has a README and a public entry
               (index.ts, and server.ts for code that only runs on the server)
 components/   Shared pieces: shadcn/ui in components/ui, the header, language and theme menus
-lib/          Shared helpers: the fake API, formatting, translations, feature flags
+lib/          Shared helpers: the fake API, formatting, translations, feature flags, pricing
 config/       Settings you edit by hand: flags.json and home.json
 docs/         Decision records: why the code is built this way
 ```
@@ -113,7 +115,7 @@ Other code may only import from a feature's public entry, such as `@/features/ca
 
 There is no database. These routes live in `app/api/`:
 
-`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews` (GET and POST), `/api/products/[id]/stock` (live stream), `/api/search`, `/api/promo`, `/api/checkout`, `/api/wishlist`, `/api/wishlist/[id]`, `/api/login`, `/api/logout`, `/api/me` and `/api/account/email`.
+`/api/products`, `/api/products/[id]`, `/api/products/[id]/reviews` (GET and POST), `/api/products/[id]/stock` (live stream), `/api/search`, `/api/promo`, `/api/checkout`, `/api/wishlist`, `/api/wishlist/[id]`, `/api/login`, `/api/logout`, `/api/me`, `/api/account/email`, `/api/errors` (browsers report crashes here; chapter 9) and `/api/vitals` (browsers report Web Vitals here; chapter 9).
 
 Products and reviews are read from the JSON files in `data/`. Things people create while the app runs (reviews, wishlist hearts, sessions) are kept in memory and disappear when the server restarts.
 
@@ -126,13 +128,25 @@ Products and reviews are read from the JSON files in `data/`. Things people crea
 | `pnpm start` | Runs the production build |
 | `pnpm lint` | Checks the code with ESLint |
 | `pnpm typecheck` | Regenerates the route types and checks TypeScript |
+| `pnpm test` | Runs the unit tests once with Vitest (chapter 9) |
+| `pnpm test:watch` | Runs the unit tests again every time you save |
+| `pnpm test:e2e` | Builds and starts the shop, then runs the Playwright end-to-end tests in Chromium (chapter 9). The first time: `pnpm exec playwright install chromium`. `pnpm test:e2e:ui` opens the interactive runner |
 | `pnpm format` | Formats everything with Prettier |
 | `pnpm check:secrets` | Searches the built JavaScript for secrets (chapter 6) |
 | `pnpm check:colors` | Searches the code for colours written by hand instead of theme tokens (chapter 8) |
 
+## How CI works
+
+From chapter 9, `.github/workflows/ci.yml` checks every pull request and every push to `main`. Two jobs run:
+
+1. **`checks`**: `pnpm install --frozen-lockfile`, then `pnpm lint`, `pnpm typecheck`, `pnpm test` and `pnpm build`, then `pnpm check:secrets` and `pnpm check:colors` (both read the build).
+2. **`e2e`**: starts after `checks` passes, installs Chromium, runs `pnpm test:e2e` and uploads the Playwright report (with traces of any retried test) as an artifact.
+
+The workflow only calls the scripts above, so anything that fails in CI fails the same way on your machine. It needs Node 22 and the pnpm version in `package.json`. To make the green check count, turn on branch protection for `main` and require the `checks` and `e2e` jobs. Read `docs/decisions/0008-ci.md` for the reasons.
+
 ## Built with
 
-Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Zustand, next-themes, pnpm.
+Next.js 16 (App Router, Cache Components), React 19, TypeScript, Tailwind CSS 4, shadcn/ui, Zustand, next-themes, Vitest, Playwright, GitHub Actions, pnpm.
 
 ## Feedback
 
