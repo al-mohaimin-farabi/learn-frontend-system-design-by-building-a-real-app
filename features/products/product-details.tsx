@@ -1,11 +1,12 @@
 import Image from "next/image";
 
-import { AddToCartButton } from "@/components/add-to-cart-button";
-import { LiveStock } from "@/components/live-stock";
-import { WishlistButton } from "@/components/wishlist-button";
+import { AddToCartButton } from "@/features/cart";
+import { WishlistButton } from "@/features/wishlist";
 import type { Product } from "@/lib/fake-api";
 import { formatPrice } from "@/lib/format";
 import { getLocale } from "@/lib/i18n/dictionary";
+
+import { LiveStock } from "./live-stock";
 
 // No "use client" here any more: this is drawn on the server and sent as plain HTML.
 // The name, category and description come from the product data and are not translated here:

@@ -4,9 +4,10 @@ import { toast } from "sonner";
 
 import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
-import { useCartStore } from "@/lib/cart-store";
 import type { Product } from "@/lib/fake-api";
 import { fill } from "@/lib/i18n/message";
+
+import { useCartStore } from "./cart-store";
 
 // The only part of the product page that needs JavaScript in the browser:
 // it reacts to a click and changes the cart.

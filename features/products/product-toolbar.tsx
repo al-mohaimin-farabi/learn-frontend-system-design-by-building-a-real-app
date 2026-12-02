@@ -3,12 +3,13 @@
 import { useDictionary } from "@/components/i18n-provider";
 import { LocalizedLink } from "@/components/localized-link";
 import { Button } from "@/components/ui/button";
+
 import {
   ALL_CATEGORIES,
   filtersToHref,
   SORT_VALUES,
   type ProductFilters,
-} from "@/lib/product-filters";
+} from "./product-filters";
 
 // The filter and sort buttons are plain links to a URL. They work before any
 // JavaScript has loaded, the Back button undoes them, and the address can be shared.

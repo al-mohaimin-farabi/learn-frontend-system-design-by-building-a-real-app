@@ -1,8 +1,8 @@
-import { AccountMenu } from "@/components/account-menu";
-import { CartLink } from "@/components/cart-link";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LocalizedLink } from "@/components/localized-link";
 import { NavLink } from "@/components/nav-link";
+import { AccountMenu } from "@/features/account";
+import { CartLink } from "@/features/cart";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export async function SiteHeader() {

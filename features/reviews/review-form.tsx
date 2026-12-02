@@ -9,11 +9,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { csrfHeaders, useSessionStore } from "@/features/account";
 import type { Review } from "@/lib/fake-api";
 import { fetchJson } from "@/lib/fetch-json";
 import { fill, formatCount } from "@/lib/i18n/message";
-import { REVIEW_LIMITS } from "@/lib/review-input";
-import { csrfHeaders, useSessionStore } from "@/lib/session-store";
+
+import { REVIEW_LIMITS } from "./review-input";
 
 // The rating scale lives here once. The list reads it too, to write "4 out of 5".
 export const RATING_SCALE = { min: 1, max: 5 };

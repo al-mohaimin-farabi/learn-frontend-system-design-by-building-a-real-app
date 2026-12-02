@@ -4,11 +4,12 @@ import { useState } from "react";
 
 import { ErrorNotice } from "@/components/error-notice";
 import { useDictionary } from "@/components/i18n-provider";
-import { ReviewForm } from "@/components/review-form";
-import { ReviewList } from "@/components/review-list";
 import { Button } from "@/components/ui/button";
 import type { Review, ReviewsPage } from "@/lib/fake-api";
 import { fetchJson } from "@/lib/fetch-json";
+
+import { ReviewForm } from "./review-form";
+import { ReviewList } from "./review-list";
 
 // Shows the first reviews the server sent, and loads more when asked.
 export function ReviewsSection({

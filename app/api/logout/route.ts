@@ -1,5 +1,4 @@
-import { endSession } from "@/lib/auth";
-import { rejectForgedRequest } from "@/lib/csrf";
+import { endSession, rejectForgedRequest } from "@/features/account/server";
 
 // POST /api/logout
 // It is a POST on purpose: a link or an image on another site can start a GET, and

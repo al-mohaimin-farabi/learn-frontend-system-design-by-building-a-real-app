@@ -5,9 +5,10 @@ import { usePathname } from "next/navigation";
 
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { LocalizedLink } from "@/components/localized-link";
-import { getCartCount, useCartStore } from "@/lib/cart-store";
 import { localizeHref } from "@/lib/i18n/href";
 import { formatCount, plural } from "@/lib/i18n/message";
+
+import { getCartCount, useCartStore } from "./cart-store";
 
 export function CartLink() {
   const locale = useLocale();

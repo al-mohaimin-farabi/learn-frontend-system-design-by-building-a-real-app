@@ -1,16 +1,15 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 
-import { CartSync } from "@/components/cart-sync";
 import { I18nProvider } from "@/components/i18n-provider";
 import { OfflineBanner } from "@/components/offline-banner";
 import { PromoBanner } from "@/components/promo-banner";
-import { SkipLink } from "@/components/skip-link";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
 import { SiteHeader } from "@/components/site-header";
+import { SkipLink } from "@/components/skip-link";
 import { Toaster } from "@/components/ui/sonner";
-import { WishlistSync } from "@/components/wishlist-sync";
-
+import { CartSync } from "@/features/cart";
+import { WishlistSync } from "@/features/wishlist";
 import { DIRECTIONS, LOCALES } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionary";
 

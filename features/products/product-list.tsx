@@ -1,5 +1,6 @@
-import { ProductCard } from "@/components/product-card";
 import type { Product } from "@/lib/fake-api";
+
+import { ProductCard } from "./product-card";
 
 // Only draws the cards. It has no state, so the server can render it too.
 export function ProductList({ products }: { products: Product[] }) {

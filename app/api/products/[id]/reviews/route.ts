@@ -1,14 +1,13 @@
 import type { NextRequest } from "next/server";
 
-import { getCurrentUser } from "@/lib/auth";
-import { rejectForgedRequest } from "@/lib/csrf";
+import { getCurrentUser, rejectForgedRequest } from "@/features/account/server";
+import { parseReviewInput } from "@/features/reviews/server";
 import {
   addReview,
   getReviewsPage,
   readSimulation,
   toResponse,
 } from "@/lib/fake-api";
-import { parseReviewInput } from "@/lib/review-input";
 
 // More than this is not a review. It also stops a huge body from being read into memory.
 const MAX_BODY_BYTES = 5_000;

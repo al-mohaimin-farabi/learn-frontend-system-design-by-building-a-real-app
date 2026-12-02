@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-import { type CartItem, useCartStore } from "@/lib/cart-store";
+import { type CartItem, useCartStore } from "./cart-store";
 
 const CHANNEL_NAME = "cartwheel-cart";
 

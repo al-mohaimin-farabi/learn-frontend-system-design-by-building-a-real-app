@@ -1,4 +1,4 @@
-import { getSession } from "@/lib/auth";
+import { getSession } from "@/features/account/server";
 
 // GET /api/me   ->   { "user": { "name", "email" }, "csrfToken": "..." }  or  { "user": null }
 // How the page finds out who is logged in. The page cannot read the cookie itself,

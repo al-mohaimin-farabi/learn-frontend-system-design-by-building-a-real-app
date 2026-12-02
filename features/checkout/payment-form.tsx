@@ -9,11 +9,12 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { focusOnMount } from "@/lib/focus";
 import { plural } from "@/lib/i18n/message";
+
 import {
   type PaymentErrors,
   type PaymentFields,
   validatePayment,
-} from "@/lib/payment-validation";
+} from "./payment-validation";
 
 // One labelled input. The label is tied to the input, and so are the hint and the error,
 // so a screen reader says "Card number, edit text, invalid entry, Enter the card number...".

@@ -2,16 +2,16 @@ import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import { Suspense } from "react";
 
-import { ProductGrid } from "@/components/product-grid";
-import { ProductList } from "@/components/product-list";
-import { ProductToolbar } from "@/components/product-toolbar";
-import { getProducts } from "@/lib/fake-api";
-import { getDictionary } from "@/lib/i18n/dictionary";
 import {
+  ProductGrid,
+  ProductList,
+  ProductToolbar,
   ALL_CATEGORIES,
   DEFAULT_SORT,
   getCategories,
-} from "@/lib/product-filters";
+} from "@/features/products";
+import { getProducts } from "@/lib/fake-api";
+import { getDictionary } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {
   const { products } = await getDictionary();

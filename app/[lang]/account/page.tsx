@@ -1,4 +1,4 @@
-import { EmailForm } from "@/components/email-form";
+import { EmailForm } from "@/features/account";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 // The tab and screen readers name the page in the language of the page.

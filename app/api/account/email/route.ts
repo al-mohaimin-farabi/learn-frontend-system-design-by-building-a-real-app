@@ -1,5 +1,8 @@
-import { changeEmail, getCurrentUser } from "@/lib/auth";
-import { rejectForgedRequest } from "@/lib/csrf";
+import {
+  changeEmail,
+  getCurrentUser,
+  rejectForgedRequest,
+} from "@/features/account/server";
 
 // A simple shape check: something, an @, something, a dot, something. Real proof that an
 // address works is a link sent to it, which a fake shop cannot do.

@@ -3,9 +3,10 @@
 import { useState } from "react";
 
 import { useDictionary, useLocale } from "@/components/i18n-provider";
-import { buildInventory, INVENTORY_SIZE } from "@/lib/inventory";
 import { formatPrice } from "@/lib/format";
 import { plural } from "@/lib/i18n/message";
+
+import { buildInventory, INVENTORY_SIZE } from "./inventory";
 
 const ROW_HEIGHT = 48;
 const WINDOW_HEIGHT = 480;

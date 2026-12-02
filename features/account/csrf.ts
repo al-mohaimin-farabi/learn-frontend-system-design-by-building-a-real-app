@@ -2,7 +2,7 @@ import "server-only";
 
 import { timingSafeEqual } from "node:crypto";
 
-import { getSession } from "@/lib/auth";
+import { getSession } from "./auth";
 
 // Cross-site request forgery (CSRF): another website makes your browser send a request
 // to ours, and the browser adds your cookies by itself. Our server can't tell it from

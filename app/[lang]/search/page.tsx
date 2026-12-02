@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { SearchBox } from "@/components/search-box";
+import { SearchBox } from "@/features/search";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {

@@ -4,10 +4,11 @@ import Image from "next/image";
 
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { LocalizedLink } from "@/components/localized-link";
-import { QuickView } from "@/components/quick-view";
 import { Badge } from "@/components/ui/badge";
 import type { Product } from "@/lib/fake-api";
 import { formatPrice } from "@/lib/format";
+
+import { QuickView } from "./quick-view";
 
 // A Client Component because it reads the language from the page (for the price and the "Sold
 // out" label). The server still draws it into the HTML, and it was already in the browser's

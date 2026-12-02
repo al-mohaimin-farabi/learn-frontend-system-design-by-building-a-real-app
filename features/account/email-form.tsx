@@ -10,11 +10,12 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { fetchJson } from "@/lib/fetch-json";
+
 import {
   type SessionUser,
   csrfHeaders,
   useSessionStore,
-} from "@/lib/session-store";
+} from "./session-store";
 
 // Shows the account email and lets the person change it.
 export function EmailForm() {

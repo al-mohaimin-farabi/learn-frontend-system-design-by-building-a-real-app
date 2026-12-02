@@ -1,4 +1,4 @@
-import { toSafeUrl } from "@/lib/safe-url";
+import { toSafeUrl } from "./safe-url";
 
 export const REVIEW_LIMITS = { text: 1000, website: 200 };
 

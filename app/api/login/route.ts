@@ -1,4 +1,4 @@
-import { checkLogin, startSession } from "@/lib/auth";
+import { checkLogin, startSession } from "@/features/account/server";
 
 // POST /api/login   body: { "email": "sam@cartwheel.test", "password": "cartwheel123" }
 // On success it answers the user and a CSRF token, and sets the session cookie (HttpOnly).

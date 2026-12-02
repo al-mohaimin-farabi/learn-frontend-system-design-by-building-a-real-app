@@ -5,7 +5,8 @@ import { toast } from "sonner";
 
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { plural } from "@/lib/i18n/message";
-import { useWishlistStore } from "@/lib/wishlist-store";
+
+import { useWishlistStore } from "./wishlist-store";
 
 // Sends the wishlist changes that were made offline, as soon as the connection returns.
 export function WishlistSync() {

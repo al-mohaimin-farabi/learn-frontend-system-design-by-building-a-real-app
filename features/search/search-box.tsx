@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 import { ErrorNotice } from "@/components/error-notice";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
-import { ProductList } from "@/components/product-list";
 import { Input } from "@/components/ui/input";
+import { ProductList } from "@/features/products";
 import type { Product } from "@/lib/fake-api";
 import { fetchJson } from "@/lib/fetch-json";
 import { fill, plural } from "@/lib/i18n/message";

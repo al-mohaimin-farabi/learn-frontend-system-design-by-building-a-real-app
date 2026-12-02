@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 
-import { AddToCartButton } from "@/components/add-to-cart-button";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { LocalizedLink } from "@/components/localized-link";
 import { Button } from "@/components/ui/button";
@@ -15,6 +14,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { AddToCartButton } from "@/features/cart";
 import type { Product } from "@/lib/fake-api";
 import { formatPrice } from "@/lib/format";
 

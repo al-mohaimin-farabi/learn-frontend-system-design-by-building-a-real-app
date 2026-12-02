@@ -3,17 +3,18 @@
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 
-import { ProductList } from "@/components/product-list";
-import { ProductToolbar } from "@/components/product-toolbar";
 import type { Product } from "@/lib/fake-api";
+
+import { ProductList } from "./product-list";
+import { ProductToolbar } from "./product-toolbar";
 import {
   filterByCategory,
   getCategories,
   parseFilters,
   sortProducts,
-} from "@/lib/product-filters";
-import { scoreProduct } from "@/lib/relevance";
-import { yieldToMain } from "@/lib/yield-to-main";
+} from "./product-filters";
+import { scoreProduct } from "./relevance";
+import { yieldToMain } from "./yield-to-main";
 
 // Scores already worked out, so going back to a list never repeats the work.
 const scores = new Map<string, number>();

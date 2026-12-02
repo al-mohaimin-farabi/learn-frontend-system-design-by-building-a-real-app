@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-import { InventoryTable } from "@/components/inventory-table";
+import { InventoryTable } from "@/features/seller";
 import { getDictionary } from "@/lib/i18n/dictionary";
 
 export async function generateMetadata(): Promise<Metadata> {

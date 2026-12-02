@@ -3,11 +3,12 @@
 import { Star } from "lucide-react";
 
 import { useDictionary, useLocale } from "@/components/i18n-provider";
-import { RATING_SCALE } from "@/components/review-form";
 import type { Review } from "@/lib/fake-api";
 import { formatDate } from "@/lib/format";
 import { fill, formatCount } from "@/lib/i18n/message";
-import { toSafeUrl } from "@/lib/safe-url";
+
+import { RATING_SCALE } from "./review-form";
+import { toSafeUrl } from "./safe-url";
 
 export function ReviewList({ reviews }: { reviews: Review[] }) {
   const dictionary = useDictionary().reviews;

@@ -4,11 +4,11 @@ import { notFound } from "next/navigation";
 import { connection } from "next/server";
 import { Suspense } from "react";
 
-import { DeliveryNote } from "@/components/delivery-note";
 import { LocalizedLink } from "@/components/localized-link";
-import { ProductDetails } from "@/components/product-details";
-import { ReviewsSection } from "@/components/reviews-section";
 import { Skeleton } from "@/components/ui/skeleton";
+import { DeliveryNote } from "@/features/products";
+import { ProductDetails } from "@/features/products/server";
+import { ReviewsSection } from "@/features/reviews";
 import { getProduct, getProducts, getReviewsPage } from "@/lib/fake-api";
 import { getDictionary } from "@/lib/i18n/dictionary";
 

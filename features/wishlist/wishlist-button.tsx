@@ -6,7 +6,8 @@ import { toast } from "sonner";
 import { useDictionary } from "@/components/i18n-provider";
 import { Button } from "@/components/ui/button";
 import { fill } from "@/lib/i18n/message";
-import { useWishlistStore } from "@/lib/wishlist-store";
+
+import { useWishlistStore } from "./wishlist-store";
 
 // A heart that fills at once. If the server refuses, it empties again and says why.
 // If there is no connection, it stays filled and the change is sent later.

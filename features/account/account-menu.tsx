@@ -7,7 +7,8 @@ import { useDictionary } from "@/components/i18n-provider";
 import { LocalizedLink } from "@/components/localized-link";
 import { Button } from "@/components/ui/button";
 import { describeErrorAsSentence } from "@/lib/describe-error";
-import { useSessionStore } from "@/lib/session-store";
+
+import { useSessionStore } from "./session-store";
 
 // "Log in" or "Sam · Log out", in the header, in the visitor's language. The server decides
 // who is logged in: this only shows the answer.
