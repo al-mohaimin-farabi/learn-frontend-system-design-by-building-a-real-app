@@ -92,4 +92,4 @@ git show <commit>                       # exactly what one step changed
 
 ## License
 
-To be decided before the first public release.
+MIT. See the [LICENSE](LICENSE) file.
