@@ -2,5 +2,10 @@
   "heroAlt": "Una planta de escritorio, una taza de café, una lámpara y una bolsa de tela sobre una estantería de madera",
   "title": "Pequeños detalles para un escritorio más tranquilo",
   "intro": "Tazas, plantas, cuadernos y bolsas, elegidos por personas que pasan el día entero en un escritorio.",
-  "shopAll": "Ver todos los productos"
+  "shopAll": "Ver todos los productos",
+  "sections": {
+    "featured": "Productos destacados",
+    "featuredIn": "Destacados en {category}",
+    "categories": "Compra por categoría"
+  }
 }

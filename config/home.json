@@ -1,0 +1,7 @@
+{
+  "sections": [
+    { "type": "hero" },
+    { "type": "featuredProducts", "count": 4 },
+    { "type": "categories" }
+  ]
+}
