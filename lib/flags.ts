@@ -42,7 +42,7 @@ function readEnvironmentRule(flag: FlagName): FlagRule | undefined {
 // The same visitor and flag always give the same number from 0 to 99, and the numbers are
 // spread evenly. A visitor in the first 10% stays in when the rollout grows to 20%.
 // The flag's name is part of what is hashed, so one flag's 10% is not the same people as another's.
-function bucketOf(flag: FlagName, visitorId: string) {
+export function bucketOf(flag: FlagName, visitorId: string) {
   const hash = createHash("sha256").update(`${flag}:${visitorId}`).digest();
   return hash.readUInt32BE(0) % 100;
 }

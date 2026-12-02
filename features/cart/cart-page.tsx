@@ -7,8 +7,9 @@ import { LocalizedLink } from "@/components/localized-link";
 import { Button } from "@/components/ui/button";
 import { formatPrice } from "@/lib/format";
 import { fill, formatCount, plural } from "@/lib/i18n/message";
+import { getCartTotal } from "@/lib/pricing";
 
-import { getCartCount, getCartTotal, useCartStore } from "./cart-store";
+import { getCartCount, useCartStore } from "./cart-store";
 
 export function CartPage() {
   const dictionary = useDictionary().cart;

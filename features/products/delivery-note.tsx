@@ -5,10 +5,10 @@ import { Truck } from "lucide-react";
 import { useDictionary, useLocale } from "@/components/i18n-provider";
 import { formatPrice, formatTime } from "@/lib/format";
 import { fill } from "@/lib/i18n/message";
+import { FREE_SHIPPING_FROM } from "@/lib/pricing";
 
 // The warehouse stops packing at 15:00 UTC every day.
 const DAILY_CUTOFF = "2026-01-05T15:00:00Z";
-const FREE_SHIPPING_FROM = 50;
 
 export function DeliveryNote() {
   const locale = useLocale();

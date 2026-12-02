@@ -6,6 +6,8 @@ The shopper's cart: the items, the quantities and the total. It is kept in the b
 
 The cart lives in the browser on purpose. It needs no account and no server, and the server can never know what is in it, so the pages that show it are drawn empty first and fill in once the browser has the data.
 
+The price of a cart (the total, a promo code, the free-shipping line) is not decided here: it lives in `lib/pricing.ts`, in whole cents, with its tests next to it (`pnpm test`). The cart page and the checkout both call `getCartTotal` from there.
+
 ## Public API (`index.ts`)
 
 | Export                                         | What it is                                                 |
@@ -14,7 +16,7 @@ The cart lives in the browser on purpose. It needs no account and no server, and
 | `CartLink`                                     | The header link with the item count                        |
 | `CartSync`                                     | Mounted once in the layout: tab sync                       |
 | `AddToCartButton`                              | Adds one product, then shows a toast                       |
-| `useCartStore`, `getCartCount`, `getCartTotal` | Read or change the cart from another feature (checkout)    |
+| `useCartStore`, `getCartCount`                 | Read or change the cart from another feature (checkout)    |
 | `CartItem` (type)                              | The shape of one line                                      |
 
 ## Must not import

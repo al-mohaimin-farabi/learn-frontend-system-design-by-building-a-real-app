@@ -1,9 +1,10 @@
 import { useReducer, useRef } from "react";
 
 import { useDictionary } from "@/components/i18n-provider";
-import { getCartTotal, useCartStore } from "@/features/cart";
+import { useCartStore } from "@/features/cart";
 import { describeErrorAsSentence } from "@/lib/describe-error";
 import { fetchJson } from "@/lib/fetch-json";
+import { getCartTotal } from "@/lib/pricing";
 
 import {
   type CheckoutState,
