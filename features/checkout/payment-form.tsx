@@ -73,10 +73,14 @@ function PaymentField({
 // file: the browser downloads it when "Continue to payment" is pressed,
 // not with the rest of the checkout page.
 export default function PaymentForm({
+  moveFocus = true,
   processing,
   errorMessage,
   onPay,
 }: {
+  // The form moves focus to its heading when it appears, because a person just pressed
+  // "Continue" and should hear where they are. A form that is there from the start must not.
+  moveFocus?: boolean;
   processing: boolean;
   errorMessage?: string;
   onPay: (cardNumber: string) => void;
@@ -119,7 +123,7 @@ export default function PaymentForm({
     // the same way everywhere. The messages below are the same for everybody.
     <form onSubmit={submit} noValidate className="space-y-3">
       <h2
-        ref={focusOnMount}
+        ref={moveFocus ? focusOnMount : undefined}
         tabIndex={-1}
         className="text-lg font-semibold focus:outline-none"
       >
