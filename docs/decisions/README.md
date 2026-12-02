@@ -13,6 +13,7 @@ Write one when a choice would be hard to reverse, when you picked between real o
 | [0005](0005-error-reporting.md)     | Errors are reported by the browser, validated by the server    | 9.1  |
 | [0006](0006-web-vitals.md)           | Web Vitals come from real visitors, and we read the p75        | 9.2  |
 | [0007](0007-testing-strategy.md)    | Unit tests for logic, end-to-end tests for the money path      | 9.4  |
+| [0008](0008-ci.md)                  | Every pull request must pass lint, type-check, test and build  | 9.5  |
 
 ## Template
 

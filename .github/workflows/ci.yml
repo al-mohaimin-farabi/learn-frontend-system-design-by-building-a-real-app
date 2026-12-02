@@ -1,0 +1,66 @@
+name: CI
+
+# Every pull request, and every push to main, must pass the same four gates a developer runs
+# by hand: lint, type-check, test and build. The end-to-end test runs after them.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A newer push to the same branch makes the older run pointless, so it is stopped.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The jobs only read the code. Nothing here can push, comment or change settings.
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Lint, type-check, test, build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      # Reads the version from "packageManager" in package.json, so CI and your machine agree.
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      # --frozen-lockfile fails if package.json and pnpm-lock.yaml disagree, instead of
+      # quietly installing something nobody reviewed.
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      # These two read the build output, so they come after it.
+      - run: pnpm check:secrets
+      - run: pnpm check:colors
+
+  e2e:
+    name: End-to-end (Playwright)
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Downloads Chromium and the system libraries it needs on a clean Linux machine.
+      - run: pnpm exec playwright install --with-deps chromium
+      # playwright.config.ts builds the shop and starts it before the tests run.
+      - run: pnpm test:e2e
+      # Also when the tests fail: that is when the report and the traces are needed.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
