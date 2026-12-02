@@ -1,6 +1,7 @@
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LocalizedLink } from "@/components/localized-link";
 import { NavLink } from "@/components/nav-link";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { AccountMenu } from "@/features/account";
 import { CartLink } from "@/features/cart";
 import { getDictionary } from "@/lib/i18n/dictionary";
@@ -32,6 +33,7 @@ export async function SiteHeader() {
           <AccountMenu />
         </nav>
         <LanguageSwitcher />
+        <ThemeToggle />
       </div>
     </header>
   );

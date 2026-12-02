@@ -1,5 +1,11 @@
 {
   "language": "Language",
+  "theme": {
+    "label": "Theme",
+    "system": "System",
+    "light": "Light",
+    "dark": "Dark"
+  },
   "site": {
     "name": "Cartwheel",
     "description": "A small online shop, built to learn frontend system design.",

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { ThemeProvider } from "next-themes";
 
 import { I18nProvider } from "@/components/i18n-provider";
 import { OfflineBanner } from "@/components/offline-banner";
@@ -12,6 +13,7 @@ import { CartSync } from "@/features/cart";
 import { WishlistSync } from "@/features/wishlist";
 import { DIRECTIONS, LOCALES } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionary";
+import { THEME_COLORS } from "@/lib/theme-colors";
 
 import "../globals.css";
 
@@ -38,9 +40,13 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-// Colours the browser's own toolbar on phones to match the installed app.
+// Colours the browser's own toolbar on phones to match the page. The browser picks the one
+// that fits the device's light or dark setting.
 export const viewport: Viewport = {
-  themeColor: "#171717",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
+  ],
 };
 
 // Every language gets its own pages, built ahead of time.
@@ -55,41 +61,50 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   return (
     // lang tells browsers and screen readers which language the page is in, so a screen
     // reader pronounces it correctly and the browser offers the right translation and spell-check.
+    // suppressHydrationWarning: before the page is drawn, a small script from next-themes adds
+    // the "dark" class to this tag when the visitor wants it. The server cannot know that, so
+    // React is told not to complain that the tag differs from what it sent.
     <html
       lang={locale}
       dir={DIRECTIONS[locale]}
       className={`${inter.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="flex min-h-full flex-col">
-        <I18nProvider locale={locale} dictionary={dictionary}>
-          <SkipLink />
-          <CartSync />
-          <WishlistSync />
-          <ServiceWorkerRegister />
-          <OfflineBanner />
-          <PromoBanner />
-          <SiteHeader />
-          {/* tabIndex -1 lets the skip link move focus here, so the next Tab starts inside the content. */}
-          <main
-            id="main-content"
-            tabIndex={-1}
-            className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 focus:outline-none"
-          >
-            {children}
-          </main>
-          <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
-            {dictionary.common.site.footer}
-          </footer>
-          {/* Toasts are announced to screen readers (the area is a polite live region). They
+        {/* attribute="class" matches the .dark selector in globals.css. "system" is the first
+            choice, so a visitor who never opens the theme menu gets their device's setting.
+            disableTransitionOnChange stops every colour from fading while the theme flips. */}
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="system"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <I18nProvider locale={locale} dictionary={dictionary}>
+            <SkipLink />
+            <CartSync />
+            <WishlistSync />
+            <ServiceWorkerRegister />
+            <OfflineBanner />
+            <PromoBanner />
+            <SiteHeader />
+            {/* tabIndex -1 lets the skip link move focus here, so the next Tab starts inside the content. */}
+            <main
+              id="main-content"
+              tabIndex={-1}
+              className="mx-auto w-full max-w-5xl flex-1 px-4 py-6 focus:outline-none"
+            >
+              {children}
+            </main>
+            <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
+              {dictionary.common.site.footer}
+            </footer>
+            {/* Toasts are announced to screen readers (the area is a polite live region). They
             stay 8 seconds instead of 4, so there is time to read them, and have a close
             button so nobody has to wait for them to go away. */}
-          <Toaster
-            theme="light"
-            closeButton
-            duration={8000}
-            dir={DIRECTIONS[locale]}
-          />
-        </I18nProvider>
+            <Toaster closeButton duration={8000} dir={DIRECTIONS[locale]} />
+          </I18nProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

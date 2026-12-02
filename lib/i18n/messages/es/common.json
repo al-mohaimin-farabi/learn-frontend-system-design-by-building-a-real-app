@@ -1,5 +1,11 @@
 {
   "language": "Idioma",
+  "theme": {
+    "label": "Tema",
+    "system": "Sistema",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
   "site": {
     "name": "Cartwheel",
     "description": "Una pequeña tienda online, creada para aprender diseño de sistemas frontend.",

@@ -39,6 +39,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+  --color-overlay: var(--overlay);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -60,15 +61,20 @@
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
   --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
+  /* Grey text must stay readable on the page, on cards and on muted panels (WCAG 1.4.3 asks for
+     4.5:1). The shadcn default (0.556) is only 4.3:1 on a muted panel; this one is 5.1:1. */
+  --muted-foreground: oklch(0.52 0 0);
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
+  --destructive: oklch(0.55 0.245 27.325);
   --border: oklch(0.922 0 0);
   /* The edge of a form field has to stand out from the page: WCAG 1.4.11 asks for at least 3:1.
      The shadcn default (0.922) is only 1.25:1. This grey is 3.64:1 on white. */
   --input: oklch(0.62 0 0);
-  --ring: oklch(0.708 0 0);
+  /* The focus ring is a control's outline, so it needs 3:1 too. The default (0.708) is 2.6:1. */
+  --ring: oklch(0.6 0 0);
+  /* The dimmed layer behind a dialog or a sheet. A token, so no component writes a colour. */
+  --overlay: oklch(0 0 0 / 20%);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -102,8 +108,11 @@
   --accent-foreground: oklch(0.985 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
+  /* Same rule as in light mode: a field's edge needs 3:1. The default (15% white) is 1.5:1. */
+  --input: oklch(0.52 0 0);
   --ring: oklch(0.556 0 0);
+  /* Darker than in light mode, because a dark page needs a heavier layer to look dimmed. */
+  --overlay: oklch(0 0 0 / 60%);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
