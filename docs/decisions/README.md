@@ -10,6 +10,7 @@ Write one when a choice would be hard to reverse, when you picked between real o
 | [0002](0002-theme-tokens.md)          | Colours are tokens, and the theme is chosen before first paint | 8.2  |
 | [0003](0003-feature-flags.md)         | Feature flags are decided on the server, per visitor           | 8.3  |
 | [0004](0004-config-driven-home.md)    | The home page is drawn from a config file                      | 8.4  |
+| [0005](0005-error-reporting.md)     | Errors are reported by the browser, validated by the server    | 9.1  |
 
 ## Template
 

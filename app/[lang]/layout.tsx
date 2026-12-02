@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 
 import { I18nProvider } from "@/components/i18n-provider";
+import { LocalizedLink } from "@/components/localized-link";
 import { OfflineBanner } from "@/components/offline-banner";
 import { PromoBanner } from "@/components/promo-banner";
 import { ServiceWorkerRegister } from "@/components/service-worker-register";
@@ -10,6 +11,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
 import { Toaster } from "@/components/ui/sonner";
 import { CartSync } from "@/features/cart";
+import { ErrorListeners } from "@/features/monitoring";
 import { WishlistSync } from "@/features/wishlist";
 import { DIRECTIONS, LOCALES } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionary";
@@ -85,6 +87,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <CartSync />
             <WishlistSync />
             <ServiceWorkerRegister />
+            <ErrorListeners />
             <OfflineBanner />
             <PromoBanner />
             <SiteHeader />
@@ -96,8 +99,17 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             >
               {children}
             </main>
-            <footer className="border-t px-4 py-6 text-center text-sm text-muted-foreground">
-              {dictionary.common.site.footer}
+            <footer className="space-y-2 border-t px-4 py-6 text-center text-sm text-muted-foreground">
+              <p>{dictionary.common.site.footer}</p>
+              <nav aria-label={dictionary.monitoring.footer.label}>
+                <LocalizedLink
+                  href="/debug"
+
+                  className="inline-flex h-11 items-center underline underline-offset-4"
+                >
+                  {dictionary.monitoring.footer.debug}
+                </LocalizedLink>
+              </nav>
             </footer>
             {/* Toasts are announced to screen readers (the area is a polite live region). They
             stay 8 seconds instead of 4, so there is time to read them, and have a close

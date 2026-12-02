@@ -5,6 +5,7 @@ import checkout from "./es/checkout.json";
 import common from "./es/common.json";
 import errors from "./es/errors.json";
 import home from "./es/home.json";
+import monitoring from "./es/monitoring.json";
 import products from "./es/products.json";
 import reviews from "./es/reviews.json";
 
@@ -16,6 +17,7 @@ const es: Dictionary = {
   common,
   errors,
   home,
+  monitoring,
   products,
   reviews,
 };

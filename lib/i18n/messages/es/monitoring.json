@@ -1,0 +1,15 @@
+{
+  "debug": {
+    "title": "Prueba el informe de errores",
+    "intro": "Cada botón rompe esta página de una forma distinta. El informador envía al servidor qué pasó y dónde, y el servidor lo escribe en su registro.",
+    "render": "Fallar al dibujar",
+    "event": "Lanzar un error en un clic",
+    "promise": "Rechazar una promesa",
+    "sent": "Error de prueba lanzado. Se envió al servidor.",
+    "list": "El servidor guarda los últimos 50 informes. Léelos en"
+  },
+  "footer": {
+    "label": "Herramientas para desarrolladores",
+    "debug": "Depuración"
+  }
+}

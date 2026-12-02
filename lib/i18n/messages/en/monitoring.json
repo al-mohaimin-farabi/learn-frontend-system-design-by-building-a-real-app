@@ -1,0 +1,15 @@
+{
+  "debug": {
+    "title": "Test the error reporter",
+    "intro": "Each button breaks this page in a different way. The reporter sends what happened, and where, to the server, which writes it to its log.",
+    "render": "Crash while drawing",
+    "event": "Throw in a click",
+    "promise": "Reject a promise",
+    "sent": "Test error thrown. It was sent to the server.",
+    "list": "The server keeps the last 50 reports. Read them at"
+  },
+  "footer": {
+    "label": "Developer tools",
+    "debug": "Debug"
+  }
+}

@@ -5,6 +5,7 @@ import checkout from "./ar/checkout.json";
 import common from "./ar/common.json";
 import errors from "./ar/errors.json";
 import home from "./ar/home.json";
+import monitoring from "./ar/monitoring.json";
 import products from "./ar/products.json";
 import reviews from "./ar/reviews.json";
 
@@ -16,6 +17,7 @@ const ar: Dictionary = {
   common,
   errors,
   home,
+  monitoring,
   products,
   reviews,
 };

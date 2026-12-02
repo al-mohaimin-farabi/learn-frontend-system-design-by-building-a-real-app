@@ -2,6 +2,8 @@ import "server-only";
 
 import { timingSafeEqual } from "node:crypto";
 
+import { isSameOrigin } from "@/lib/same-origin";
+
 import { getSession } from "./auth";
 
 // Cross-site request forgery (CSRF): another website makes your browser send a request
@@ -30,17 +32,8 @@ function sameSecret(first: string, second: string) {
  * It answers a ready-made error response, or undefined when the request is fine.
  */
 export async function rejectForgedRequest(request: Request) {
-  // 1. Which site sent this? "Origin" is set by the browser, and a page cannot change it.
-  // No Origin on a change is rejected too: real browsers always send it on a POST.
-  // The host is compared, not the whole origin, because behind a proxy the scheme can differ.
-  const origin = request.headers.get("origin");
-  let originHost: string | undefined;
-  try {
-    originHost = origin ? new URL(origin).host : undefined;
-  } catch {
-    // "null" (a form opened from a file) is not an address.
-  }
-  if (!originHost || originHost !== request.headers.get("host")) {
+  // 1. Which site sent this? (lib/same-origin.ts explains the rule.)
+  if (!isSameOrigin(request)) {
     return Response.json(
       { error: "This request came from another site, so it was blocked." },
       { status: 403 },
