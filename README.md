@@ -140,4 +140,4 @@ Found a mistake, or a step that is unclear? Please [open an issue](https://githu
 
 ## License
 
-To be decided before the first stable release. Until a license is added, all rights are reserved.
+MIT. See the [LICENSE](LICENSE) file.
