@@ -40,6 +40,9 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-overlay: var(--overlay);
+  --color-rating-good: var(--rating-good);
+  --color-rating-needs-improvement: var(--rating-needs-improvement);
+  --color-rating-poor: var(--rating-poor);
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -75,6 +78,11 @@
   --ring: oklch(0.6 0 0);
   /* The dimmed layer behind a dialog or a sheet. A token, so no component writes a colour. */
   --overlay: oklch(0 0 0 / 20%);
+  /* How a Web Vital is rated (the stats page). Each is dark enough to read as text on the page,
+     and the rating is also written out, so colour is never the only signal. */
+  --rating-good: oklch(0.45 0.13 150);
+  --rating-needs-improvement: oklch(0.5 0.12 70);
+  --rating-poor: oklch(0.5 0.2 27);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
@@ -113,6 +121,9 @@
   --ring: oklch(0.556 0 0);
   /* Darker than in light mode, because a dark page needs a heavier layer to look dimmed. */
   --overlay: oklch(0 0 0 / 60%);
+  --rating-good: oklch(0.75 0.15 150);
+  --rating-needs-improvement: oklch(0.8 0.14 85);
+  --rating-poor: oklch(0.72 0.17 25);
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);

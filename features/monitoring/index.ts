@@ -3,3 +3,4 @@
 export { ErrorListeners } from "./error-listeners";
 export { DebugPanel } from "./debug-panel";
 export { reportError } from "./report-error";
+export { WebVitalsReporter } from "./web-vitals-reporter";

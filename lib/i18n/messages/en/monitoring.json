@@ -10,6 +10,40 @@
   },
   "footer": {
     "label": "Developer tools",
-    "debug": "Debug"
+    "debug": "Debug",
+    "stats": "Stats"
+  },
+  "stats": {
+    "title": "Real-user speed",
+    "intro": "Every visit sends its Web Vitals to the server. These numbers are the 75th percentile (p75): three out of four visits were this fast or faster. Green is good, amber needs improvement and red is poor.",
+    "empty": "No data yet. Visit a few pages of the shop, then come back and reload this page.",
+    "reportCount": {
+      "one": "{count} report",
+      "other": "{count} reports"
+    },
+    "overall": "All visits",
+    "byPage": "By page",
+    "byDevice": "By device",
+    "metric": "Metric",
+    "visits": "Visits",
+    "page": "Page",
+    "device": "Device",
+    "noValue": "No data",
+    "unit": "ms",
+    "metrics": {
+      "LCP": "Largest Contentful Paint",
+      "INP": "Interaction to Next Paint",
+      "CLS": "Cumulative Layout Shift"
+    },
+    "ratings": {
+      "good": "Good",
+      "needs-improvement": "Needs improvement",
+      "poor": "Poor"
+    },
+    "devices": {
+      "mobile": "Phone",
+      "tablet": "Tablet",
+      "desktop": "Desktop"
+    }
   }
 }

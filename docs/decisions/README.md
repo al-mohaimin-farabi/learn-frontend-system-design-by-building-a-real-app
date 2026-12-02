@@ -11,6 +11,7 @@ Write one when a choice would be hard to reverse, when you picked between real o
 | [0003](0003-feature-flags.md)         | Feature flags are decided on the server, per visitor           | 8.3  |
 | [0004](0004-config-driven-home.md)    | The home page is drawn from a config file                      | 8.4  |
 | [0005](0005-error-reporting.md)     | Errors are reported by the browser, validated by the server    | 9.1  |
+| [0006](0006-web-vitals.md)           | Web Vitals come from real visitors, and we read the p75        | 9.2  |
 
 ## Template
 

@@ -10,6 +10,40 @@
   },
   "footer": {
     "label": "Herramientas para desarrolladores",
-    "debug": "Depuración"
+    "debug": "Depuración",
+    "stats": "Estadísticas"
+  },
+  "stats": {
+    "title": "Velocidad de visitantes reales",
+    "intro": "Cada visita envía sus Web Vitals al servidor. Estos números son el percentil 75 (p75): tres de cada cuatro visitas fueron así de rápidas o más. Verde es bueno, ámbar necesita mejorar y rojo es malo.",
+    "empty": "Aún no hay datos. Visita algunas páginas de la tienda y vuelve a cargar esta página.",
+    "reportCount": {
+      "one": "{count} informe",
+      "other": "{count} informes"
+    },
+    "overall": "Todas las visitas",
+    "byPage": "Por página",
+    "byDevice": "Por dispositivo",
+    "metric": "Métrica",
+    "visits": "Visitas",
+    "page": "Página",
+    "device": "Dispositivo",
+    "noValue": "Sin datos",
+    "unit": "ms",
+    "metrics": {
+      "LCP": "Pintura del contenido más grande",
+      "INP": "Interacción hasta la siguiente pintura",
+      "CLS": "Cambio acumulado del diseño"
+    },
+    "ratings": {
+      "good": "Bueno",
+      "needs-improvement": "Necesita mejorar",
+      "poor": "Malo"
+    },
+    "devices": {
+      "mobile": "Móvil",
+      "tablet": "Tableta",
+      "desktop": "Ordenador"
+    }
   }
 }

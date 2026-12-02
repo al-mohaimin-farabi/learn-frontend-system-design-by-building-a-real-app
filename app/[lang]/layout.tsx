@@ -11,7 +11,7 @@ import { SiteHeader } from "@/components/site-header";
 import { SkipLink } from "@/components/skip-link";
 import { Toaster } from "@/components/ui/sonner";
 import { CartSync } from "@/features/cart";
-import { ErrorListeners } from "@/features/monitoring";
+import { ErrorListeners, WebVitalsReporter } from "@/features/monitoring";
 import { WishlistSync } from "@/features/wishlist";
 import { DIRECTIONS, LOCALES } from "@/lib/i18n/config";
 import { getDictionary, getLocale } from "@/lib/i18n/dictionary";
@@ -88,6 +88,7 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             <WishlistSync />
             <ServiceWorkerRegister />
             <ErrorListeners />
+            <WebVitalsReporter />
             <OfflineBanner />
             <PromoBanner />
             <SiteHeader />
@@ -101,10 +102,18 @@ export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
             </main>
             <footer className="space-y-2 border-t px-4 py-6 text-center text-sm text-muted-foreground">
               <p>{dictionary.common.site.footer}</p>
-              <nav aria-label={dictionary.monitoring.footer.label}>
+              <nav
+                aria-label={dictionary.monitoring.footer.label}
+                className="flex justify-center gap-4"
+              >
+                <LocalizedLink
+                  href="/stats"
+                  className="inline-flex h-11 items-center underline underline-offset-4"
+                >
+                  {dictionary.monitoring.footer.stats}
+                </LocalizedLink>
                 <LocalizedLink
                   href="/debug"
-
                   className="inline-flex h-11 items-center underline underline-offset-4"
                 >
                   {dictionary.monitoring.footer.debug}
